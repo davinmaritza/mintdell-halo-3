@@ -3579,7 +3579,7 @@ add("code", "Buatkan fungsi hitung_huruf_unik yang menghitung banyak huruf berbe
 add("code", "Buatkan fungsi is_palindrom yang memeriksa teks menjadi palindrom setelah huruf kecil dan spasi diabaikan.",
     B("Spasi dibuang dan huruf dikecilkan; teks kosong dianggap palindrom oleh definisi contoh ini.",
       ["Normalisasi teks", "Bandingkan dengan teks terbalik", "Uji assert"],
-      "def is_palindrom(teks):\n    bersih = teks.lower().replace(' ', '')\n    return bersih == bersih[::-1]\n\nassert is_palindrom('KataK')\nassert is_palindrom('ibu bibi')\nassert not is_palindrom('halo')\nprint('ok')",
+      "def is_palindrom(teks):\n    bersih = teks.lower().replace(' ', '')\n    return bersih == bersih[::-1]\n\nassert is_palindrom('KataK')\nassert is_palindrom('kasur rusak')\nassert not is_palindrom('halo')\nprint('ok')",
       "python seed_contoh.py", "assert palindrom lulus untuk kata dan frasa.", "Tanda baca perlu dibuang lebih dulu bila teks memuatnya."))
 add("code", "Buatkan fungsi format_ribuan yang memformat bilangan bulat dengan pemisah ribuan berupa titik ala Indonesia.",
     B("format dengan koma lalu ganti koma menjadi titik; bilangan harus bulat.",
@@ -3677,8 +3677,8 @@ add("chat", "Berapa 45 dikurangi 18?",
     "45 - 18 = 27.")
 add("chat", "Apa warna daun yang sehat?",
     "Daun yang sehat umumnya berwarna hijau.")
-add("chat", "Tuliskan satu kalimat pendek tentang pasar pagi.",
-    "Pasar pagi itu ramai oleh penjual sayur dan pembeli yang menawar.")
+add("chat", "Tuliskan satu kalimat pendek tentang sungai sore.",
+    "Sungai sore itu tenang, hanya terdengar suara air melewati batu.")
 add("chat", "Jam berapa apotek di dekat rumah saya tutup malam ini?",
     "Saya tidak tahu jam tutupnya malam ini — tidak ada di konteks saya. Cek papan pengumuman apoteknya ya.")
 add("chat", "Sebutkan satu hewan yang bisa terbang.",
