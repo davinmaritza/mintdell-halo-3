@@ -1742,8 +1742,6 @@ add("science", "Sebutkan tanggal dan jam pasti gerhana bulan berikutnya yang ter
       "python seed_contoh.py", "Blok hanya penanda sumber yang dibutuhkan, bukan jadwal lokal.", "Gerhana yang sama bisa terlihat jelas di satu kota dan tidak terlihat di kota lain."))
 add("chat", "Berapa 12 dikali 5?",
     "12 x 5 = 60.")
-add("chat", "Apa ibu kota Australia?",
-    "Ibu kota Australia adalah Canberra.")
 add("chat", "Tuliskan satu kalimat pendek tentang pantai.",
     "Ombak pantai yang tenang membuat sore terasa damai.")
 add("chat", "Warna apa yang umumnya terlihat pada daun yang sehat?",
@@ -1969,8 +1967,6 @@ add("chat", "Halo, apa kabar hari ini?",
     "Halo! Kabar baik, terima kasih sudah bertanya. Ada yang bisa saya bantu hari ini?")
 add("chat", "Berapa 15% dari 200?",
     "15% dari 200 = 30.")
-add("chat", "Apa lawan kata dari gelap?",
-    "Lawan kata gelap adalah terang.")
 add("chat", "Sebutkan satu manfaat membaca buku setiap hari.",
     "Membaca buku setiap hari melatih fokus dan menambah kosakata sedikit demi sedikit.")
 add("chat", "Jam berapa kereta pertama besok pagi dari stasiun kami?",
