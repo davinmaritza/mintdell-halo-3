@@ -1,0 +1,125 @@
+﻿# TODO: MintDell Halo 3
+
+Status: draft v0.1
+Terakhir diubah: 2026-12-13
+Dokumen terkait: PRD.md, TECH_SPEC.md, TDD_PLAN.md, ARCHITECTURE.md
+
+Kerjakan berurutan. Tiap fase punya "selesai kalau" supaya jelas kapan boleh lanjut.
+
+## Fase 0: Persiapan
+
+- [x] Buat repo `halo-3` dengan struktur dari ARCHITECTURE.md (2026-12-13)
+- [x] Buat folder `MyDrive/halo-3/` (data, adapters, merged, gguf, logs) - dibuat 2026-12-13, ID folder di ARCHITECTURE.md
+- [x] Siapkan `requirements.txt` dengan versi library dikunci (2026-12-13)
+- [x] Buat repo Hugging Face private: `seinsui/mintdell-halo-3` dan `seinsui/mintdell-halo-3-GGUF` (2026-12-13). Catatan: akun HF aktif adalah `seinsui`, bukan `davinmaritza`
+- [x] Cek model card Qwen2.5-Coder-7B-Instruct: lisensi dan syarat atribusi - Apache 2.0, tidak gated (2026-12-13)
+- [ ] Cek ketersediaan nama "Halo" di Hugging Face dan DJKI - HF: nama `halo-3` bebas, tapi "Halo 3" merek Microsoft/Xbox; DJKI belum dicek
+
+Selesai kalau: repo dan Drive siap, lisensi base sudah dibaca.
+
+## Fase 1: Alat ukur dulu (TDD)
+
+- [x] Tulis set eval: 40 Code, 30 Analyst, 30 Design, 30 Science, 30 Chat (2026-12-14)
+- [x] Tulis 20 prompt anti-halu (2026-12-14)
+- [x] Tulis sandbox untuk menjalankan kode eval (dengan timeout)
+- [x] Tulis `run_eval.py` dan tes harness (EV-01 sampai EV-04)
+- [x] Jalankan eval pada Qwen2.5-Coder-7B-Instruct asli, simpan sebagai baseline (2026-12-15, Kaggle T4 karena kuota GPU Colab habis; `baseline-qwen.json` 180 records)
+- [x] Jalankan HumanEval dan MBPP pada base sebagai pembanding regresi (2026-12-16, Kaggle T4 x2; HumanEval 146/164 = 0.8902, MBPP 770/974 = 0.7906; `logs/humaneval-mbpp-baseline.json`, SHA256 `ef8246d4...afc0` terverifikasi setelah ekstraksi dari kernel)
+- [x] Kunci set eval (jangan diubah setelah ini tanpa alasan dan catatan) (2026-12-16; tag `eval-set-v1` pada commit ini — 180 tugas: code 40, analyst/design/science/chat @30, antihalu 20)
+
+Selesai kalau: ada tabel baseline per domain.
+
+## Fase 2: Dataset pilot (sekitar 1.500 contoh)
+
+- [x] Tulis `build_dataset.py` dan `validate_dataset.py`
+- [x] Tulis tes data DT-01 sampai DT-10
+- [x] Kumpulkan data Code dari repo sendiri (kode yang sudah jalan, rahasia dibersihkan) (2026-12-16; 6 contoh code diadaptasi dari scripts/sandbox.py, eval_harness.py, validate_dataset.py, model_client.py repo ini + 1 contoh tidak-yakin tentang fungsi yang tidak ada di eval_harness.py; semua lolos eksekusi build_dataset, DT-07 hijau)
+- [x] Tulis contoh format build lengkap (rencana, kode, run, test, catatan), mulai dari 50 contoh buatan tangan (2026-12-16; code format-build 86 baris di seed 250 — pilot ±1.500 belum tercapai)
+- [x] Tulis contoh refactor DRY (sebelum dan sesudah) (2026-12-16; 4 contoh di seed)
+- [x] Tulis contoh "tidak yakin" di tiap domain (minimal 5 persen) (2026-12-16; DT-09 hijau di validator)
+- [x] Kumpulkan data Analyst, Design, Science, Chat dari sumber berlisensi permisif atau buatan sendiri (2026-12-16; buatan sendiri, skala seed — pilot belum tercapai)
+- [x] Verifikasi semua kode di data dengan menjalankannya, isi kolom `verified` (2026-12-16; `build_dataset.py` sandbox, 250 lolos 0 dibuang)
+- [x] Pindai rahasia dan data pribadi (2026-12-16; DT-07 + validator 0 pelanggaran)
+- [x] Cek kebocoran terhadap set eval (2026-12-16; `validate_dataset.py --eval data/eval` 0 pelanggaran)
+- [x] Semua tes data hijau (2026-12-16; runner manual 19/19 PASS — pytest tidak terpasang di python lokal)
+
+Selesai kalau: `train.jsonl` pilot lolos DT-01 sampai DT-10.
+
+## Fase 3: Smoke test training di Colab T4
+
+- [x] Buat notebook `02_train_qlora_t4.ipynb` (mount Drive, load 4-bit, pasang LoRA) (2026-12-16; versi Kaggle `02_train_qlora_kaggle.ipynb` juga dibuat, TS-01..07 belum dijalankan)
+- [ ] TS-01: model termuat tanpa out-of-memory, catat VRAM
+- [ ] TS-05: bandingkan template training dan inference
+- [ ] TS-02: overfit 20 contoh, loss harus turun jauh
+- [ ] TS-03: run 50 sampai 100 step, adapter tersimpan ke Drive
+- [ ] TS-04: hentikan paksa lalu resume dari checkpoint
+- [ ] Catat throughput token per detik dan perkiraan waktu per epoch
+- [ ] TS-06 dan TS-07 lebih awal: coba merge dan konversi GGUF pada adapter percobaan, supaya masalah RAM ketahuan sekarang
+
+Selesai kalau: pipeline dari data sampai GGUF jalan, walaupun modelnya belum bagus.
+
+## Fase 4: Run pertama (v0.1)
+
+- [ ] Latih pada dataset pilot, satu epoch penuh (run-001)
+- [ ] Jalankan eval, bandingkan dengan baseline
+- [ ] Tulis catatan: domain mana yang naik, turun, atau tetap
+- [ ] Putuskan perbaikan data untuk iterasi berikutnya (satu hal per run)
+
+Selesai kalau: ada tabel perbandingan base dan v0.1, dan daftar perbaikan data.
+
+## Fase 5: Perluasan data dan iterasi (v0.5)
+
+- [ ] Perluas dataset ke 3.000 sampai 5.000 contoh
+- [ ] Tambah data untuk domain yang paling lemah
+- [ ] Cek rasio domain tetap sesuai target
+- [ ] Training run-002 dan seterusnya (satu perubahan per run)
+- [ ] Ulangi eval setiap run, catat di CHANGELOG
+- [ ] Tinjau apakah perlu dua epoch atau konfigurasi LoRA lain
+
+Selesai kalau: BH-01 sampai BH-04 mendekati target dan tidak ada regresi besar di domain mana pun.
+
+## Fase 6: Laptop nyata
+
+- [ ] Hasilkan GGUF Q4_K_M, Q5_K_M, dan Q3_K_M
+- [x] Tulis `bench_laptop.py` (2026-12-16; `scripts/bench_laptop.py`, run nyata menunggu GGUF)
+- [ ] Jalankan PF-01 sampai PF-03 di laptop 16 GB (Axioo HYPE 5)
+- [ ] Jalankan PF-04 di laptop 8 GB (pinjam atau batasi RAM dengan cara lain)
+- [ ] PF-05: bandingkan kualitas fp16 dan tiap quantize
+- [ ] PF-06: tes stabilitas 30 menit
+- [ ] Putuskan: apakah 8 GB cukup dengan Q3_K_M, atau perlu varian Lite
+
+Selesai kalau: ada angka RAM, kecepatan, dan kualitas per varian, dan keputusan soal 8 GB.
+
+## Fase 7: Rilis v1.0
+
+- [ ] Semua gate RL-1 sampai RL-8 hijau
+- [ ] Tulis `MODEL_CARD.md`: base model, data, hasil eval per domain, batasan, penggunaan yang tidak disarankan
+- [ ] Sertakan LICENSE, NOTICE, atribusi Qwen, dan pernyataan bahwa ini modifikasi
+- [ ] Cantumkan bahwa Halo 3 bukan alat medis
+- [ ] Tulis `Modelfile` untuk Ollama
+- [ ] Upload bobot dan GGUF ke Hugging Face, ubah dari private ke public
+- [ ] Tulis README dengan cara pakai di Ollama dan llama.cpp
+- [ ] Catat CHANGELOG dan hash dataset
+
+Selesai kalau: model bisa diunduh dan dijalankan orang lain mengikuti README saja.
+
+## Fase 8: Opsional setelah v1
+
+- [ ] Varian Lite untuk laptop 8 GB (cek lisensi ukuran modelnya dulu)
+- [ ] Sistem prompt per domain, kalau ternyata membantu di eval
+- [ ] Tambahan data bahasa Indonesia
+- [ ] Pertimbangkan tool-use atau retrieval untuk versi berikutnya
+- [ ] Evaluasi oleh orang lain untuk domain Design dan Science
+
+## Risiko yang perlu dipantau
+
+- [ ] Merge fp16 kehabisan RAM di Colab (diuji di Fase 3)
+- [ ] Satu domain mendominasi dan merusak yang lain (dipantau lewat BH-11)
+- [ ] Laptop 8 GB tidak kuat untuk 7B (diputuskan di Fase 6)
+- [ ] Data berlisensi tidak jelas masuk ke training (dijaga DT-05)
+
+## Catatan
+
+- Satu perubahan per run, supaya sebab dan akibat jelas.
+- Jangan menimpa folder run lama di Drive.
+- Kalau Colab putus, lanjutkan dari checkpoint terakhir, jangan mulai ulang.

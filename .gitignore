@@ -1,0 +1,22 @@
+﻿# data: dataset mentah dan hasil olahan tidak masuk git
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# artefak training dan model
+*.gguf
+*.safetensors
+adapters/
+merged/
+logs/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# arsip sumber dokumen
+files.zip
+

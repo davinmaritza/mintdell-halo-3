@@ -1,0 +1,35 @@
+# Konfigurasi awal QLoRA di Colab T4. Sumber: docs/TECH_SPEC.md bagian 4.
+# Angka di sini titik awal. Kalau kena OOM: per_device_batch_size 1, gradient_accumulation_steps 16,
+# atau max_seq_length 1536.
+
+base_model: Qwen/Qwen2.5-Coder-7B-Instruct
+load_in_4bit: true
+bnb_4bit_quant_type: nf4
+compute_dtype: float16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+train:
+  max_seq_length: 2048
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 8      # batch efektif 16
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  num_epochs: 1                       # naik ke 2 kalau loss masih turun dan eval membaik
+  optimizer: adamw_8bit
+  weight_decay: 0.01
+  gradient_checkpointing: true
+  seed: 3407
+  save_steps: 100                     # simpan adapter ke Drive
+  logging_steps: 10
+  train_on_responses_only: true       # loss hanya dihitung di jawaban assistant
+
+output:
+  drive_dir: MyDrive/halo-3
+  adapter_subdir: adapters
+  dataset: data/processed/train.jsonl

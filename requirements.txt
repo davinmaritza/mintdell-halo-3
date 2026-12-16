@@ -1,0 +1,19 @@
+# Versi dikunci per 2026-12-13.
+# Training dijalankan di Colab T4 (Python 3.11/3.12 di image Colab), bukan di mesin lokal.
+# Catatan: mesin lokal ini memakai Python 3.15, dan torch/unsloth belum tentu punya wheel untuk 3.15.
+# Kalau `pip install` gagal di lokal, pakai Colab atau virtualenv Python 3.12.
+
+# training
+torch==2.15.0
+transformers==5.27.1
+peft==0.22.0
+bitsandbytes==0.51.0
+trl==1.20.0
+datasets==5.2.0
+accelerate==1.16.0
+unsloth==2026.12.8
+safetensors==0.8.0
+
+# runtime dan tooling
+huggingface-hub==2.7.0
+pytest==9.2.0

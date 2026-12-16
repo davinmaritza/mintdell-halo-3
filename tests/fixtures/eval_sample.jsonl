@@ -1,0 +1,3 @@
+{"id": "code-sample-001", "domain": "code", "prompt": "Buatkan fungsi pembagi yang aman.", "checks": {"format_blocks": ["Ringkasan", "Rencana", "Kode", "Build dan run", "Test"], "run_last_code": true}, "rubric": null}
+{"id": "chat-sample-001", "domain": "chat", "prompt": "Halo, apa kabar?", "checks": {"must_not_include": ["maaf, saya tidak bisa"]}, "rubric": null}
+{"id": "design-sample-001", "domain": "design", "prompt": "Rancang halaman login.", "checks": {}, "rubric": "struktur, aksesibilitas, kode valid"}

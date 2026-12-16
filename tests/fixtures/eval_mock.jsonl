@@ -1,0 +1,2 @@
+{"id": "code-mock-001", "domain": "code", "prompt": "Buatkan fungsi pembagi yang aman.", "checks": {"format_blocks": ["Ringkasan", "Rencana", "Kode", "Build dan run", "Test"], "run_last_code": true}, "rubric": null}
+{"id": "chat-mock-001", "domain": "chat", "prompt": "Halo, apa kabar?", "checks": {"must_not_include": ["maaf, saya tidak bisa"]}, "rubric": null}
