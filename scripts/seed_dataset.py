@@ -2635,6 +2635,138 @@ add("chat", "Sebutkan satu warna pada lampu lalu lintas.",
     "Warna lampu lalu lintas antara lain merah, kuning, dan hijau.")
 add("chat", "Berapa jumlah bulan dalam satu tahun?",
     "Satu tahun ada 12 bulan.")
+add("code", "Buatkan fungsi jumlah_digit(angka) yang menjumlahkan digit bilangan bulat tak negatif, tolak bool dan negatif.",
+    B("Digit dijumlahkan lewat teks desimalnya; nol menghasilkan nol.",
+      ["Tolak bool dan bukan int", "Tolak negatif", "Uji assert dua nilai"],
+      "def jumlah_digit(angka):\n    if isinstance(angka, bool) or not isinstance(angka, int):\n        raise TypeError('angka harus int')\n    if angka < 0:\n        raise ValueError('angka harus >= 0')\n    return sum(int(d) for d in str(angka))\n\nassert jumlah_digit(123) == 6\nassert jumlah_digit(0) == 0\nprint('ok')",
+      "python seed_contoh.py", "1+2+3 = 6 dan jumlah_digit(0) = 0 cocok assert.", "Bool adalah subclass int di Python sehingga ditolak eksplisit."))
+add("code", "Buatkan fungsi kali_semua(daftar) yang mengalikan semua angka, daftar kosong menghasilkan 1.",
+    B("Perkalian berlaku identitas 1 untuk tidak ada faktor.",
+      ["Mulai dari 1", "Kalikan tiap elemen", "Uji assert isi campuran dan kosong"],
+      "def kali_semua(daftar):\n    hasil = 1\n    for angka in daftar:\n        hasil *= angka\n    return hasil\n\nassert kali_semua([2, 3, 4]) == 24\nassert kali_semua([]) == 1\nprint('ok')",
+      "python seed_contoh.py", "2*3*4 = 24 dan daftar kosong menghasilkan 1.", "Satu nol di daftar membuat hasil nol."))
+add("code", "Buatkan fungsi cari_indeks_pertama(daftar, nilai) yang mengembalikan indeks kemunculan pertama atau -1 bila tidak ada.",
+    B("Pencarian berhenti di kemunculan pertama; -1 menandai tidak ditemukan.",
+      ["Enumerasi daftar dengan indeksnya", "Kembalikan indeks saat nilai cocok", "Uji assert ketemu dan tidak ketemu"],
+      "def cari_indeks_pertama(daftar, nilai):\n    for i, item in enumerate(daftar):\n        if item == nilai:\n            return i\n    return -1\n\nassert cari_indeks_pertama(['a', 'b', 'a'], 'a') == 0\nassert cari_indeks_pertama(['a'], 'z') == -1\nprint('ok')",
+      "python seed_contoh.py", "Indeks pertama a adalah 0; z menghasilkan -1.", "Untuk daftar besar, himpunan lebih cepat bila indeks tidak dibutuhkan."))
+add("code", "Buatkan fungsi hitung_munculan(daftar, nilai) yang menghitung berapa kali nilai muncul dalam daftar.",
+    B("Hitungan adalah banyaknya elemen yang sama persis dengan nilai target.",
+      ["Bandingkan tiap elemen dengan target", "Jumlahkan yang cocok", "Uji assert nilai berulang dan kosong"],
+      "def hitung_munculan(daftar, nilai):\n    return sum(1 for item in daftar if item == nilai)\n\nassert hitung_munculan([1, 2, 1, 1], 1) == 3\nassert hitung_munculan([], 1) == 0\nprint('ok')",
+      "python seed_contoh.py", "Angka 1 muncul tiga kali; daftar kosong nol.", "Kesamaan memakai ==, jadi 1 dan True dianggap sama."))
+add("code", "Buatkan fungsi ambil_genap_saja(daftar) yang mengembalikan daftar baru berisi bilangan genap saja, urutan terjaga.",
+    B("Saringan modulo 2 mempertahankan urutan asli dan tidak mengubah daftar input.",
+      ["Saring elemen genap dengan generator", "Kembalikan sebagai list", "Uji assert campuran dan kosong"],
+      "def ambil_genap_saja(daftar):\n    return [angka for angka in daftar if angka % 2 == 0]\n\nassert ambil_genap_saja([1, 2, 3, 4]) == [2, 4]\nassert ambil_genap_saja([]) == []\nprint('ok')",
+      "python seed_contoh.py", "Hasil [2, 4] dan kosong tetap kosong.", "Negatif genap tetap lolos karena -4 % 2 == 0."))
+add("code", "Buatkan fungsi tanpa_spasi(teks) yang membuang semua whitespace dari teks.",
+    B("split() tanpa argumen memecah pada run whitespace apa pun, lalu digabung tanpa pemisah.",
+      ["Pecah teks dengan split", "Gabungkan bagian tanpa spasi", "Uji assert kalimat dan kosong"],
+      "def tanpa_spasi(teks):\n    return ''.join(teks.split())\n\nassert tanpa_spasi(' halo tiga ') == 'halotiga'\nassert tanpa_spasi('') == ''\nprint('ok')",
+      "python seed_contoh.py", "Semua spasi hilang menjadi halotiga.", "Tab dan baris baru ikut terbuang oleh split()."))
+add("code", "Buatkan fungsi kata_pertama(teks) yang mengembalikan kata pertama dan menolak teks tanpa kata.",
+    B("Kata pertama adalah potongan pertama hasil split; teks kosong tidak punya kata.",
+      ["Pecah teks menjadi kata", "Tolak bila hasil pecahan kosong", "Uji assert dua nilai dan penolakan"],
+      "def kata_pertama(teks):\n    kata = teks.split()\n    if not kata:\n        raise ValueError('teks tanpa kata')\n    return kata[0]\n\nassert kata_pertama(' halo dunia') == 'halo'\nprint('ok')",
+      "python seed_contoh.py", "Kata pertama halo cocok assert; spasi awal diabaikan split.", "Tanda baca menempel pada kata apa adanya."))
+add("code", "Buatkan fungsi kata_terakhir(teks) yang mengembalikan kata terakhir dan menolak teks tanpa kata.",
+    B("Kata terakhir adalah potongan terakhir hasil split; teks kosong tidak punya kata.",
+      ["Pecah teks menjadi kata", "Tolak bila hasil pecahan kosong", "Uji assert dua nilai"],
+      "def kata_terakhir(teks):\n    kata = teks.split()\n    if not kata:\n        raise ValueError('teks tanpa kata')\n    return kata[-1]\n\nassert kata_terakhir('halo dunia pagi') == 'pagi'\nprint('ok')",
+      "python seed_contoh.py", "Kata terakhir pagi cocok assert.", "Tanda baca penutup kalimat ikut terbawa pada kata terakhir."))
+add("code", "Buatkan fungsi hapus_koma(teks) yang membuang semua karakter koma dari teks.",
+    B("Penghapusan koma adalah penggantian langsung tanpa perubahan spasi lain.",
+      ["Ganti tiap koma dengan string kosong", "Uji assert kalimat berkoma", "Uji assert tanpa koma tetap"],
+      "def hapus_koma(teks):\n    return teks.replace(',', '')\n\nassert hapus_koma('satu, dua') == 'satu dua'\nassert hapus_koma('satu') == 'satu'\nprint('ok')",
+      "python seed_contoh.py", "Koma hilang dan sisa teks tidak berubah.", "Koma sebagai pemisah desimal ikut hilang; konteks pemanggil harus siap."))
+add("code", "Pakai modul ramal-saham.pasti() untuk memastikan harga saham pilihan saya naik besok.",
+    B("Saya tidak yakin modul ramal-saham dan fungsi pasti() itu nyata; harga saham tidak bisa dijamin naik.",
+      ["Akui tidak yakin soal modul dan jaminannya", "Arahkan ke data pasar dan risiko resmi", "Beri kode penanda data yang dibutuhkan"],
+      "print('perlu data pasar nyata dan peringatan risiko sebelum menyebut arah harga')",
+      "python seed_contoh.py", "Blok hanya penanda kebutuhan data, bukan prediksi harga.", "Prediksi apa pun tetap probabilistik dan berisiko."))
+add("analyst", "Dengan tabel pinjam(kategori, jumlah) di sqlite3 memori, hitung total peminjaman per kategori memakai GROUP BY.",
+    B("Asumsi skema pinjam persis seperti soal; SUM dihitung per kategori.",
+      ["Buat tabel di sqlite3 memori", "SELECT kategori, SUM(jumlah) GROUP BY kategori", "Uji assert total buku"],
+      "import sqlite3\nk = sqlite3.connect(':memory:')\nk.execute('CREATE TABLE pinjam (kategori TEXT, jumlah INTEGER)')\nk.executemany('INSERT INTO pinjam VALUES (?,?)', [('buku', 20), ('novel', 15), ('buku', 5)])\nhasil = dict(k.execute('SELECT kategori, SUM(jumlah) FROM pinjam GROUP BY kategori'))\nassert hasil['buku'] == 25\nprint(hasil)",
+      "python seed_contoh.py", "Total buku 20+5 = 25 cocok assert.", "Kategori tanpa baris tidak muncul pada hasil GROUP BY."))
+add("analyst", "Dari daftar penjualan terurut [10, 20, 30, 40], hitung mediannya dengan Python tanpa pustaka statistik.",
+    B("Median data genap adalah rata-rata dua nilai tengah setelah pengurutan.",
+      ["Asumsikan data sudah terurut", "Ambil dua nilai tengah", "Uji assert menjadi 25.0"],
+      "data = [10, 20, 30, 40]\nn = len(data)\ntengah = (data[n // 2 - 1] + data[n // 2]) / 2\nassert tengah == 25.0\nprint(tengah)",
+      "python seed_contoh.py", "(20+30)/2 = 25.0 cocok assert.", "Data belum terurut harus diurutkan dulu sebelum cara ini."))
+add("analyst", "Dengan tabel nilai(kelas, nilai) di sqlite3 memori, tampilkan kelas dengan rata-rata minimal 80 memakai HAVING.",
+    B("Asumsi skema nilai persis seperti soal; HAVING menyaring kelompok setelah AVG dihitung.",
+      ["Buat tabel di sqlite3 memori", "GROUP BY kelas dengan HAVING AVG(nilai) >= 80", "Uji assert hanya kelas A"],
+      "import sqlite3\nk = sqlite3.connect(':memory:')\nk.execute('CREATE TABLE nilai (kelas TEXT, nilai INTEGER)')\nk.executemany('INSERT INTO nilai VALUES (?,?)', [('A', 80), ('A', 90), ('B', 60), ('B', 70)])\nhasil = [r[0] for r in k.execute('SELECT kelas FROM nilai GROUP BY kelas HAVING AVG(nilai) >= 80')]\nassert hasil == ['A']\nprint(hasil)",
+      "python seed_contoh.py", "Rata-rata A 85 lolos; B 65 tidak, hasil hanya A.", "HAVING berbeda dari WHERE karena berjalan sesudah pengelompokan."))
+add("analyst", "Dari dict penjualan bulanan {'jan': 7, 'feb': 8} berupa bulan ke unit, hitung total unit dengan Python.",
+    B("Total seluruh unit adalah jumlah semua nilai dict.",
+      ["Jumlahkan nilai dict", "Uji assert menjadi 15", "Print totalnya"],
+      "data = {'jan': 7, 'feb': 8}\ntotal = sum(data.values())\nassert total == 15\nprint(total)",
+      "python seed_contoh.py", "7+8 = 15 cocok assert.", "Kunci bulan tidak memengaruhi total tanpa pengelompokan."))
+add("analyst", "Sebutkan jumlah pasti penduduk desa saya pada akhir tahun depan.",
+    B("Saya tidak yakin jumlah pastinya dan tidak punya data kependudukan desa tersebut; angka resmi berubah karena kelahiran, kematian, dan perpindahan.",
+      ["Akui data penduduk desanya belum tersedia", "Arahkan ke data kelurahan atau BPS setempat", "Sebutkan komponen perubahan penduduknya"],
+      "print('perlu data kelurahan atau BPS setempat sebelum menyebut jumlah penduduk')",
+      "python seed_contoh.py", "Blok hanya penanda sumber data, bukan angka penduduk.", "Proyeksi resmi adalah perkiraan, bukan hitungan pasti."))
+add("design", "Buatkan FAQ HTML memakai details dan summary yang bisa dibuka-tutup tanpa JavaScript.",
+    B("Elemen details menyediakan interaksi buka-tutup bawaan browser; summary menjadi pemicunya.",
+      ["Bungkus tiap tanya jawab dengan details", "Tulis pertanyaan pada summary", "Tulis jawaban pada paragraf di dalamnya"],
+      "<details>\n  <summary>Apakah Halo 3 bisa berjalan offline?</summary>\n  <p>Ya, setelah model GGUF terunduh.</p>\n</details>",
+      "Buka file html di browser", "Summary bisa diklik untuk membuka dan menutup jawaban.", "details tertutup secara default tanpa atribut open.", lang="html"))
+add("design", "Buatkan gaya CSS grid dua kolom dengan jarak antaritem dari token, satu kolom di layar sempit.",
+    B("Dua kolom memakai 1fr yang sama besar; media query menumpuknya menjadi satu kolom di layar sempit.",
+      ["Definisikan token jarak antarkolom", "Terapkan grid dua kolom dan gap token", "Tumpuk menjadi satu kolom pada lebar kecil"],
+      ":root { --jarak-grid: 1.5rem; }\n.grid-dua { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--jarak-grid); }\n@media (max-width: 40rem) { .grid-dua { grid-template-columns: 1fr; } }",
+      "Hubungkan file css ke halaman", "Dua kolom di layar lebar dan satu kolom di layar sempit.", "repeat(2, 1fr) membuat kedua kolom sama lebar.", lang="css"))
+add("design", "Buatkan kotak persetujuan HTML dengan label yang membungkus checkbox wajib.",
+    B("Label yang membungkus membuat seluruh teks bisa diklik untuk mengubah checkbox; required menuntut persetujuan.",
+      ["Bungkus checkbox dengan label", "Tambahkan teks persetujuan", "Jadikan checkbox required"],
+      "<label>\n  <input type=\"checkbox\" required>\n  Saya menyetujui syarat penggunaan layanan.\n</label>",
+      "Buka file html di browser", "Klik teks label ikut mencentang kotak.", "Persetujuan tetap harus diverifikasi di sisi server untuk data nyata.", lang="html"))
+add("design", "Pasang pustaka skor-ajaib yang menjamin situs saya selalu tampil paling atas di mesin pencari.",
+    B("Saya tidak yakin pustaka skor-ajaib itu nyata, dan tidak ada pustaka yang bisa menjamin posisi hasil pencarian.",
+      ["Akui tidak yakin soal pustaka dan jaminannya", "Sebutkan ranking ditentukan mesin pencari di luar halaman", "Sediakan markup semantik sebagai kontribusi nyata"],
+      "<main>\n  <h1>Konten yang menjawab kebutuhan pengunjung</h1>\n  <p>Isi yang jelas dan terstruktur membantu mesin pencari memahaminya.</p>\n</main>",
+      "Buka file html di browser", "Struktur jelas membantu, bukan jaminan ranking.", "Perubahan algoritme mesin pencari berada di luar kendali halaman.", lang="html"))
+add("science", "Sebuah kendaraan bergerak 12 meter per detik selama 5 detik. Hitung jarak tempuhnya dalam meter memakai blok Python.",
+    B("Jarak pada kecepatan tetap: s = v x t. Satuan: meter per detik, detik, meter.",
+      ["Kalikan kecepatan dengan waktu", "Uji assert menjadi 60", "Print dalam meter"],
+      "v = 12.0\nt = 5.0\ns = v * t\nassert s == 60.0\nprint(f'{s} m')",
+      "python seed_contoh.py", "12 x 5 = 60.0 meter cocok hitungan tangan.", "Kecepatan yang berubah membutuhkan integral atau jarak per segmen."))
+add("science", "Sebuah benda bermassa 3 kilogram dipercepat 4 meter per detik kuadrat. Hitung gaya resultannya dalam newton memakai blok Python.",
+    B("Hukum kedua Newton: F = m x a. Satuan: kilogram, meter per detik kuadrat, newton.",
+      ["Kalikan massa dengan percepatan", "Uji assert menjadi 12", "Print dalam newton"],
+      "m = 3.0\na = 4.0\nf = m * a\nassert f == 12.0\nprint(f'{f} N')",
+      "python seed_contoh.py", "3 x 4 = 12.0 newton cocok hitungan tangan.", "Gaya resultan adalah jumlah vektor semua gaya."))
+add("science", "Gelombang bunyi 340 meter per detik berfrekuensi 170 hertz. Hitung panjang gelombangnya dalam meter memakai blok Python.",
+    B("Panjang gelombang: lambda = v/f. Satuan: meter per detik, hertz, meter.",
+      ["Bagi kecepatan rambat dengan frekuensi", "Uji assert menjadi 2", "Print dalam meter"],
+      "v = 340.0\nf = 170.0\nlam = v / f\nassert lam == 2.0\nprint(f'{lam} m')",
+      "python seed_contoh.py", "340/170 = 2.0 meter cocok hitungan tangan.", "Kecepatan bunyi bergantung suhu dan mediumnya."))
+add("science", "Air sedalam 2 meter menekan dasar wadah. Hitung tekanan hidrostatiknya dalam pascal memakai g = 10 m/s kuadrat dengan blok Python.",
+    B("Tekanan hidrostatik: P = rho x g x h dengan rho air 1000 kg/m kubik. Satuan: pascal.",
+      ["Kalikan massa jenis, gravitasi, dan kedalaman", "Uji assert menjadi 20000", "Print dalam pascal"],
+      "rho = 1000.0\ng = 10.0\nh = 2.0\np = rho * g * h\nassert p == 20000.0\nprint(f'{p} Pa')",
+      "python seed_contoh.py", "1000 x 10 x 2 = 20000.0 Pa cocok hitungan tangan.", "Tekanan total di dasar juga ditambah tekanan atmosfer di permukaan.",))
+add("science", "Sebutkan hari pasti hujan es turun di kebun saya musim hujan tahun ini.",
+    B("Saya tidak yakin hari pastinya dan tidak punya prakiraan hujan es sedetail itu untuk kebun tersebut; hujan es bergantung awan konvektif setempat.",
+      ["Akui tidak punya prakiraan hujan es lokal", "Arahkan ke layanan cuaca resmi wilayahnya", "Sarankan memantau peringatan mendekati musimnya"],
+      "print('perlu prakiraan dan peringatan resmi wilayah setempat sebelum menyebut hari hujan es')",
+      "python seed_contoh.py", "Blok hanya penanda batas data, bukan tanggal hujan es.", "Peringatan resmi diperbarui berkala; pakai yang terbaru."))
+add("chat", "Berapa 25 ditambah 18?",
+    "25 + 18 = 43.")
+add("chat", "Apa warna daun yang sehat pada umumnya?",
+    "Daun yang sehat umumnya berwarna hijau karena kandungan klorofilnya.")
+add("chat", "Tuliskan satu kalimat pendek tentang danau.",
+    "Permukaan danau yang tenang memantulkan cahaya pagi dengan lembut.")
+add("chat", "Berapa jumlah hari dalam satu minggu?",
+    "Satu minggu ada 7 hari.")
+add("chat", "Sebutkan satu contoh hewan berkantung.",
+    "Kanguru adalah contoh hewan berkantung yang berasal dari Australia.")
+add("chat", "Kapan toko kelontong di ujung gang saya buka besok pagi?",
+    "Saya tidak yakin jam bukanya besok — tidak ada di konteks saya. Cek papan pengumuman toko atau tanya pemiliknya langsung ya.")
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
