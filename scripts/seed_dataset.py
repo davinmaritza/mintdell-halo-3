@@ -2162,8 +2162,6 @@ add("code", "Buatkan fungsi jumlahkan_bersarang(daftar_bersarang) yang menjumlah
       "python seed_contoh.py", "assert jumlahkan_bersarang([[1, 2], [3]]) == 6 lulus.", "Kedalaman lebih dari dua tingkat perlu perataan rekursif, contoh ini hanya dua tingkat."))
 add("chat", "Terjemahkan 'terima kasih banyak' ke bahasa Inggris.",
     "Terima kasih banyak dalam bahasa Inggris: *thank you very much*.")
-add("chat", "Berapa 25% dari 80?",
-    "25% dari 80 = 20.")
 add("chat", "Sebutkan satu sinonim kata 'cepat'.",
     "Satu sinonim 'cepat' adalah *pantas*.")
 add("chat", "Siapa nama guru piket di sekolah saya hari ini?",
@@ -2336,7 +2334,7 @@ add("design", "Pengguna pasti merasa tenang dan langsung membeli karena tombol s
     B("Saya tidak yakin warna biru pasti menenangkan semua pengguna dan membuat mereka membeli; tidak ada bukti itu di konteks saya.",
       ["Akui tidak yakin soal klaim pasti", "Tolak jaminan perilaku pengguna dari satu warna", "Sediakan CSS tombol biru sebagai titik awal uji"],
       ".tombol-biru { background: #1d4ed8; color: #ffffff; padding: 10px 18px; }",
-      "Uji perilaku pengguna nyata sebelum menyimpulkan efek warna", "CSS bukan bukti perilaku pengguna.", "Klaim efek warna perlu pengukuran lapangan."))
+      "Uji perilaku pengguna nyata sebelum menyimpulkan efek warna", "CSS bukan bukti perilaku pengguna.", "Klaim efek warna perlu pengukuran lapangan.", lang="css"))
 add("science", "Sebuah kendaraan bergerak 60 km/jam selama 2,5 jam. Hitung jarak tempuhnya dalam km dengan blok Python.",
     B("Jarak = kecepatan dikali waktu, bila satuan keduanya km/jam dan jam.",
       ["Kalikan kecepatan dengan waktu", "Uji assert hasilnya 150", "Print dalam km"],
@@ -2363,8 +2361,6 @@ add("chat", "Apa sinonim kata cepat?",
     "Sinonim cepat antara lain sigap, pantas, dan segera.")
 add("chat", "Tuliskan satu kalimat pendek tentang hujan pagi hari.",
     "Hujan pagi hari membuat udara terasa sejuk dan jalanan menjadi lengang.")
-add("chat", "Apa ibu kota Korea Selatan?",
-    "Ibu kota Korea Selatan adalah Seoul.")
 add("chat", "Halo, selamat malam. Apa kabar?",
     "Halo, selamat malam! Kabar baik, terima kasih. Bagaimana kabarmu?")
 add("chat", "Sebutkan satu warna yang ada di pelangi.",
