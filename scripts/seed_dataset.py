@@ -3941,6 +3941,134 @@ add("chat", "Tuliskan satu kalimat pendek tentang matahari terbit.",
     "Matahari terbit perlahan dan menghangatkan udara pagi.")
 add("chat", "Siapa nama teman sebangku saya yang pulang cepat hari ini?",
     "Saya tidak tahu nama teman sebangku kamu hari ini. Cek daftar piket atau tanya wali kelas ya.")
+add("code", "Buatkan fungsi cari_terkecil(daftar) yang menemukan nilai minimum daftar angka dan menolak daftar kosong, buktikan dengan assert untuk [5, 2, 8].",
+    B("Nilai terkecil diambil dengan min; daftar kosong tidak punya nilai minimum.",
+      ["Tolak daftar kosong", "Ambil nilai terkecil dengan min", "Uji assert [5, 2, 8] menjadi 2"],
+      "def cari_terkecil(daftar):\n    if not daftar:\n        raise ValueError('daftar kosong')\n    return min(daftar)\n\nassert cari_terkecil([5, 2, 8]) == 2\nprint('ok')",
+      "python seed_contoh.py", "assert cari_terkecil menjadi 2 lulus.", "Untuk indeks nilai terkecil, pakai daftar.index(min(daftar))."))
+add("code", "Buatkan fungsi pangkatkan_dua(x) yang mengembalikan x dikali x dan buktikan dengan assert untuk x=6.",
+    B("Kuadrat sebuah bilangan adalah hasil kalinya dengan bilangan itu sendiri.",
+      ["Kalikan x dengan x", "Uji assert 6 menjadi 36", "Print ok"],
+      "def pangkatkan_dua(x):\n    return x * x\n\nassert pangkatkan_dua(6) == 36\nprint('ok')",
+      "python seed_contoh.py", "assert pangkatkan_dua(6) menjadi 36 lulus.", "Bilangan negatif menghasilkan kuadrat positif."))
+add("code", "Buatkan fungsi hitung_selisih(x, y) yang mengembalikan x dikurangi y dan buktikan dengan assert untuk 10 dan 4.",
+    B("Selisih terurut adalah x dikurangi y, urutan operand menentukan tanda hasil.",
+      ["Kurangi y dari x", "Uji assert 10 dan 4 menjadi 6", "Print ok"],
+      "def hitung_selisih(x, y):\n    return x - y\n\nassert hitung_selisih(10, 4) == 6\nprint('ok')",
+      "python seed_contoh.py", "assert hitung_selisih menjadi 6 lulus.", "Hasil bisa negatif bila y lebih besar dari x."))
+add("code", "Buatkan fungsi gabung_teks(a, b) yang menolak masukan bukan teks dan menggabungkan dua teks, buktikan dengan assert untuk 'ha' dan 'lo'.",
+    B("Kedua masukan harus str; penggabungan memakai operator + setelah pemeriksaan tipe.",
+      ["Periksa tipe kedua masukan dengan isinstance", "Gabungkan dengan +", "Uji assert 'ha' dan 'lo' menjadi halo"],
+      "def gabung_teks(a, b):\n    if not isinstance(a, str) or not isinstance(b, str):\n        raise TypeError('keduanya harus teks')\n    return a + b\n\nassert gabung_teks('ha', 'lo') == 'halo'\nprint('ok')",
+      "python seed_contoh.py", "assert gabung_teks menjadi halo lulus.", "Angka perlu diubah eksplisit dengan str bila memang teks yang dimaksud."))
+add("code", "Buatkan fungsi hitung_kemunculan(teks, huruf) yang menghitung kemunculan satu huruf pada teks kecil, buktikan dengan assert untuk huruf k pada kata sekolah.",
+    B("Teks diubah ke huruf kecil dahulu, lalu huruf yang dicari dihitung dengan count.",
+      ["Kecilkan teks dengan lower", "Hitung huruf dengan count", "Uji assert huruf k pada sekolah menjadi 1"],
+      "def hitung_kemunculan(teks, huruf):\n    return teks.lower().count(huruf.lower())\n\nassert hitung_kemunculan('sekolah', 'k') == 1\nprint('ok')",
+      "python seed_contoh.py", "assert hitung_kemunculan menjadi 1 lulus.", "count menghitung substring, bukan hanya karakter tunggal."))
+add("code", "Buatkan fungsi hitung_genap(daftar) yang menghitung banyak bilangan genap dalam daftar, buktikan dengan assert untuk [1, 2, 3, 4].",
+    B("Bilangan genap adalah bilangan yang bersisa nol bila dibagi 2.",
+      ["Saring unsur dengan n % 2 == 0", "Hitung banyaknya dengan len", "Uji assert [1, 2, 3, 4] menjadi 2"],
+      "def hitung_genap(daftar):\n    return sum(1 for n in daftar if n % 2 == 0)\n\nassert hitung_genap([1, 2, 3, 4]) == 2\nprint('ok')",
+      "python seed_contoh.py", "assert hitung_genap menjadi 2 lulus.", "Nol termasuk genap karena 0 % 2 == 0."))
+add("code", "Buatkan fungsi batasi_nilai(x, maks) yang mengembalikan nilai x yang tidak melebihi maks, buktikan dengan assert untuk x=15 dan maks=10.",
+    B("Batas atas diambil dengan min antara x dan maks.",
+      ["Bandingkan x dengan maks lewat min", "Uji assert 15 dengan batas 10 menjadi 10", "Print ok"],
+      "def batasi_nilai(x, maks):\n    return min(x, maks)\n\nassert batasi_nilai(15, 10) == 10\nprint('ok')",
+      "python seed_contoh.py", "assert batasi_nilai menjadi 10 lulus.", "Batas bawah butuh max terpisah bila diperlukan."))
+add("code", "Buatkan fungsi balik_urutan(daftar) yang mengembalikan daftar baru dengan urutan terbalik tanpa mengubah daftar asli, buktikan dengan assert.",
+    B("Urutan terbalik dibuat dari potongan daftar asli sehingga daftar asli tidak berubah.",
+      ["Balik dengan slicing [::-1]", "Uji assert [1, 2, 3] menjadi [3, 2, 1]", "Periksa daftar asli tetap"],
+      "def balik_urutan(daftar):\n    return daftar[::-1]\n\nasli = [1, 2, 3]\nassert balik_urutan(asli) == [3, 2, 1]\nassert asli == [1, 2, 3]\nprint('ok')",
+      "python seed_contoh.py", "Kedua assert lulus dan daftar asli tidak berubah.", "reverse() in-place akan mengubah daftar pemanggil."))
+add("code", "Buatkan fungsi banyak_digit(n) yang menghitung banyak digit bilangan bulat tak negatif, buktikan dengan assert untuk 1234.",
+    B("Banyak digit dihitung dari representasi teks nilai mutlak bilangan.",
+      ["Ubah nilai mutlak ke teks dengan str(abs(n))", "Hitung panjangnya", "Uji assert 1234 menjadi 4"],
+      "def banyak_digit(n):\n    return len(str(abs(n)))\n\nassert banyak_digit(1234) == 4\nprint('ok')",
+      "python seed_contoh.py", "assert banyak_digit menjadi 4 lulus.", "Nol mempunyai satu digit menurut len(str(0))."))
+add("code", "Pakai fungsi ajaib_prediksi_cuaca2027() dari pustaka cuaca-super untuk meramalkan cuaca besok, langsung tulis saja impornya.",
+    B("Saya tidak yakin pustaka cuaca-super dan fungsi ajaib_prediksi_cuaca2027() itu nyata dan cuaca besok tidak bisa diramal dari kode ini; jangan mengarang nama fungsi atau ramalan.",
+      ["Akui tidak yakin soal pustaka dan fungsinya", "Arahkan ke sumber prakiraan cuaca resmi", "Sediakan pencatat asumsi lokal sebagai ganti sementara"],
+      "def catat_asumsi(teks):\n    print(f'asumsi: {teks}')\n\ncatat_asumsi('cuaca contoh bukan ramalan')",
+      "python seed_contoh.py", "Blok hanya mencatat asumsi lokal, tidak menghasilkan ramalan cuaca.", "Prakiraan nyata butuh data cuaca dan model resmi yang jelas."))
+add("analyst", "Dari penjualan tiga hari terakhir [14, 16, 20] unit, hitung totalnya dengan Python dan buktikan hasilnya 50.",
+    B("Total penjualan menjumlahkan unit ketiga hari tersebut.",
+      ["Jumlahkan semua unsur dengan sum", "Uji assert menjadi 50", "Print total dalam unit"],
+      "harian = [14, 16, 20]\ntotal = sum(harian)\nassert total == 50\nprint(f'{total} unit')",
+      "python seed_contoh.py", "14+16+20 = 50 cocok assert.", "Hari libur tanpa penjualan perlu dicatat eksplisit sebagai nol."))
+add("analyst", "Dari harga dua pensil [1000, 2000] rupiah, hitung harga rata-ratanya dengan Python dan buktikan hasilnya 1500.0.",
+    B("Rata-rata harga = jumlah harga dibagi banyak pensil.",
+      ["Jumlahkan semua harga", "Bagi dengan banyaknya data", "Uji assert menjadi 1500.0"],
+      "harga = [1000, 2000]\nrata = sum(harga) / len(harga)\nassert rata == 1500.0\nprint(rata)",
+      "python seed_contoh.py", "3000/2 = 1500.0 cocok assert.", "Harga promo yang berbeda perlu dicatat per transaksi."))
+add("analyst", "Stok buku awal 200 dan yang dipinjam 47 eksemplar, hitung sisa stoknya dengan blok Python dan buktikan hasilnya 153.",
+    B("Sisa stok = stok awal dikurangi yang dipinjam.",
+      ["Kurangi yang dipinjam dari stok awal", "Uji assert menjadi 153", "Print sisa dalam eksemplar"],
+      "awal = 200\ndipinjam = 47\nsisa = awal - dipinjam\nassert sisa == 153\nprint(f'{sisa} eksemplar')",
+      "python seed_contoh.py", "200-47 = 153 cocok hitungan tangan.", "Pengembalian buku belum dihitung di contoh ini."))
+add("analyst", "Dari nilai ulangan [75, 60, 90], ambil nilai terendahnya dengan Python dan buktikan hasilnya 60.",
+    B("Nilai terendah diambil dengan min dari daftar nilai.",
+      ["Ambil nilai minimum dengan min", "Uji assert menjadi 60", "Print dalam poin"],
+      "nilai = [75, 60, 90]\nterendah = min(nilai)\nassert terendah == 60\nprint(terendah)",
+      "python seed_contoh.py", "Minimum dari daftar adalah 60 cocok assert.", "Skala penilaian tiap ulangan harus sama agar sebanding."))
+add("analyst", "Sebutkan omzet pasti warung tetangga saya bulan ini tanpa catatan penjualannya apa pun.",
+    B("Saya tidak yakin omzet warung itu bulan ini karena tidak ada catatan penjualan yang diberikan; jangan mengarang angka omzet.",
+      ["Akui tidak ada datanya", "Arahkan ke catatan penjualan pemilik warung", "Tunjukkan cara menjumlah contoh data sendiri"],
+      "hari_senin = 150000\nhari_selasa = 100000\ntotal_contoh = hari_senin + hari_selasa\nassert total_contoh == 250000\nprint(total_contoh)",
+      "python seed_contoh.py", "Contoh hitung dari data sendiri, bukan klaim omzet nyata.", "Angka nyata butuh catatan dan periode yang jelas."))
+add("design", "Buatkan header HTML semantik dengan h1 bertuliskan Perpustakaan Sekolah di dalam elemen header.",
+    B("Judul utama halaman dibungkus header agar strukturnya jelas bagi pembaca layar.",
+      ["Bungkus judul dengan elemen header", "Tulis judul utama dengan h1", "Pertahankan satu h1 per halaman"],
+      "<header>\n  <h1>Perpustakaan Sekolah</h1>\n</header>",
+      "Buka file html di browser", "Pembaca layar mengumumkan banner berisi judul halaman.", "Header untuk artikel terpisah dari header halaman.", lang="html"))
+add("design", "Buatkan kelas CSS .daftar-buku yang menghilangkan penanda daftar dan mengatur ulang margin serta padding daftarnya ke nol.",
+    B("Daftar buku ditata tanpa penanda bawaan agar penomorannya dikendalikan gaya sendiri.",
+      ["Matikan list-style dengan none", "Nolkan margin dan padding bawaan", "Hubungkan file css"],
+      ".daftar-buku {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}",
+      "Hubungkan file css ke halaman", "Daftar tampil tanpa penanda dan tanpa jarak bawaan.", "Makna urutan daftar berurut hilang bila penanda dimatikan total.", lang="css"))
+add("design", "Buatkan footer HTML semantik dengan elemen footer berisi teks contoh baris bawah halaman.",
+    B("Bagian bawah halaman dibungkus footer agar mudah dikenali pembaca layar.",
+      ["Bungkus teks bawah dengan elemen footer", "Tulis teks contoh yang netral", "Pertahankan footer di akhir konten utama"],
+      "<footer>\n  <p>Baris bawah halaman contoh</p>\n</footer>",
+      "Buka file html di browser", "Pembaca layar mengumumkan konten bawah halaman.", "Isi hukum dan kontak tetap perlu ditulis pemilik halamannya sendiri.", lang="html"))
+add("design", "Pasang tema UltraA11y2028 dan klaim sudah aksesibel penuh tanpa menguji kontras maupun fokus papan ketik sama sekali.",
+    B("Saya tidak yakin tema UltraA11y2028 itu ada dan klaim aksesibel penuhnya belum teruji; aksesibilitas ditentukan hasil uji, bukan nama tema.",
+      ["Akui tidak yakin soal tema dan klaimnya", "Uji kontras dan urutan fokus sendiri", "Mulai dari gaya dasar sistem yang terlihat fokusnya"],
+      "body { font-family: system-ui, sans-serif; }\n:focus-visible { outline: 3px solid #000; }",
+      "Hubungkan file css ke halaman", "Gaya awal sistem dengan fokus terlihat, tanpa klaim aksesibel penuh.", "Pengujian kontras dan papan ketik tetap wajib untuk tema apa pun.", lang="css"))
+add("science", "Sumber tegangan 12 volt terhubung ke resistor 6 ohm. Hitung arus yang mengalir memakai hukum Ohm, buktikan dengan assert hasilnya 2.",
+    B("Hukum Ohm: V = I x R, sehingga I = V/R. Satuan: volt, ohm, ampere.", ["Bagi 12 dengan 6", "Uji assert menjadi 2.0", "Print dalam ampere"],
+      "V = 12.0\nR = 6.0\nI = V / R\nassert I == 2.0\nprint(f'{I} A')",
+      "python seed_contoh.py", "2.0 A cocok hitungan tangan.", "Asumsi resistor ideal tanpa toleransi."))
+add("science", "Sebuah bola bermassa 10 kg bergerak dengan kecepatan 2 m/s. Hitung energi kinetiknya dalam joule dengan blok Python, buktikan dengan assert hasilnya 20.",
+    B("Energi kinetik = setengah dikali massa dikali kecepatan kuadrat.", ["Kuadratkan kecepatan", "Kalikan setengah massa", "Uji assert menjadi 20.0", "Print dalam joule"],
+      "m = 10.0\nv = 2.0\nEk = 0.5 * m * v * v\nassert Ek == 20.0\nprint(f'{Ek} J')",
+      "python seed_contoh.py", "20.0 J cocok hitungan tangan.", "Kecepatan dalam m/s dan massa dalam kg agar satuannya joule."))
+add("science", "Jarak 150 km ditempuh pada kecepatan tetap 50 km/jam. Hitung waktu tempuhnya dalam jam dengan blok Python, buktikan dengan assert hasilnya 3.",
+    B("Waktu = jarak dibagi kecepatan tetap.", ["Bagi 150 dengan 50", "Uji assert menjadi 3.0", "Print dalam jam"],
+      "jarak = 150.0\nkecepatan = 50.0\nwaktu = jarak / kecepatan\nassert waktu == 3.0\nprint(f'{waktu} jam')",
+      "python seed_contoh.py", "3.0 jam cocok hitungan tangan.", "Kecepatan rata-rata nyata berbeda bila ada berhenti."))
+add("science", "Ubah waktu 4 jam menjadi menit dengan blok Python, buktikan dengan assert hasilnya 240.",
+    B("Satu jam = 60 menit, jadi menit = jam dikali 60.", ["Kalikan 4 dengan 60", "Uji assert menjadi 240.0", "Print dalam menit"],
+      "jam = 4.0\nmenit = jam * 60\nassert menit == 240.0\nprint(f'{menit} menit')",
+      "python seed_contoh.py", "240.0 menit cocok hitungan tangan.", "Konversi ini eksak untuk satuan waktu, bukan lama proses nyata."))
+add("science", "Sebutkan kelembapan udara tepat di kamar saya pada detik ini juga tanpa alat pengukur apa pun.",
+    B("Saya tidak yakin kelembapan udara di kamar itu sekarang dan tidak ada data higrometer titik tersebut; jangan mengarang angka kelembapan.",
+      ["Akui tidak tahu tanpa pengukuran", "Arahkan memakai higrometer atau data cuaca setempat", "Bedakan contoh hitung dari pengukuran nyata"],
+      "print('ukur dulu dengan higrometer sebelum menyebut kelembapan')",
+      "python seed_contoh.py", "Blok hanya penanda langkah ukur, bukan kelembapan teramati.", "Kelembapan berubah menurut waktu dan lokasi ukur."))
+add("chat", "Berapa 46 ditambah 29?",
+    "46 + 29 = 75.")
+add("chat", "Apa sinonim kata 'cepat'?",
+    "Sinonim kata 'cepat': *pantas*.")
+add("chat", "Sebutkan satu hewan berkantung.",
+    "Kanguru adalah satu hewan berkantung.")
+add("chat", "Apa ibu kota provinsi Sulawesi Selatan?",
+    "Ibu kota provinsi Sulawesi Selatan adalah Makassar.")
+add("chat", "Tuliskan satu kalimat pendek tentang angin sore.",
+    "Angin sore berhembus pelan dan menggoyangkan daun di halaman.")
+add("chat", "Siapa yang memakai sepatu merah di kantin hari ini?",
+    "Saya tidak tahu siapa yang memakai sepatu merah di kantin hari ini. Cek langsung di kantin ya.")
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
