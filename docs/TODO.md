@@ -13,7 +13,7 @@ Kerjakan berurutan. Tiap fase punya "selesai kalau" supaya jelas kapan boleh lan
 - [x] Siapkan `requirements.txt` dengan versi library dikunci (2026-12-13)
 - [x] Buat repo Hugging Face private: `seinsui/mintdell-halo-3` dan `seinsui/mintdell-halo-3-GGUF` (2026-12-13). Catatan: akun HF aktif adalah `seinsui`, bukan `davinmaritza`
 - [x] Cek model card Qwen2.5-Coder-7B-Instruct: lisensi dan syarat atribusi - Apache 2.0, tidak gated (2026-12-13)
-- [ ] Cek ketersediaan nama "Halo" di Hugging Face dan DJKI - HF: nama `halo-3` bebas, tapi "Halo 3" merek Microsoft/Xbox; DJKI belum dicek
+- [x] Cek ketersediaan nama "Halo" di Hugging Face dan DJKI (2026-12-17, PDKI pdki-indonesia.dgip.go.id, tab Normal/Merek) - HF: nama `halo-3` bebas, tapi "Halo 3" merek Microsoft/Xbox. DJKI: pencarian persis "HALO 3" dan "MINTDELL HALO 3" tidak ada data; tetapi "HALO" saja 328 data (185 berstatus Didaftar/Dalam Proses bila disaring), termasuk "Halo+" Telkomsel (kelas 35/38) dan yang paling relevan "Halo AI" DID2025081583, TM Didaftar, kelas 9, "perangkat lunak kecerdasan buatan", pemilik PT AFG VENTURA TEKNOLOGI. Kesimpulan: nama BELUM aman untuk rilis publik sebagai merek software AI — unsur dominan HALO ramai dan ada kemiripan kelas 9 yang persis. Sebelum rilis: penelusuran PDKI lanjutan (fonetik + kelas 9/42) lewat konsultan KI terdaftar; Disclaimer PDKI sendiri menyatakan hasil ini bukan jaminan.
 
 Selesai kalau: repo dan Drive siap, lisensi base sudah dibaca.
 
