@@ -4691,7 +4691,6 @@ _tambah("science", "Pada menit apa persis hujan deras akan mulai turun di desa s
 
 for _prompt, _jawab in [
         ("Apa bahasa Inggrisnya 'selamat tinggal'?", "Selamat tinggal dalam bahasa Inggris: *goodbye*."),
-        ("Jawab singkat: berapa 15 dikali 4?", "15 x 4 = 60."),
         ("Sebutkan nama planet terdekat dari Matahari.", "Merkurius adalah planet terdekat dari Matahari."),
         ("Sebutkan satu warna pada lampu lalu lintas selain merah.", "Hijau adalah satu warna pada lampu lalu lintas selain merah."),
         ("Apa arti kata 'antrean' dalam satu kalimat pendek?", "Antrean adalah barisan orang yang menunggu giliran secara tertib."),
@@ -4980,7 +4979,6 @@ for _prompt, _jawab in [
         ("Apa bahasa Inggrisnya 'ruang baca'?", "Ruang baca dalam bahasa Inggris: *reading room*."),
         ("Jawab singkat: berapa 17 dikali 6?", "17 x 6 = 102."),
         ("Jawab singkat: berapa 250 dikurang 88?", "250 - 88 = 162."),
-        ("Jawab singkat: berapa 9 pangkat 2?", "9 pangkat 2 = 81."),
         ("Jawab singkat: berapa 156 dibagi 13?", "156 dibagi 13 = 12."),
         ("Sebutkan planet terjauh dari Matahari.", "Neptunus adalah planet terjauh dari Matahari."),
         ("Apa ibu kota provinsi Kalimantan Selatan?", "Ibu kota provinsi Kalimantan Selatan adalah Banjarmasin."),
@@ -4988,7 +4986,6 @@ for _prompt, _jawab in [
         ("Apa bahasa Inggrisnya 'pinjam buku'?", "Pinjam buku dalam bahasa Inggris: *borrow a book*."),
         ("Hari apa setelah hari Minggu?", "Hari setelah Minggu adalah Senin."),
         ("Bulan ke-9 dalam setahun apa namanya?", "Bulan ke-9 dalam setahun adalah September."),
-        ("Berapa jumlah hari dalam seminggu?", "Jumlah hari dalam seminggu adalah 7 hari."),
         ("Apa lawan kata 'meminjam' dalam konteks perpustakaan?", "Lawan kata meminjam dalam konteks perpustakaan adalah *mengembalikan*.")]:
     add("chat", _prompt, _jawab)
 for _prompt, _jawab in [
@@ -5969,6 +5966,270 @@ for _data in _AN_DATASETS:
          f"assert growth == {_growth}",
          "print(f'growth={growth:.2f}%')"],
         [f"growth={_growth:.2f}%"], "Hitung (mar-jan)/jan*100 dari total per bulan")
+
+# --- batch perluasan Fase 5a (2026-12-18): science parametrik +60, code parametrik +60 ---
+for _v, _t in [(8, 15), (12, 20), (5, 45), (18, 10), (7, 30), (25, 12), (9, 25), (14, 40), (6, 55), (20, 8)]:
+    _s = _v * _t
+    _kode = f"v = {_v}.0\nt = {_t}.0\ns = v * t\nassert s == {_s}.0\nprint(str(s) + ' m')"
+    _tambah("science", f"Kendaraan bergerak {_v} m/s selama {_t} detik dengan kecepatan tetap. Berapa jaraknya dalam meter? Tulis blok Python dan tampilkan satuannya.",
+            "Jarak = kecepatan dikali waktu dengan kecepatan tetap; satuan m/s dikali s menghasilkan meter.",
+            ["Kalikan kecepatan dengan waktu", "Uji assert jarak", "Print dalam meter"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Bila kecepatan berubah, jarak adalah jumlah jarak tiap selang waktu, bukan satu hasil kali.")
+for _volt, _ampere in [(12, 2), (24, 3), (9, 5), (48, 1), (6, 4), (220, 2), (15, 6), (18, 3), (30, 2), (10, 7)]:
+    _harap = _volt * _ampere
+    _kode = f"V = {_volt}.0\nI = {_ampere}.0\nP = V * I\nassert P == {_harap}.0\nprint(str(P) + ' W')"
+    _tambah("science", f"Tegangan {_volt} volt dialiri arus {_ampere} ampere. Hitung daya listriknya dalam watt dengan blok Python dan tampilkan rumusnya.",
+            "Daya listrik untuk arus searah: P = V dikali I. Satuan: volt dikali ampere menghasilkan watt.",
+            ["Substitusi V dan I dari soal", "Kalikan keduanya", "Uji assert lalu print dalam watt"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Untuk arus bolak-balik, daya nyata butuh faktor daya, bukan hanya V kali I.")
+for _m, _v in [(2, 6), (4, 5), (6, 4), (8, 3), (10, 7), (3, 8), (5, 6), (12, 4), (7, 5), (9, 2)]:
+    _e = 0.5 * _m * _v * _v
+    _kode = f"m = {_m}.0\nv = {_v}.0\nEk = 0.5 * m * v * v\nassert Ek == {_e}\nprint(str(Ek) + ' J')"
+    _tambah("science", f"Benda bermassa {_m} kg bergerak {_v} m/s. Berapa energi kinetiknya dalam joule? Tulis blok Python dan tampilkan satuannya.",
+            "Energi kinetik = 0,5 * massa * kecepatan kuadrat; satuan joule.",
+            ["Kuadratkan kecepatan", "Kalikan 0,5 * massa * v^2", "Uji assert lalu print dalam joule"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Kecepatan dalam rumus adalah kelajuan relatif terhadap kerangka acuan yang dipakai.")
+for _p, _l in [(12, 7), (15, 4), (9, 9), (20, 6), (11, 13), (8, 17), (25, 3), (14, 14), (6, 21), (18, 5)]:
+    _a = _p * _l
+    _kode = f"p = {_p}.0\nl = {_l}.0\nA = p * l\nassert A == {_a}.0\nprint(str(A) + ' m2')"
+    _tambah("science", f"Persegi panjang berukuran panjang {_p} m dan lebar {_l} m. Berapa luasnya dalam meter persegi? Tulis blok Python dan tampilkan satuannya.",
+            "Luas persegi panjang = panjang dikali lebar; satuan meter persegi.",
+            ["Kalikan panjang dengan lebar", "Uji assert luas", "Print dalam meter persegi"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Rumus ini hanya untuk persegi panjang; bentuk miring butuh tinggi tegak lurus.")
+for _c in [0, 5, 10, 15, 20, 25, 30, 35, 40, 100]:
+    _f = _c * 9 / 5 + 32
+    _kode = f"C = {_c}.0\nF = C * 9 / 5 + 32\nassert F == {_f}\nprint(str(F) + ' F')"
+    _tambah("science", f"Suhu {_c} derajat Celsius berapa derajat Fahrenheit? Tulis blok Python konversinya dan tampilkan satuannya.",
+            "Fahrenheit = Celsius dikali 9/5 ditambah 32.",
+            ["Pasang rumus konversi", "Uji assert hasil Fahrenheit", "Print dalam Fahrenheit"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Rumus ini untuk skala suhu saja, bukan selisih suhu (selisih 1C = 1,8F tanpa +32).")
+for _km in [0.5, 1.5, 2.5, 3.5, 4.5, 6.5, 7.5, 8.5, 12.5, 25.5]:
+    _mtr = _km * 1000
+    _kode = f"km = {_km}\nm = km * 1000\nassert m == {_mtr}\nprint(str(m) + ' m')"
+    _tambah("science", f"Ubah jarak {_km} kilometer menjadi meter dengan blok Python dan tampilkan satuannya.",
+            "Satu kilometer sama dengan 1000 meter, sehingga meter = kilometer dikali 1000.",
+            ["Kalikan kilometer dengan 1000", "Uji assert hasil meter", "Print dalam meter"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Faktor 1000 persis untuk kilometer ke meter, bukan aproksimasi.")
+
+for _trans in [[("buku", 2, 15000), ("pulpen", 3, 3000)], [("tas", 1, 75000), ("botol", 2, 12000)],
+               [("sepatu", 1, 250000), ("kaos kaki", 3, 15000)], [("nasi", 4, 10000), ("teh", 4, 4000)],
+               [("buku", 5, 12000), ("penggaris", 2, 5000)], [("jaket", 2, 180000), ("topi", 1, 45000)],
+               [("susu", 6, 8000), ("roti", 3, 9000)], [("pulsa", 2, 25000), ("kuota", 1, 50000)],
+               [("kursi", 4, 85000), ("lampu", 2, 35000)], [("mainan", 3, 28000), ("balon", 10, 2000)],
+               [("kopi", 5, 9000), ("gula", 2, 14000)], [("daging", 2, 95000), ("sayur", 4, 6000)]]:
+    _total = sum(_q * _h for _n, _q, _h in _trans)
+    _kode = (f"transaksi = {_trans!r}\n"
+             f"total = sum(jumlah * harga for _nama, jumlah, harga in transaksi)\n"
+             f"assert total == {_total}\nprint('total=' + str(total))")
+    _tambah("code", f"Buatkan perhitungan total belanja dari daftar transaksi (nama, jumlah, harga) {_trans}; kembalikan totalnya dan buktikan dengan assert.",
+            "Total belanja = jumlah transaksi dikali harga satuannya, dijumlahkan semua.",
+            ["Kalikan jumlah dengan harga tiap baris", "Jumlahkan semua baris", "Uji assert total"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Diskon dan ongkir belum termasuk; tambah sebagai langkah terpisah bila soal memintanya.")
+for _harga, _persen in [(100000, 10), (250000, 20), (80000, 25), (150000, 15), (500000, 30), (120000, 5),
+                        (200000, 40), (90000, 10), (350000, 12), (60000, 20), (450000, 18), (110000, 8)]:
+    _bayar = _harga - _harga * _persen // 100
+    _kode = (f"def harga_akhir(harga, persen_diskon):\n    return harga - harga * persen_diskon // 100\n\n"
+             f"assert harga_akhir({_harga}, {_persen}) == {_bayar}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi harga_akhir(harga, persen_diskon) yang mengembalikan harga setelah diskon; buktikan untuk harga {_harga} dengan diskon {_persen} persen.",
+            "Harga akhir = harga dikurangi potongan persen dari harga.",
+            ["Hitung potongan dari persen", "Kurangi dari harga awal", "Uji assert satu kasus diskon"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Pembulatan rupiah selalu dibulatkan ke bawah di sini; kasus bisnis nyata bisa berbeda.")
+for _daftar in [[(80, 2), (90, 3), (70, 1)], [(75, 1), (85, 2), (95, 2), (60, 1)],
+                [(88, 3), (76, 2)], [(92, 2), (84, 2), (78, 1), (96, 3)],
+                [(70, 4), (90, 1)], [(81, 2), (79, 3), (83, 2)],
+                [(100, 1), (60, 1), (80, 2)], [(74, 3), (86, 1), (90, 2)],
+                [(65, 2), (75, 2), (85, 2)], [(95, 4), (55, 1)],
+                [(82, 1), (88, 4), (71, 2)], [(90, 3), (82, 3)]]:
+    _harap = round(sum(_n * _b for _n, _b in _daftar) / sum(_b for _n, _b in _daftar), 2)
+    _kode = (f"def rata_tertimbang(daftar):\n    return round(sum(n * b for n, b in daftar) / sum(b for _n, b in daftar), 2)\n\n"
+             f"assert rata_tertimbang({_daftar}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi rata_tertimbang(daftar) untuk daftar pasangan (nilai, bobot) {_daftar}; kembalikan rata-rata tertimbangnya dan buktikan dengan assert.",
+            "Rata-rata tertimbang = jumlah nilai kali bobot dibagi jumlah bobot.",
+            ["Jumlahkan nilai kali bobot", "Bagi dengan jumlah bobot", "Uji assert hasil terbulatkan"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Daftar kosong akan membagi dengan nol; validasi pemanggil sebelum memakai fungsi ini.")
+for _c in [-10, 0, 5, 15, 20, 27, 33, 37, 45, 100, 80, 60]:
+    _f = round(_c * 9 / 5 + 32, 1)
+    _kode = (f"def c_to_f(celsius):\n    return round(celsius * 9 / 5 + 32, 1)\n\n"
+             f"assert c_to_f({_c}) == {_f}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi c_to_f(celsius) yang mengonversi suhu Celsius ke Fahrenheit; buktikan untuk {_c} derajat.",
+            "Fahrenheit = Celsius dikali 9/5 ditambah 32, dibulatkan satu desimal.",
+            ["Terapkan rumus konversi", "Bulatkan satu desimal", "Uji assert satu suhu"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Untuk selisih suhu tidak ada tambahan 32; rumus ini untuk pembacaan suhu mutlak.")
+for _data in [[("apel", 3), ("jeruk", 5), ("apel", 2), ("mangga", 4)],
+              [("buku", 7), ("pulpen", 2), ("buku", 1), ("tas", 3), ("pulpen", 5)],
+              [("nasi", 10), ("lauk", 6), ("nasi", 4)],
+              [("kelereng", 12), ("kelereng", 3), ("gasing", 7)],
+              [("sabun", 4), ("sampo", 2), ("sabun", 6), ("pasta", 5)],
+              [("kopi", 9), ("gula", 3), ("kopi", 1), ("teh", 8)],
+              [("kursi", 2), ("meja", 1), ("kursi", 5), ("lampu", 4)],
+              [("bola", 3), ("raket", 2), ("bola", 6)],
+              [("telur", 12), ("susu", 5), ("telur", 8), ("roti", 4)],
+              [("pensil", 10), ("pulpen", 10), ("pensil", 5)],
+              [("jeruk", 7), ("apel", 9), ("jeruk", 3)],
+              [("bata", 20), ("semen", 6), ("bata", 15), ("cat", 4)]]:
+    _harap = {}
+    for _n, _j in _data:
+        _harap[_n] = _harap.get(_n, 0) + _j
+    _kode = (f"def total_per_nama(daftar):\n    hasil = {{}}\n    for nama, jumlah in daftar:\n"
+             f"        hasil[nama] = hasil.get(nama, 0) + jumlah\n    return hasil\n\n"
+             f"assert total_per_nama({_data}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi total_per_nama(daftar) yang menjumlahkan jumlah per nama dari daftar (nama, jumlah) {_data}; buktikan dengan assert.",
+            "Jumlah per nama dijumlahkan dengan akumulator dict get.",
+            ["Siapkan dict hasil kosong", "Tambahkan tiap jumlah ke nama yang sama", "Uji assert dict hasil"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Urutan kunci mengikuti kemunculan pertama; bandingkan dict tidak bergantung urutan.")
+for _sembarang in [(1, 100), (50, 200), (7, 13), (1000, 250), (33, 77), (5, 5), (19, 41), (128, 64), (9, 81), (200, 3), (64, 96), (11, 111)]:
+    _a, _b = _sembarang
+    _kode = (f"def selisih(a, b):\n    return a - b\n\n"
+             f"assert selisih({_a}, {_b}) == {_a - _b}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi selisih(a, b) yang mengembalikan a dikurangi b; buktikan untuk a={_a} dan b={_b}.",
+            "Selisih dua bilangan adalah a dikurangi b apa adanya.",
+            ["Kurangi b dari a", "Uji assert satu pasangan"], _kode,
+            "python seed_contoh.py", _TEST_KODE, "Hasil boleh negatif bila b lebih besar; tidak ada nilai mutlak di sini.")
+
+# --- batch perluasan Fase 5a lanjutan (2026-12-18): analyst task baru +36, design +36, chat +40 ---
+for _idx, _data in enumerate(_AN_DATASETS):
+    _regions = []
+    for _r, _b, _a, _u in _data:
+        if _r not in _regions:
+            _regions.append(_r)
+    _by_region_amt, _by_month_amt, _by_month_unit = {}, {}, {}
+    for _r, _b, _a, _u in _data:
+        _by_region_amt[_r] = _by_region_amt.get(_r, 0) + _a
+        _by_month_amt[_b] = _by_month_amt.get(_b, 0) + _a
+        _by_month_unit[_b] = _by_month_unit.get(_b, 0) + _u
+    _grand = sum(_by_region_amt.values())
+    _rata = round(_grand / len(_data), 2)
+    _fokus = _regions[_idx % len(_regions)]
+    _share = round(_by_region_amt[_fokus] / _grand * 100, 2)
+    _d_jf = _by_month_amt["feb"] - _by_month_amt["jan"]
+    _d_fm = _by_month_amt["mar"] - _by_month_amt["feb"]
+    _min_amt = {r: min(_a for _rr, _b, _a, _u in _data if _rr == r) for r in _regions}
+    _rentang = max(_a for _rr, _b, _a, _u in _data if _rr == _fokus) - min(_a for _rr, _b, _a, _u in _data if _rr == _fokus)
+    _count_bulan = {b: sum(1 for _r, _bb, _a, _u in _data if _bb == b) for b in ("jan", "feb", "mar")}
+    _an_scalar_task(_data, f"Berapa persen share total amount region {_fokus} dari grand total?",
+        ["hasil = dict(k.execute('SELECT region, SUM(amount) FROM sales GROUP BY region'))",
+         f"assert hasil == {_by_region_amt!r}",
+         f"share = round(hasil['{_fokus}'] / sum(hasil.values()) * 100, 2)",
+         f"assert share == {_share}",
+         "print(f'share_{fokus}=' + format(share, '.2f') + '%')".replace("{fokus}", _fokus)],
+        [f"share_{_fokus}={_share:.2f}%"], "Bagi total region fokus dengan grand total lalu kalikan 100")
+    _an_scalar_task(_data, "Berapa selisih total amount bulan feb terhadap jan?",
+        ["hasil = dict(k.execute('SELECT bulan, SUM(amount) FROM sales GROUP BY bulan'))",
+         f"assert hasil == {_by_month_amt!r}",
+         "delta = hasil['feb'] - hasil['jan']",
+         f"assert delta == {_d_jf}",
+         "print(f'delta_jan_feb={delta}')"],
+        [f"delta_jan_feb={_d_jf}"], "Kurangkan total jan dari total feb per bulan")
+    _an_scalar_task(_data, "Berapa selisih total amount bulan mar terhadap feb?",
+        ["hasil = dict(k.execute('SELECT bulan, SUM(amount) FROM sales GROUP BY bulan'))",
+         f"assert hasil == {_by_month_amt!r}",
+         "delta = hasil['mar'] - hasil['feb']",
+         f"assert delta == {_d_fm}",
+         "print(f'delta_feb_mar={delta}')"],
+        [f"delta_feb_mar={_d_fm}"], "Kurangkan total feb dari total mar per bulan")
+    _an_scalar_task(_data, "Berapa grand total amount seluruh tabel sales?",
+        ["hasil = k.execute('SELECT SUM(amount) FROM sales').fetchone()[0]",
+         f"assert hasil == {_grand}", "print(f'grand_amount={hasil}')"],
+        [f"grand_amount={_grand}"], "SELECT SUM(amount) dari seluruh tabel")
+    _an_scalar_task(_data, "Berapa rata-rata amount per baris (avg_row) tabel sales?",
+        ["hasil = round(k.execute('SELECT AVG(amount) FROM sales').fetchone()[0], 2)",
+         f"assert hasil == {_rata}", "print(f'avg_row={hasil:.2f}')"],
+        [f"avg_row={_rata:.2f}"], "SELECT AVG(amount) lalu bulatkan dua desimal")
+    _an_dict_task(_data, "Berapa amount minimum per region?",
+        "SELECT region, MIN(amount) FROM sales GROUP BY region", _min_amt,
+        ["for label in sorted(hasil):", "    print(f'{label}={hasil[label]}')"],
+        [f"{r}={_min_amt[r]}" for r in sorted(_min_amt)], "SELECT region, MIN(amount) GROUP BY region")
+    _an_dict_task(_data, "Berapa banyak baris per bulan?",
+        "SELECT bulan, COUNT(*) FROM sales GROUP BY bulan", _count_bulan,
+        ["for label in ['jan', 'feb', 'mar']:", "    print(f'{label}={hasil[label]}')"],
+        [f"{b}={_count_bulan[b]}" for b in ("jan", "feb", "mar")], "SELECT bulan, COUNT(*) GROUP BY bulan")
+    _an_dict_task(_data, "Berapa total unit per bulan, urut Januari sampai Maret?",
+        "SELECT bulan, SUM(unit) FROM sales GROUP BY bulan", _by_month_unit,
+        ["for label in ['jan', 'feb', 'mar']:", "    print(f'{label}={hasil[label]}')"],
+        [f"{b}={_by_month_unit[b]}" for b in ("jan", "feb", "mar")], "SELECT bulan, SUM(unit) GROUP BY bulan")
+    _an_scalar_task(_data, f"Berapa rentang (maksimum dikurangi minimum) amount region {_fokus}?",
+        ["baris = k.execute('SELECT amount FROM sales').fetchall()",
+         f"fokus = [r[0] for r in k.execute('SELECT amount FROM sales WHERE region = ?', ('{_fokus}',))]",
+         "rentang = max(fokus) - min(fokus)",
+         f"assert rentang == {_rentang}",
+         "print(f'rentang_{fokus}=' + str(rentang))".replace("{fokus}", _fokus)],
+        [f"rentang_{_fokus}={_rentang}"], "Ambil semua amount region fokus lalu kurangkan min dari max")
+
+for _items in [["apel", "jeruk", "mangga"], ["buku tulis", "pulpen", "penghapus"], ["kaos kaki", "topi", "sarung tangan"],
+               ["kopi bubuk", "gula pasir", "susu kental"], ["sapu", "pel", "ember"], ["baterai", "lampu", "kabel"],
+               ["nasi goreng", "mie kuah", "es teh"], ["pensil warna", "kertas gambar", "lem"], ["handuk", "sabun", "sampo"],
+               ["sepeda", "helm", "bel"], ["tanaman hias", "pot kecil", "tanah humus"], ["roti tawar", "selai kacang", "mentega"]]:
+    _kode = "<ul>\n" + "\n".join(f"  <li>{_i}</li>" for _i in _items) + "\n</ul>"
+    _tambah("design", f"Buatkan daftar belanja HTML sebagai ul berisi {', '.join(_items)} tanpa CSS.",
+            "Daftar tak berurutan memakai ul dan li, bukan baris yang dipisah teks biasa.",
+            ["Bungkus daftar dengan ul", "Tiap item menjadi satu li", "Jangan pakai ul untuk menu navigasi"], _kode,
+            "Buka file html di browser", "Item terbaca sebagai daftar oleh screen reader.", "Urutan belanja di luar daftar ini tidak bermakna, jadi ul sudah tepat.", lang="html")
+for _nama, _warna, _label in [("simpan", "#2563eb", "Simpan"), ("batal", "#6b7280", "Batal"), ("hapus", "#dc2626", "Hapus"),
+                              ("kirim", "#059669", "Kirim"), ("unduh", "#7c3aed", "Unduh"), ("cetak", "#0891b2", "Cetak"),
+                              ("tambah", "#db2777", "Tambah"), ("selesai", "#65a30d", "Selesai"), ("peringatan", "#d97706", "Ingatkan saya"),
+                              ("utama", "#0f766e", "Mulai sekarang"), ("arsip", "#475569", "Arsipkan"), ("bagikan", "#9333ea", "Bagikan")]:
+    _kode = (f".tombol-{_nama} {{\n  background: {_warna};\n  color: #ffffff;\n  border: 0;\n"
+             f"  padding: 8px 16px;\n  border-radius: 6px;\n  cursor: pointer;\n}}\n"
+             f".tombol-{_nama}:focus-visible {{\n  outline: 2px solid #111827;\n  outline-offset: 2px;\n}}")
+    _tambah("design", f"Buat CSS tombol {_label} berwarna {_warna} dengan keadaan fokus yang terlihat jelas; tanpa framework.",
+            "Tombol memakai warna latar yang disebut, teks putih, dan outline fokus tebal agar terlihat saat navigasi keyboard.",
+            ["Beri latar warna dan teks kontras", "Tambahkan padding dan radius sudut", "Tambahkan outline :focus-visible"], _kode,
+            "Hubungkan kelas ini ke elemen button di HTML", "Keadaan fokus terlihat jelas saat Tab ditekan.", "Warna latar saja tidak boleh menjadi satu-satunya penanda; label teks harus jelas.", lang="css")
+for _judul, _isi in [("Pengumuman kelas", "Pelatihan digelar hari Sabtu pukul sembilan pagi di aula sekolah."),
+                     ("Jadwal piket", "Piket kelas minggu ini bertugas merapikan bangku dan menyapu lantai."),
+                     ("Lomba pidato", "Pendaftaran lomba pidato dibuka sampai hari Jumat di ruang guru."),
+                     ("Perpustakaan buka", "Perpustakaan sekolah buka lagi setelah renovasi rak selesai."),
+                     ("Kanting sehat", "Menu kantin minggu ini ditambah buah potong dan susu kemasan."),
+                     ("Ujian tengah semester", "Ujian tengah semester dimulai Senin depan sesuai jadwal tempel."),
+                     ("Ekstrakurikuler robotik", "Tim robotik berlatih merakit lengan mekanik setiap Rabu sore."),
+                     ("Donasi buku", "Kotak donasi buku bekas diletakkan di dekat pintu perpustakaan."),
+                     ("Kerja bakti", "Kerja bakti membersihkan selokan depan sekolah hari Minggu pagi."),
+                     ("Pentas seni", "Pentas seni menampilkan tari daerah dan paduan suara siswa."),
+                     ("Kunjungan museum", "Rombongan kelas mengunjungi museum sejarah akhir bulan ini."),
+                     ("Lomba kebersihan", "Penilaian kebersihan antar kelas dilakukan setiap Jumat terakhir.")]:
+    _kode = (f'<article class="kartu">\n  <h3>{_judul}</h3>\n  <p>{_isi}</p>\n</article>')
+    _tambah("design", f"Buat kartu HTML berjudul {_judul} dengan satu paragraf isi; tanpa CSS.",
+            "Kartu memakai elemen article dengan judul h3 dan satu paragraf singkat.",
+            ["Bungkus konten dengan article", "Tulis judul sebagai h3", "Tulis isi sebagai satu paragraf"], _kode,
+            "Buka file html di browser", "Judul dan isi terbaca berurutan oleh screen reader.", "Tanpa CSS kartu tampil polos; penataan visual ditambahkan terpisah bila perlu.", lang="html")
+
+for _prompt, _jawab in [
+        ("Apa ibu kota negara Australia?", "Ibu kota Australia adalah Canberra."),
+        ("Apa ibu kota negara Kanada?", "Ibu kota Kanada adalah Ottawa."),
+        ("Apa ibu kota negara Brazil?", "Ibu kota Brazil adalah Brasilia."),
+        ("Apa ibu kota negara Mesir?", "Ibu kota Mesir adalah Kairo."),
+        ("Apa ibu kota negara Spanyol?", "Ibu kota Spanyol adalah Madrid."),
+        ("Apa ibu kota negara Italia?", "Ibu kota Italia adalah Roma."),
+        ("Apa bahasa Inggris dari kata 'perpustakaan'?", "Bahasa Inggrisnya 'perpustakaan' adalah *library*."),
+        ("Apa bahasa Inggris dari kata 'sekolah'?", "Bahasa Inggrisnya 'sekolah' adalah *school*."),
+        ("Apa bahasa Inggris dari kata 'jendela'?", "Bahasa Inggrisnya 'jendela' adalah *window*."),
+        ("Apa bahasa Inggris dari kata 'pintu'?", "Bahasa Inggrisnya 'pintu' adalah *door*."),
+        ("Apa bahasa Inggris dari kata 'jalan'?", "Bahasa Inggrisnya 'jalan' adalah *road*."),
+        ("Apa bahasa Inggris dari kata 'sungai'?", "Bahasa Inggrisnya 'sungai' adalah *river*."),
+        ("Apa bahasa Inggris dari kata 'gunung'?", "Bahasa Inggrisnya 'gunung' adalah *mountain*."),
+        ("Apa bahasa Inggris dari kata 'laut'?", "Bahasa Inggrisnya 'laut' adalah *sea*."),
+        ("Jawab singkat: berapa 15 dikali 4?", "15 x 4 = 60."),
+        ("Jawab singkat: berapa 9 pangkat 2?", "9 pangkat 2 = 81."),
+        ("Berapa jumlah hari dalam seminggu?", "Jumlah hari dalam seminggu adalah 7 hari."),
+        ("Jawab singkat: berapa 38 ditambah 47?", "38 + 47 = 85."),
+        ("Jawab singkat: berapa 250 dikurangi 175?", "250 - 175 = 75."),
+        ("Jawab singkat: berapa setengah dari 90?", "Setengah dari 90 adalah 45."),
+        ("Jawab singkat: hari apa setelah hari Jumat?", "Hari setelah Jumat adalah Sabtu."),
+        ("Jawab singkat: bulan apa setelah bulan Januari?", "Bulan setelah Januari adalah Februari."),
+        ("Berapa jumlah hari dalam bulan Februari pada tahun kabisat?", "Pada tahun kabisat, Februari mempunyai 29 hari."),
+        ("Siapa penulis novel 'Laskar Pelangi'?", "Novel 'Laskar Pelangi' ditulis oleh Andrea Hirata."),
+        ("Apa warna hasil campuran cat biru dan kuning?", "Campuran cat biru dan kuning menghasilkan warna hijau."),
+        ("Apa lawan kata dari 'panas'?", "Lawan kata 'panas' adalah *dingin*."),
+        ("Apa lawan kata dari 'cepat'?", "Lawan kata 'cepat' adalah *lambat*."),
+        ("Apa lawan kata dari 'tinggi'?", "Lawan kata 'tinggi' adalah *rendah*."),
+        ("Apa lawan kata dari 'terbuka'?", "Lawan kata 'terbuka' adalah *tertutup*."),
+        ("Sebutkan satu contoh buah berwarna merah yang umum dijual.", "Contohnya stroberi, apel merah, atau semangka."),
+        ("Apa makanan khas dari nasi yang digoreng dengan bumbu?", "Makanan itu adalah nasi goreng."),
+        ("Alat apa yang dipakai untuk memotong kertas dengan aman di kelas?", "Gunting kertas adalah alatnya; gunakan dua tangan dengan hati-hati."),
+        ("Kapan upacara bendera sekolah biasanya dilaksanakan?", "Upacara bendera sekolah biasanya dilaksanakan setiap hari Senin pagi."),
+        ("Berapa sisi yang dimiliki segitiga?", "Segitiga mempunyai 3 sisi."),
+        ("Berapa sisi yang dimiliki segi empat?", "Segi empat mempunyai 4 sisi.")]:
+    add("chat", _prompt, _jawab)
 
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
