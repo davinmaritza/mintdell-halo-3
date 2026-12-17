@@ -52,9 +52,9 @@ Selesai kalau: `train.jsonl` pilot lolos DT-01 sampai DT-10. (2026-12-17: 1.500 
 - [x] TS-05: bandingkan template training dan inference (2026-12-17: log "template konsisten")
 - [x] TS-02: overfit 20 contoh, loss harus turun jauh (2026-12-17: loss 1.8706 -> 0.0007 di log_history)
 - [x] TS-03: run 50 sampai 100 step, adapter tersimpan ke Drive (2026-12-17; 60 step sesuai `max_steps=60` — tiga loss terakhir di log berurutan sampai akhir run — dan `adapter-final` tersimpan di Kaggle working `/kaggle/working/halo3-adapters/run-smoke`, status COMPLETE; belum dipindah ke Drive)
-- [ ] TS-04: hentikan paksa lalu resume dari checkpoint
-- [ ] Catat throughput token per detik dan perkiraan waktu per epoch (smoke wall-clock training ±681 detik untuk 20 contoh; token/detik belum dihitung)
-- [ ] TS-06 dan TS-07 lebih awal: coba merge dan konversi GGUF pada adapter percobaan, supaya masalah RAM ketahuan sekarang (run smoke 2026-12-17: MERGE=False, belum dicoba)
+- [x] TS-04: hentikan paksa lalu resume dari checkpoint (2026-12-17, Kaggle 02 v7 COMPLETE: fase A berhenti paksa di step 30 via callback, Trainer baru resume dari checkpoint-20 -> step 60, runtime fase B 449,9 detik)
+- [x] Catat throughput token per detik dan perkiraan waktu per epoch (2026-12-17, Kaggle 02 v7: 251.272 token nominal / 776,0 detik = 323,8 token/detik; 1,44 samples/detik; token subset 4.487, full 1.600 baris = 378.543 token; estimasi 1 epoch full 100 step ≈ 19,5 menit via token / 18,5 menit via step)
+- [x] TS-06 dan TS-07 lebih awal: coba merge dan konversi GGUF pada adapter percobaan, supaya masalah RAM ketahuan sekarang (2026-12-17, notebook Kaggle 03 COMPLETE: merge FP16 di CPU dari adapter smoke v3 -> merged-fp16; GGUF F16 15.237.853.280 byte -> Q4_K_M 4.683.080.192 byte, sha256 `45f129cedb3272fc962abd14f1add12b0b04872ebedc9209758071bc150ab03c`; output versi hanya GGUF final)
 
 Selesai kalau: pipeline dari data sampai GGUF jalan, walaupun modelnya belum bagus.
 
