@@ -70,7 +70,7 @@ Selesai kalau: ada tabel perbandingan base dan v0.1, dan daftar perbaikan data.
 ## Fase 5: Perluasan data dan iterasi (v0.5)
 
 - [ ] Perluas dataset ke 3.000 sampai 5.000 contoh (2026-12-17: batch Fase 5 pertama +100 -> 1.600 baris; code 560, chat 320, analyst/design/science @240; build lolos 1.600, 0 dibuang, validator 0 pelanggaran)
-- [ ] Tambah data untuk domain yang paling lemah
+- [x] Tambah data untuk domain yang paling lemah (2026-12-17: batch analyst label=value run-002 +48 contoh dari 4 dataset sales baru — kode self-contained, assert nilai terhitung, cetak baris `label=value` dan kutip persis di blok Test; analyst 240 -> 288, total 1.648 baris, build 0 dibuang, validator 0 pelanggaran, rerun sandbox 48/48 ok; domain lain tidak diubah)
 - [ ] Cek rasio domain tetap sesuai target
 - [ ] Training run-002 dan seterusnya (satu perubahan per run)
 - [ ] Ulangi eval setiap run, catat di CHANGELOG

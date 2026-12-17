@@ -5806,6 +5806,170 @@ for _prompt, _jawab in [
         ("Lanjutkan penjelasan yang tadi ya, yang terakhir itu.", "Penjelasan yang mana ya? Saya tidak punya konteks penjelasan terakhir di sini — tempelkan dulu bagian terakhirnya.")]:
     add("chat", _prompt, _jawab)
 
+# --- batch analyst label=value run-002 (2026-12-17): satu perubahan Fase 5 ---
+# Contoh analyst mencetak baris jawaban persis label=value (huruf kecil, tanpa
+# pemisah ribuan) dan mengutip baris itu di blok Test; kode selalu self-contained
+# (CREATE TABLE + INSERT sendiri, assert cocok dengan nilai terhitung).
+_AN_DATASETS = [
+    [("barat", "jan", 60000, 5), ("barat", "feb", 75000, 6), ("barat", "mar", 90000, 8),
+     ("tengah", "jan", 110000, 9), ("tengah", "feb", 90000, 10), ("tengah", "mar", 125000, 11),
+     ("pantai", "jan", 45000, 4), ("pantai", "feb", 55000, 5), ("pantai", "mar", 70000, 7)],
+    [("kota", "jan", 150000, 12), ("kota", "feb", 135000, 11), ("kota", "mar", 180000, 14),
+     ("desa", "jan", 30000, 3), ("desa", "feb", 42000, 4), ("desa", "mar", 38000, 5),
+     ("bukit", "jan", 80000, 7), ("bukit", "feb", 95000, 8), ("bukit", "mar", 110000, 9)],
+    [("utara", "jan", 70000, 6), ("utara", "feb", 85000, 7), ("utara", "mar", 65000, 6),
+     ("selatan", "jan", 95000, 8), ("selatan", "feb", 105000, 9), ("selatan", "mar", 120000, 10),
+     ("timur", "jan", 50000, 5), ("timur", "feb", 60000, 6), ("timur", "mar", 85000, 8)],
+    [("pesisir", "jan", 88000, 7), ("pesisir", "feb", 92000, 8), ("pesisir", "mar", 104000, 9),
+     ("lembah", "jan", 36000, 3), ("lembah", "feb", 48000, 5), ("lembah", "mar", 60000, 6),
+     ("dataran", "jan", 67000, 6), ("dataran", "feb", 71000, 7), ("dataran", "mar", 79000, 7)],
+]
+
+
+def _an_prompt(data, tugas):
+    ins = ",\n".join(f"('{r}','{b}',{a},{u})" for r, b, a, u in data)
+    return (
+        "Gunakan format jawaban berikut, enam blok, judul persis:\n"
+        "## Ringkasan dan asumsi\n## Rencana\n## Kode\n## Build dan run\n## Test\n## Catatan\n\n"
+        "Gunakan stdlib sqlite3 saja, data contoh berikut:\n\n"
+        "CREATE TABLE sales (region TEXT, bulan TEXT, amount INTEGER, unit INTEGER);\n"
+        f"INSERT INTO sales VALUES {ins};\n\n"
+        "Aturan kode: tanpa duplikasi lebih dari tiga baris, tanpa magic number, fungsi tidak lebih dari tiga puluh baris, error ditangani eksplisit.\n"
+        f"Tugas: {tugas}\n"
+        "Blok Test wajib menjalankan query lalu assert hasilnya; kode yang gagal assert harus membuat proses keluar dengan kode bukan nol."
+    )
+
+
+def _an_head(data):
+    return [
+        "import sqlite3",
+        "k = sqlite3.connect(':memory:')",
+        "k.execute('CREATE TABLE sales (region TEXT, bulan TEXT, amount INTEGER, unit INTEGER)')",
+        f"k.executemany('INSERT INTO sales VALUES (?,?,?,?)', {data!r})",
+    ]
+
+
+def _an_tambah(data, tugas, kode_lines, out_lines, rencana):
+    regions = []
+    for r, _b, _a, _u in data:
+        if r not in regions:
+            regions.append(r)
+    ring = (f"Data sales {len(data)} baris ({', '.join(regions)} x jan/feb/mar) dibuat di memori; "
+            "jawaban akhir dicetak sebagai baris label=value persis seperti diminta tugas.")
+    test = "Output kode:\n" + "\n".join(out_lines) + "\nassert pada blok kode lulus saat dijalankan di sandbox."
+    _tambah("analyst", _an_prompt(data, tugas), ring,
+            ["Buat tabel sales di sqlite3 memori dari data soal", rencana,
+             "Assert hasil lalu cetak tiap baris label=value"],
+            "\n".join(kode_lines), "python seed_contoh.py", test,
+            "Baris label=value di blok Test adalah output kode apa adanya; angka tanpa pemisah ribuan supaya bisa diperiksa otomatis.")
+
+
+def _an_dict_task(data, tugas, sql, hasil, loop_lines, out_lines, rencana):
+    kode = _an_head(data) + [f"hasil = dict(k.execute({sql!r}))", f"assert hasil == {hasil!r}"] + loop_lines
+    _an_tambah(data, tugas, kode, out_lines, rencana)
+
+
+def _an_scalar_task(data, tugas, kode_lines, out_lines, rencana):
+    _an_tambah(data, tugas, _an_head(data) + kode_lines, out_lines, rencana)
+
+
+for _data in _AN_DATASETS:
+    _regions = []
+    for _r, _b, _a, _u in _data:
+        if _r not in _regions:
+            _regions.append(_r)
+    _by_region_amt, _by_region_unit, _by_month_amt = {}, {}, {}
+    for _r, _b, _a, _u in _data:
+        _by_region_amt[_r] = _by_region_amt.get(_r, 0) + _a
+        _by_region_unit[_r] = _by_region_unit.get(_r, 0) + _u
+        _by_month_amt[_b] = _by_month_amt.get(_b, 0) + _a
+    _desc_region = sorted(_by_region_amt, key=_by_region_amt.get, reverse=True)
+    _grand_amt = sum(_by_region_amt.values())
+    _grand_unit = sum(_by_region_unit.values())
+    _rata_amt = round(_grand_amt / len(_data), 2)
+    _rata_unit = round(_grand_unit / len(_data), 2)
+    _max_amt = {}
+    for _r in _regions:
+        _max_amt[_r] = max(_a for _rr, _b, _a, _u in _data if _rr == _r)
+    _count_region = {r: sum(1 for _rr, _b, _a, _u in _data if _rr == r) for r in _regions}
+    _top_region = max(_by_region_amt, key=_by_region_amt.get)
+    _selisih = max(_by_region_amt.values()) - min(_by_region_amt.values())
+    _growth = round((_by_month_amt["mar"] - _by_month_amt["jan"]) / _by_month_amt["jan"] * 100, 2)
+
+    _an_dict_task(_data, "Berapa total amount per region, urut dari terbesar?",
+        "SELECT region, SUM(amount) FROM sales GROUP BY region", _by_region_amt,
+        ["for label in sorted(hasil, key=hasil.get, reverse=True):",
+         "    print(f'{label}={hasil[label]}')"],
+        [f"{r}={_by_region_amt[r]}" for r in _desc_region],
+        "SELECT region, SUM(amount) GROUP BY region lalu urutkan menurun")
+    _an_dict_task(_data, "Berapa total amount per bulan, urut Januari sampai Maret?",
+        "SELECT bulan, SUM(amount) FROM sales GROUP BY bulan", _by_month_amt,
+        ["for label in ['jan', 'feb', 'mar']:",
+         "    print(f'{label}={hasil[label]}')"],
+        [f"{b}={_by_month_amt[b]}" for b in ("jan", "feb", "mar")],
+        "SELECT bulan, SUM(amount) GROUP BY bulan lalu cetak urut jan, feb, mar")
+    _an_dict_task(_data, "Berapa total unit per region, urut dari terbesar?",
+        "SELECT region, SUM(unit) FROM sales GROUP BY region", _by_region_unit,
+        ["for label in sorted(hasil, key=hasil.get, reverse=True):",
+         "    print(f'{label}={hasil[label]}')"],
+        [f"{r}={_by_region_unit[r]}" for r in sorted(_by_region_unit, key=_by_region_unit.get, reverse=True)],
+        "SELECT region, SUM(unit) GROUP BY region lalu urutkan menurun")
+    _an_dict_task(_data, "Berapa amount maksimum per region?",
+        "SELECT region, MAX(amount) FROM sales GROUP BY region", _max_amt,
+        ["for label in sorted(hasil):",
+         "    print(f'{label}={hasil[label]}')"],
+        [f"{r}={_max_amt[r]}" for r in sorted(_max_amt)],
+        "SELECT region, MAX(amount) GROUP BY region")
+    _an_dict_task(_data, "Berapa banyak baris per region?",
+        "SELECT region, COUNT(*) FROM sales GROUP BY region", _count_region,
+        ["for label in sorted(hasil):",
+         "    print(f'{label}={hasil[label]}')"],
+        [f"{r}={_count_region[r]}" for r in sorted(_count_region)],
+        "SELECT region, COUNT(*) GROUP BY region")
+    _an_scalar_task(_data, "Berapa total amount dari seluruh tabel sales?",
+        ["hasil = k.execute('SELECT SUM(amount) FROM sales').fetchone()[0]",
+         f"assert hasil == {_grand_amt}",
+         "print(f'total_amount={hasil}')"],
+        [f"total_amount={_grand_amt}"], "SELECT SUM(amount) dari seluruh tabel")
+    _an_scalar_task(_data, "Berapa total unit dari seluruh tabel sales?",
+        ["hasil = k.execute('SELECT SUM(unit) FROM sales').fetchone()[0]",
+         f"assert hasil == {_grand_unit}",
+         "print(f'total_unit={hasil}')"],
+        [f"total_unit={_grand_unit}"], "SELECT SUM(unit) dari seluruh tabel")
+    _an_scalar_task(_data, "Berapa rata-rata amount per baris tabel sales?",
+        ["hasil = round(k.execute('SELECT AVG(amount) FROM sales').fetchone()[0], 2)",
+         f"assert hasil == {_rata_amt}",
+         "print(f'rata_rata={hasil:.2f}')"],
+        [f"rata_rata={_rata_amt:.2f}"], "SELECT AVG(amount) lalu bulatkan dua desimal")
+    _an_scalar_task(_data, "Berapa rata-rata unit per baris tabel sales?",
+        ["hasil = round(k.execute('SELECT AVG(unit) FROM sales').fetchone()[0], 2)",
+         f"assert hasil == {_rata_unit}",
+         "print(f'rata_unit={hasil:.2f}')"],
+        [f"rata_unit={_rata_unit:.2f}"], "SELECT AVG(unit) lalu bulatkan dua desimal")
+    _an_scalar_task(_data, "Region mana yang total amount-nya tertinggi, dan berapa nilainya?",
+        ["hasil = dict(k.execute('SELECT region, SUM(amount) FROM sales GROUP BY region'))",
+         f"assert hasil == {_by_region_amt!r}",
+         f"tertinggi = '{_top_region}'",
+         "assert hasil[tertinggi] == max(hasil.values())",
+         "print(f'region_tertinggi={tertinggi}')",
+         "print(f'nilai={hasil[tertinggi]}')"],
+        [f"region_tertinggi={_top_region}", f"nilai={_by_region_amt[_top_region]}"],
+        "GROUP BY region lalu bandingkan semua total untuk menemukan yang tertinggi")
+    _an_scalar_task(_data, "Berapa selisih total amount tertinggi dan terendah antar region?",
+        ["hasil = dict(k.execute('SELECT region, SUM(amount) FROM sales GROUP BY region'))",
+         f"assert hasil == {_by_region_amt!r}",
+         "selisih = max(hasil.values()) - min(hasil.values())",
+         f"assert selisih == {_selisih}",
+         "print(f'selisih={selisih}')"],
+        [f"selisih={_selisih}"], "Kurangkan total tertinggi dengan total terendah per region")
+    _an_scalar_task(_data, "Berapa pertumbuhan total amount dari bulan jan ke mar dalam persen?",
+        ["hasil = dict(k.execute('SELECT bulan, SUM(amount) FROM sales GROUP BY bulan'))",
+         f"assert hasil == {_by_month_amt!r}",
+         "growth = round((hasil['mar'] - hasil['jan']) / hasil['jan'] * 100, 2)",
+         f"assert growth == {_growth}",
+         "print(f'growth={growth:.2f}%')"],
+        [f"growth={_growth:.2f}%"], "Hitung (mar-jan)/jan*100 dari total per bulan")
+
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
