@@ -2,6 +2,14 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-18 — Eval run-004, data perluasan 1.884 (Fase 5)
+
+- Training run-004: 1 epoch, 118 step, 1.884 baris / 495.344 token, loss 1,789 -> 0,366 (satu perubahan vs run-002: batch perluasan Fase 5a +236 contoh parametrik science/code/analyst/design/chat).
+- Eval: Kaggle `04-eval-run004-kaggle` COMPLETE, parameter identik (temperatur 0,2, maks. 1.024 token, set eval v1 180 tugas).
+- Hasil: **89/180 (49,4%)** — analyst 2/30, antihalu 15/20, chat 24/30, code 31/40, design 7/30, science 10/30.
+- Vs run-002 (92/180): gained 11, lost 14 — tidak ada keuntungan bersih terukur dari batch perluasan ini (code +2 ditutup science -4); konfigurasi terbaik tetap run-002/run-003 (92/180, 1 epoch).
+- Berkas: `logs/eval-run004.json`, sha256 `2489653d4feb757e582c233b0a61ee7ec8aaaae450cd939ce610c5db419d019f`.
+
 ## 2026-12-18 — Eval run-003, 2 epoch (Fase 5)
 
 - Training run-003: 2 epoch, 206 step, data identik run-002 (1.648 baris / 418.359 token x2), loss 1,946 -> 0,332 (satu perubahan vs run-002: `num_train_epochs` 1 -> 2).
