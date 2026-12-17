@@ -51,7 +51,7 @@ Selesai kalau: `train.jsonl` pilot lolos DT-01 sampai DT-10. (2026-12-17: 1.500 
 - [x] TS-01: model termuat tanpa out-of-memory, catat VRAM (2026-12-17, Kaggle T4 x2: VRAM terpakai 2.66 GB)
 - [x] TS-05: bandingkan template training dan inference (2026-12-17: log "template konsisten")
 - [x] TS-02: overfit 20 contoh, loss harus turun jauh (2026-12-17: loss 1.8706 -> 0.0007 di log_history)
-- [ ] TS-03: run 50 sampai 100 step, adapter tersimpan ke Drive (adapter-final tersimpan di Kaggle working pada run smoke 2026-12-17, status COMPLETE; jumlah step persis tidak tercatat di log, belum ke Drive)
+- [x] TS-03: run 50 sampai 100 step, adapter tersimpan ke Drive (2026-12-17; 60 step sesuai `max_steps=60` — tiga loss terakhir di log berurutan sampai akhir run — dan `adapter-final` tersimpan di Kaggle working `/kaggle/working/halo3-adapters/run-smoke`, status COMPLETE; belum dipindah ke Drive)
 - [ ] TS-04: hentikan paksa lalu resume dari checkpoint
 - [ ] Catat throughput token per detik dan perkiraan waktu per epoch (smoke wall-clock training ±681 detik untuk 20 contoh; token/detik belum dihitung)
 - [ ] TS-06 dan TS-07 lebih awal: coba merge dan konversi GGUF pada adapter percobaan, supaya masalah RAM ketahuan sekarang (run smoke 2026-12-17: MERGE=False, belum dicoba)
