@@ -34,16 +34,16 @@ Selesai kalau: ada tabel baseline per domain.
 - [x] Tulis `build_dataset.py` dan `validate_dataset.py`
 - [x] Tulis tes data DT-01 sampai DT-10
 - [x] Kumpulkan data Code dari repo sendiri (kode yang sudah jalan, rahasia dibersihkan) (2026-12-16; 6 contoh code diadaptasi dari scripts/sandbox.py, eval_harness.py, validate_dataset.py, model_client.py repo ini + 1 contoh tidak-yakin tentang fungsi yang tidak ada di eval_harness.py; semua lolos eksekusi build_dataset, DT-07 hijau)
-- [x] Tulis contoh format build lengkap (rencana, kode, run, test, catatan), mulai dari 50 contoh buatan tangan (2026-12-16; code format-build 86 baris di seed 250 — pilot ±1.500 belum tercapai)
+- [x] Tulis contoh format build lengkap (rencana, kode, run, test, catatan), mulai dari 50 contoh buatan tangan (2026-12-16; code format-build 86 baris di seed 250 — pilot 1.500 tercapai 2026-12-17)
 - [x] Tulis contoh refactor DRY (sebelum dan sesudah) (2026-12-16; 4 contoh di seed)
 - [x] Tulis contoh "tidak yakin" di tiap domain (minimal 5 persen) (2026-12-16; DT-09 hijau di validator)
-- [x] Kumpulkan data Analyst, Design, Science, Chat dari sumber berlisensi permisif atau buatan sendiri (2026-12-16; buatan sendiri, skala seed — pilot belum tercapai)
+- [x] Kumpulkan data Analyst, Design, Science, Chat dari sumber berlisensi permisif atau buatan sendiri (2026-12-16; buatan sendiri — pilot 1.500 tercapai 2026-12-17: code 525, chat 300, analyst/design/science @225, validator 0 pelanggaran)
 - [x] Verifikasi semua kode di data dengan menjalankannya, isi kolom `verified` (2026-12-16; `build_dataset.py` sandbox, 250 lolos 0 dibuang)
 - [x] Pindai rahasia dan data pribadi (2026-12-16; DT-07 + validator 0 pelanggaran)
 - [x] Cek kebocoran terhadap set eval (2026-12-16; `validate_dataset.py --eval data/eval` 0 pelanggaran)
 - [x] Semua tes data hijau (2026-12-16; runner manual 19/19 PASS — pytest tidak terpasang di python lokal)
 
-Selesai kalau: `train.jsonl` pilot lolos DT-01 sampai DT-10.
+Selesai kalau: `train.jsonl` pilot lolos DT-01 sampai DT-10. (2026-12-17: 1.500 baris, 0 dibuang, 0 pelanggaran.)
 
 ## Fase 3: Smoke test training di Colab T4
 

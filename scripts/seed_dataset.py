@@ -5599,6 +5599,52 @@ for _prompt, _jawab in [
         ("Siapa nama petugas piket kebersihan sore ini di koridor lantai dua?", "Saya tidak tahu siapa petugasnya - koridor lantai dua tidak saya lihat dan tidak ada di konteks saya.")]:
     add("chat", _prompt, _jawab)
 
+# batch pilot 1500: +19 (code 6, design 6, science 3, chat 4)
+for _judul, _tarif, _hari in [("buku atlas kuno", 3000, [2, 5]), ("majalah dinding", 500, [4, 0, 1])]:
+    _harap = _tarif * sum(_hari)
+    _kode = ("def total_denda(tarif_per_hari, daftar_hari):\n    return tarif_per_hari * sum(daftar_hari)\n\n"
+             f"assert total_denda({_tarif}, {_hari}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi total_denda untuk denda keterlambatan {_judul} bertarif {_tarif} rupiah per hari dengan daftar hari keterlambatan {_hari}; kembalikan total dendanya.",
+            f"Denda {_judul} = tarif per hari dikali total hari terdaftar; hari nol berarti dikembalikan tepat waktu dan tidak menambah denda.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Tarif lewat parameter agar bisa diganti tanpa mengubah badan fungsi.")
+for _total, _bagian in [(120, 45), (64, 48)]:
+    _harap = _bagian / _total * 100
+    _kode = ("def persen_bagian(bagian, total):\n    return bagian / total * 100\n\n"
+             f"assert persen_bagian({_bagian}, {_total}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi persen_bagian untuk {_bagian} dari {_total} majalah yang sudah dilabeli di perpustakaan; kembalikan persentasenya sebagai bilangan float.",
+            "Persentase = bagian dibagi total dikali 100.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Total nol akan membagi dengan nol; jamin pemanggil tidak memberi total nol.")
+for _label, _katalog in [("rak dunia", [("Samudra", 56000), ("Benua", 41000), ("Kutub", 73000)]),
+                         ("meja alat", [("Kuas", 9000), ("Palet", 15000), ("Easel", 6000)])]:
+    _harap = min(_katalog, key=lambda _b: _b[1])[0]
+    _kode = ("def judul_termurah(katalog):\n    return min(katalog, key=lambda buku: buku[1])[0]\n\n"
+             f"assert judul_termurah({_katalog}) == {_harap!r}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi judul_termurah yang mengembalikan judul berpasangan harga termurah dari daftar (judul, harga) pada {_label}: {_katalog}; kembalikan judulnya saja.",
+            "Yang dibandingkan harga pada elemen kedua tiap pasangan; hasil akhirnya judul, bukan pasangannya.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Bila harga termurah seri, min mengembalikan kemunculan pertama.")
+for _nama, _harga, _status in [("Buku Cerita Rakyat", "Rp18.000", "Tersedia"), ("Kamus Saku Inggris", "Rp25.000", "Stok menipis"), ("Buku Origami Dasar", "Rp14.500", "Habis")]:
+    _kode = f"<article>\n  <h3>{_nama}</h3>\n  <p>Harga {_harga}</p>\n  <p>Status: {_status}</p>\n</article>"
+    _tambah("design", f"Buatkan kartu produk HTML semantik untuk {_nama} seharga {_harga} berstatus {_status}, tanpa CSS.",
+            "Kartu memakai article agar mandiri sebagai satuan konten; heading dan paragraf membawa makna tanpa bergantung pada gaya.",
+            ["Bungkus dengan article", "Tulis nama sebagai h3 di dalamnya", "Tampilkan harga dan status sebagai teks"], _kode, "Buka file html di browser", "Struktur terbaca tanpa CSS dan urutan bacanya jelas.", "Tambahkan tombol aksi di luar contoh ini bila memang perlu dibeli dari kartu.", lang="html")
+for _label, _warna, _slug in [("Unduh", "#1d4ed8", "unduh"), ("Batal", "#6b7280", "batal"), ("Tandai Selesai", "#15803d", "tandai-selesai")]:
+    _kode = f".btn-{_slug} {{ background: {_warna}; color: #fff; min-height: 44px; padding: 10px 18px; }}\n.btn-{_slug}:focus-visible {{ outline: 3px solid #000; outline-offset: 2px; }}"
+    _tambah("design", f"Buatkan CSS tombol {_label} dengan latar {_warna}, tinggi sentuh minimal 44px, dan outline :focus-visible hitam 3px.",
+            "Kelas tombol diberi slug unik per label agar varian warna tidak tertukar; fokus keyboard harus terlihat tanpa bergantung pada warna latar.",
+            ["Definisikan kelas tombol per label", "Tetapkan min-height 44px", "Tambahkan :focus-visible yang kontras"], _kode, "Hubungkan file css ke halaman", "Fokus terlihat saat navigasi Tab dan target sentuhnya cukup besar.", "Periksa kontras teks putih terhadap warna latar sebelum dipakai sungguhan.", lang="css")
+for _label, _v, _t in [("kereta wisata mini di taman sekolah", 4, 45), ("perahu dayung di danau kecil", 3, 120), ("sepeda dorong di halaman belakang", 5, 30)]:
+    _hasil = _v * _t
+    _kode = f"v = {_v}.0\nt = {_t}.0\ns = v * t\nassert s == {_hasil}.0\nprint(str(s) + ' m')".replace(".0 m", " m")
+    _tambah("science", f"{_label.capitalize()} bergerak {_v} m/s selama {_t} detik. Hitung jaraknya dalam meter dengan blok Python; buktikan {_hasil} m.",
+            "Jarak = kecepatan dikali waktu dengan kecepatan tetap; satuan m/s dikali s menghasilkan meter.",
+            ["Kalikan kecepatan dengan waktu", "Uji assert jarak", "Print dalam meter"], _kode, "python seed_contoh.py", _TEST_KODE, "Bila kecepatan berubah, jarak adalah luas di bawah kurva kecepatan-waktu, bukan hasil kali sederhana.")
+for _prompt, _jawab in [
+        ("Apa bahasa Inggrisnya 'ruang guru'?", "Ruang guru dalam bahasa Inggris: *teachers' room*."),
+        ("Apa bahasa Inggrisnya 'jam istirahat'?", "Jam istirahat dalam bahasa Inggris: *break time*."),
+        ("Jawab singkat: berapa 256 dibagi 16?", "256 dibagi 16 = 16."),
+        ("Jawab singkat: berapa 15 pangkat 2?", "15 pangkat 2 = 225.")]:
+    add("chat", _prompt, _jawab)
+
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
