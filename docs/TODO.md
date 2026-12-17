@@ -61,9 +61,9 @@ Selesai kalau: pipeline dari data sampai GGUF jalan, walaupun modelnya belum bag
 ## Fase 4: Run pertama (v0.1)
 
 - [x] Latih pada dataset pilot, satu epoch penuh (run-001) (2026-12-17, Kaggle 02 v8 COMPLETE: MODE=full, 100 step = 1 epoch 1.600 baris / 378.543 token, loss 1,989 -> 0,443, train_runtime 2069 detik (183 token/detik nominal), adapter-final di `/kaggle/working/halo3-adapters/run-001/adapter-final`)
-- [ ] Jalankan eval, bandingkan dengan baseline
-- [ ] Tulis catatan: domain mana yang naik, turun, atau tetap
-- [ ] Putuskan perbaikan data untuk iterasi berikutnya (satu hal per run)
+- [x] Jalankan eval, bandingkan dengan baseline (2026-12-17, Kaggle `04-eval-run001-kaggle` v1 COMPLETE: adapter run-001 dari dataset `davinmaritza/halo3-run001-adapter`, sha256 safetensors `808201e6...a90`; 180/180 tugas tergred `logs/eval-run001.json`, sha256 `a429c3da...689a`, parameter identik baseline)
+- [x] Tulis catatan: domain mana yang naik, turun, atau tetap (base -> run-001: code 0,175 -> 0,675 (+20 tugas), science 0,000 -> 0,400 (+12), antihalu 0,200 -> 0,650 (+9), design 0,033 -> 0,200 (+5), chat 0,767 -> 0,800 (+1), analyst 0,000 -> 0,000 (tetap 0/30); total 35/180 -> 82/180, gained 50 tugas, lost 3 (`chat-006`, `chat-024`, `design-002`); kegagalan dominan analyst: semua 30 gagal `must_include` format `key=value` persis (mis. `sumatera=260000`) dan sebagian kode tidak self-contained (`no such table: sales`, assert nilai salah); science 6 tugas gagal blok 'Rencana'; code 6 tugas `AssertionError` pada kode jawaban)
+- [x] Putuskan perbaikan data untuk iterasi berikutnya (satu hal per run) (run-002 satu perubahan: perbaiki data analyst saja — contoh training analyst wajib mencetak baris jawaban persis `label=value` huruf kecil tanpa pemisah ribuan/spasi, dan kode contoh selalu self-contained (CREATE TABLE + INSERT sendiri, assert cocok dengan nilai terhitung); domain lain tidak diubah supaya sebab-akibat jelas, perluasan dataset Fase 5 menyusul sebagai run terpisah)
 
 Selesai kalau: ada tabel perbandingan base dan v0.1, dan daftar perbaikan data.
 
