@@ -71,9 +71,9 @@ Selesai kalau: ada tabel perbandingan base dan v0.1, dan daftar perbaikan data.
 
 - [ ] Perluas dataset ke 3.000 sampai 5.000 contoh (2026-12-17: batch Fase 5 pertama +100 -> 1.600 baris; code 560, chat 320, analyst/design/science @240; build lolos 1.600, 0 dibuang, validator 0 pelanggaran)
 - [x] Tambah data untuk domain yang paling lemah (2026-12-17: batch analyst label=value run-002 +48 contoh dari 4 dataset sales baru — kode self-contained, assert nilai terhitung, cetak baris `label=value` dan kutip persis di blok Test; analyst 240 -> 288, total 1.648 baris, build 0 dibuang, validator 0 pelanggaran, rerun sandbox 48/48 ok; domain lain tidak diubah)
-- [ ] Cek rasio domain tetap sesuai target
+- [x] Cek rasio domain tetap sesuai target (2026-12-18, dataset 1.648: code 560 = 34,0% (target 35), chat 320 = 19,4% (20), analyst 288 = 17,5% (15 — sengaja di atas target karena batch run-002, satu perubahan), design/science @240 = 14,6% (15); rasio menyimpang hanya pada analyst sesuai keputusan satu perubahan)
 - [x] Training run-002 dan seterusnya (satu perubahan per run) (2026-12-17, Kaggle 02 v10 COMPLETE: MODE=full hanya perubahan data analyst label=value, 103 step = 1 epoch 1.648 baris / 418.359 token, loss 1,926 -> 0,396, train_runtime 2178 detik (192,1 token/detik nominal), adapter-final di `/kaggle/working/halo3-adapters/run-002/adapter-final`, dataset `davinmaritza/halo3-run002-adapter` ready)
-- [ ] Ulangi eval setiap run, catat di CHANGELOG
+- [x] Ulangi eval setiap run, catat di CHANGELOG (2026-12-18, Kaggle `04-eval-run002-kaggle` v1 COMPLETE: run-002 92/180 = 51,1% vs run-001 82/180 = 45,6% vs baseline 35/180 = 19,4% — analyst 0->2 (pertama lulus: analyst-022, analyst-029), code 27->29, science 12->14, antihalu 13->16, design 6->7, chat tetap 24; gained 14 tugas, lost 4 (`antihalu-012`, `code-023`, `code-030`, `design-016`) kemungkinan noise sampling; analyst tersisa didominasi assert nilai salah pada kode jawaban + kunci label region/bulan yang tidak ada di prompt (`sumatera=` vs data `utara`) — lihat `logs/eval-run002.json`)
 - [ ] Tinjau apakah perlu dua epoch atau konfigurasi LoRA lain
 
 Selesai kalau: BH-01 sampai BH-04 mendekati target dan tidak ada regresi besar di domain mana pun.
