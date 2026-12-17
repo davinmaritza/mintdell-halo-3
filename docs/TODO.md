@@ -60,7 +60,7 @@ Selesai kalau: pipeline dari data sampai GGUF jalan, walaupun modelnya belum bag
 
 ## Fase 4: Run pertama (v0.1)
 
-- [ ] Latih pada dataset pilot, satu epoch penuh (run-001)
+- [x] Latih pada dataset pilot, satu epoch penuh (run-001) (2026-12-17, Kaggle 02 v8 COMPLETE: MODE=full, 100 step = 1 epoch 1.600 baris / 378.543 token, loss 1,989 -> 0,443, train_runtime 2069 detik (183 token/detik nominal), adapter-final di `/kaggle/working/halo3-adapters/run-001/adapter-final`)
 - [ ] Jalankan eval, bandingkan dengan baseline
 - [ ] Tulis catatan: domain mana yang naik, turun, atau tetap
 - [ ] Putuskan perbaikan data untuk iterasi berikutnya (satu hal per run)
