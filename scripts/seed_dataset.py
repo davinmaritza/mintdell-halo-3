@@ -4715,6 +4715,290 @@ for _prompt, _jawab in [
         ("Siapa orang yang mengambil kunci lemari arsip kemarin sore?", "Saya tidak tahu siapa yang mengambilnya — saya tidak punya catatan itu. Cek buku serah terima kuncinya ya.")]:
     add("chat", _prompt, _jawab)
 
+# --- batch perpustakaan +100 kedua (2026-12-17): generator parametrik baru, konteks dan angka beda dari batch sebelumnya ---
+# code normal 31
+for _judul, _tarif, _hari in [("buku referensi sains", 2000, [1, 2, 4]), ("album bergambar", 750, [6, 1]), ("buku resep", 1250, [0, 3, 3])]:
+    _harap = _tarif * sum(_hari)
+    _kode = ("def total_denda(tarif_per_hari, daftar_hari):\n    return tarif_per_hari * sum(daftar_hari)\n\n"
+             f"assert total_denda({_tarif}, {_hari}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi total_denda untuk denda keterlambatan {_judul} bertarif {_tarif} rupiah per hari dengan daftar hari keterlambatan {_hari}; kembalikan total dendanya.",
+            f"Denda {_judul} = tarif per hari dikali total hari terdaftar; hari nol berarti dikembalikan tepat waktu dan tidak menambah denda.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Tarif lewat parameter agar bisa diganti tanpa mengubah badan fungsi.")
+for _label, _data, _batas in [("pengembalian pagi", [("Pagi", 9), ("Siang", 4), ("Sore", 11)], 8),
+                              ("pengembalian sore", [("Atlas", 2), ("Kamus", 13), ("Novel", 7), ("Komik", 15)], 10),
+                              ("daftar tunggu kelas", [("Kelas A", 5), ("Kelas B", 5)], 3)]:
+    _harap = sum(1 for _, _h in _data if _h > _batas)
+    _kode = ("def hitung_melebihi_batas(daftar, batas):\n    return sum(1 for _, nilai in daftar if nilai > batas)\n\n"
+             f"assert hitung_melebihi_batas({_data}, {_batas}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi hitung_melebihi_batas yang menghitung banyak entri melebihi batas {_batas} dari daftar (label, nilai) {_label}: {_data}; entri tepat di batas tidak dihitung.",
+            "Syaratnya lebih besar dari batas, bukan lebih besar atau sama dengan; batas diterima sebagai parameter kedua.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Ubah batas lewat argumen bila kebijakan batasnya berubah.")
+for _label, _harga in [("rak harga baru", [42000, 38000, 50000]), ("lemari harga lama", [15000, 25000]), ("etalase harga koleksi", [99000, 101000, 93000, 97000])]:
+    _harap = sum(_harga) / len(_harga)
+    _kode = ("def rata_rata_harga(daftar_harga):\n    return sum(daftar_harga) / len(daftar_harga)\n\n"
+             f"assert rata_rata_harga({_harga}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi rata_rata_harga untuk daftar harga buku pada {_label}: {_harga} rupiah; kembalikan rata-rata harganya dalam rupiah.",
+            "Rata-rata harga = total harga dibagi banyak buku pada daftar yang disebut, bukan rata-rata katalog besar.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Daftar kosong akan membagi dengan nol; tolak lebih dulu bila daftar kosong mungkin terjadi.")
+for _label, _katalog in [("rak sajak", [("Sajak", 28000), ("Cerpen", 19000), ("Memoar", 34000)]),
+                         ("rak peta", [("Peta", 45000), ("Globe", 120000)]), ("meja stiker", [("Kartu", 5000), ("Poster", 8000), ("Stiker", 2000)])]:
+    _harap = min(_katalog, key=lambda _b: _b[1])[0]
+    _kode = ("def judul_termurah(katalog):\n    return min(katalog, key=lambda buku: buku[1])[0]\n\n"
+             f"assert judul_termurah({_katalog}) == {_harap!r}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi judul_termurah yang mengembalikan judul berpasangan harga termurah dari daftar (judul, harga) pada {_label}: {_katalog}; kembalikan judulnya saja.",
+            "Yang dibandingkan harga pada elemen kedua tiap pasangan; hasil akhirnya judul, bukan pasangannya.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Bila harga termurah seri, min mengembalikan kemunculan pertama.")
+for _teks in ["buku buku baru di rak baru", "pinjam buku lalu kembali buku", "rak rak kayu di sudut ruang baca"]:
+    _harap = len(set(_teks.lower().split()))
+    _kode = ("def jumlah_kata_unik(teks):\n    return len(set(teks.lower().split()))\n\n"
+             f"assert jumlah_kata_unik({_teks!r}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi jumlah_kata_unik yang menghitung banyak kata berbeda tanpa membedakan huruf besar-kecil dari teks: '{_teks}'.",
+            "Teks dikecilkan lebih dulu lalu dipecah per spasi; himpunan menghilangkan kata yang berulang.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Tanda baca yang menempel pada kata dianggap bagian kata pada contoh sederhana ini.")
+for _label, _rak, _batas in [("rak tebal", [("Ensiklopedia", 800), ("Novel", 220), ("Atlas", 640)], 500),
+                             ("rak tipis", [("Dongeng", 48), ("Cerita", 96), ("Legenda", 72)], 60)]:
+    _harap = [_j for _j, _h in _rak if _h > _batas]
+    _kode = ("def judul_melebihi_halaman(rak, batas_halaman):\n    return [judul for judul, halaman in rak if halaman > batas_halaman]\n\n"
+             f"assert judul_melebihi_halaman({_rak}, {_batas}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi judul_melebihi_halaman yang mengembalikan judul dengan halaman lebih dari {_batas} dari daftar (judul, halaman) pada {_label}: {_rak}; urutan asli dipertahankan.",
+            "Hanya judul yang lolos syarat yang dikembalikan, dalam urutan daftar aslinya.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Judul tepat di batas tidak termasuk karena syaratnya lebih dari.")
+for _label, _kat in [("kategori campuran", {"anak": 14, "remaja": 9, "dewasa": 21}), ("kategori lantai dasar", {"fiksi": 7, "nonfiksi": 12}), ("slot waktu buka", {"pagi": 3, "siang": 5, "sore": 4, "malam": 2})]:
+    _harap = sum(_kat.values())
+    _kode = ("def total_semua_kategori(kat):\n    return sum(kat.values())\n\n"
+             f"assert total_semua_kategori({_kat}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi total_semua_kategori yang menjumlahkan semua nilai pada dict {_label}: {_kat}; kembalikan totalnya.",
+            "Total semua kategori = jumlah semua nilai dict; kunci hanya label kategori.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Kunci baru otomatis ikut bila ditambahkan ke dict.")
+for _label, _daftar, _huruf in [("rak B", ["Bumi", "Senja", "Bulan", "Bintang"], "B"), ("rak A lanjutan", ["Atlas", "Novel", "Album"], "A")]:
+    _harap = [_j for _j in _daftar if _j.startswith(_huruf)]
+    _kode = ("def judul_awal_huruf(daftar_judul, huruf):\n    return [judul for judul in daftar_judul if judul.startswith(huruf)]\n\n"
+             f"assert judul_awal_huruf({_daftar}, {_huruf!r}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi judul_awal_huruf yang memfilter judul berawalan huruf '{_huruf}' dari daftar {_label}: {_daftar}; pertahankan urutan aslinya.",
+            "Penyaringan memakai startswith pada huruf awal yang disebut soal.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Pencocokan huruf besar-kecil persis seperti diberikan pemanggil.")
+for _nama, _nomor in [("Sinta", 17), ("Raka", 203), ("Dewi Lestari", 8)]:
+    _harap = f"{_nama} (#{_nomor:04d})"
+    _kode = ('def format_label_anggota(nama, nomor):\n    return f"{nama} (#{nomor:04d})"\n\n'
+             f"assert format_label_anggota({_nama!r}, {_nomor}) == {_harap!r}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi format_label_anggota yang menggabungkan nama dan nomor menjadi label seperti 'Nama (#0000)' untuk anggota bernama {_nama} bernomor {_nomor}.",
+            "Nomor diberi bantalan nol sampai empat digit lewat format :04d pada f-string.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Ambil lebar digit dari kebijakan kartu anggota bila bukan empat digit.")
+for _total, _bagian in [(200, 50), (80, 10), (40, 30)]:
+    _harap = _bagian / _total * 100
+    _kode = ("def persen_bagian(bagian, total):\n    return bagian / total * 100\n\n"
+             f"assert persen_bagian({_bagian}, {_total}) == {_harap}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi persen_bagian untuk {_bagian} dari {_total} buku yang sudah dikatalogkan; kembalikan persentasenya sebagai bilangan float.",
+            "Persentase = bagian dibagi total dikali 100.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Total nol akan membagi dengan nol; jamin pemanggil tidak memberi total nol.")
+for _label, _data in [("peminjaman terlama rak atas", [("Senja", 12), ("Fajar", 9), ("Pulang", 15)]),
+                      ("peminjaman terlama meja depan", [("Kala", 3), ("Ruang", 20)]), ("peminjaman terlama rak tengah", [("Antologi", 6), ("Biografi", 11), ("Catatan", 4)])]:
+    _harap = max(_data, key=lambda _b: _b[1])[0]
+    _kode = ("def judul_terlama(daftar_pinjam):\n    return max(daftar_pinjam, key=lambda buku: buku[1])[0]\n\n"
+             f"assert judul_terlama({_data}) == {_harap!r}\nprint('ok')")
+    _tambah("code", f"Buatkan fungsi judul_terlama yang mengembalikan judul dengan hari pinjam terbesar dari daftar (judul, hari) pada {_label}: {_data}.",
+            "Yang dibandingkan hari pinjam pada elemen kedua; hasilnya judulnya saja.",
+            _PLAN_KODE, _kode, "python seed_contoh.py", _TEST_KODE, "Hari seri mengembalikan kemunculan pertama dari max.")
+# code tidak yakin 4
+_tambah("code", "Buatkan contoh memakai rakajaib.susun_semua() untuk mengurutkan judul ['Senja', 'Bumi', 'Fajar'] tanpa membaca dokumentasinya.",
+        "Saya tidak yakin fungsi rakajaib.susun_semua() itu nyata dan tidak ada di pustaka standar; jangan dipanggil sebelum cek dokumentasinya, pakai sorted bawaan di bawah ini.",
+        ["Akui tidak yakin soal fungsi rekaan itu", "Periksa dokumentasi sebelum memanggil nama apa pun", "Tawarkan sorted Python murni"],
+        "def urutkan_judul(daftar):\n    return sorted(daftar)\n\nassert urutkan_judul(['Senja', 'Bumi', 'Fajar']) == ['Bumi', 'Fajar', 'Senja']\nprint('ok')",
+        "python seed_contoh.py", _TEST_KODE, "Nama fungsi rekaan tidak boleh dipakai hanya karena terdengar meyakinkan.")
+_tambah("code", "Buatkan contoh memakai pinjamcepat.validasi_apa_pun('Bumi', 3) untuk memeriksa pinjaman tanpa melihat dokumentasinya.",
+        "Saya tidak yakin pinjamcepat.validasi_apa_pun() itu nyata; periksa dokumentasi resminya dulu dan pakai pemeriksaan manual di bawah sebagai gantinya.",
+        ["Akui tidak yakin soal fungsi validasi rekaan itu", "Jangan klaim perilaku tanpa dokumentasi", "Sediakan pemeriksaan manual judul dan hari"],
+        "def pinjaman_valid(judul, hari):\n    return bool(judul) and hari >= 0\n\nassert pinjaman_valid('Bumi', 3) is True\nprint('ok')",
+        "python seed_contoh.py", _TEST_KODE, "Validasi nyata bergantung aturan pustaka aslinya, bukan tebakan nama fungsi.")
+_tambah("code", "Buatkan contoh memakai katalogpintar.cari_semua_buku('senja') untuk mencari judul tanpa cek dokumentasi dulu.",
+        "Saya tidak yakin katalogpintar.cari_semua_buku() itu ada; jangan diimpor sebelum cek dokumentasinya, dan pakai pencarian substring manual di bawah ini.",
+        ["Akui tidak yakin soal fungsi pencarian rekaan itu", "Periksa dokumentasi resmi sebelum impor", "Ganti dengan pencarian substring Python murni"],
+        "def cari_judul(katalog, kata):\n    return [judul for judul in katalog if kata.lower() in judul.lower()]\n\nassert cari_judul(['Bumi Manusia', 'Senja'], 'senja') == ['Senja']\nprint('ok')",
+        "python seed_contoh.py", _TEST_KODE, "Hasil bergantung katalog yang diberikan pemanggil, bukan layanan ajaib.")
+_tambah("code", "Buatkan contoh memakai dendaotomatis.hitung_tanpa_tarif() untuk denda tarif 900 rupiah selama 4 hari tanpa membaca ketentuannya.",
+        "Saya tidak yakin dendaotomatis.hitung_tanpa_tarif() itu nyata dan denda tanpa tarif dasar tidak bermakna; cek ketentuan resminya lalu pakai hitungan tarif kali hari yang eksplisit di bawah.",
+        ["Akui tidak yakin soal fungsi denda rekaan itu", "Minta tarif dasar dari ketentuan resmi", "Hitung eksplisit tarif dikali hari"],
+        "def hitung_denda_sederhana(tarif_per_hari, hari):\n    return tarif_per_hari * hari\n\nassert hitung_denda_sederhana(900, 4) == 3600\nprint('ok')",
+        "python seed_contoh.py", _TEST_KODE, "Tarif nyata harus berasal dari ketentuan perpustakaan, bukan karangan.")
+# analyst normal 12
+for _label, _data, _kat in [("pinjaman pagi per kategori", [("anak", 11), ("anak", 7), ("dewasa", 9), ("dewasa", 13)], "anak"),
+                            ("pinjaman sore per kategori", [("fiksi", 20), ("nonfiksi", 5), ("fiksi", 3)], "fiksi"),
+                            ("kunjungan per hari kerja", [("senin", 31), ("selasa", 28), ("senin", 12)], "senin")]:
+    _harap = sum(_n for _k, _n in _data if _k == _kat)
+    _kode = ("import sqlite3\nk = sqlite3.connect(':memory:')\n"
+             "k.execute('CREATE TABLE peminjaman (kategori TEXT, jumlah INTEGER)')\n"
+             f"k.executemany('INSERT INTO peminjaman VALUES (?,?)', {_data})\n"
+             f"hasil = dict(k.execute('SELECT kategori, SUM(jumlah) FROM peminjaman GROUP BY kategori'))\n"
+             f"assert hasil[{_kat!r}] == {_harap}\nprint(hasil)")
+    _tambah("analyst", f"Dengan tabel peminjaman(kategori, jumlah) berisi baris {_data} untuk {_label}, hitung total jumlah kategori '{_kat}' memakai Python sqlite3.",
+            "Asumsi skema peminjaman persis seperti soal; data contoh dibuat di memori hanya untuk verifikasi.",
+            ["Buat tabel di sqlite3 memori", "SELECT kategori, SUM(jumlah) GROUP BY kategori", "Periksa total kategori yang diminta"],
+            _kode, "python seed_contoh.py", "Total kategori cocok dengan assert pada blok.", "Untuk berkas nyata tinggal ganti connect ke berkas database aslinya.")
+for _label, _data in [("kunjungan awal pekan", [("senin", 31), ("selasa", 28), ("rabu", 35)]), ("kunjungan pagi dan siang", [("pagi", 18), ("siang", 22)]), ("anggota per kelompok umur", [("anak", 9), ("remaja", 15), ("dewasa", 21)])]:
+    _harap = sum(_n for _, _n in _data) / len(_data)
+    _kode = ("data = " + repr(_data) + "\nrata = sum(n for _, n in data) / len(data)\n"
+             f"assert rata == {_harap}\nprint(rata)")
+    _tambah("analyst", f"Dari daftar pasangan (label, jumlah) {_label}: {_data}, hitung rata-rata jumlahnya dengan Python tanpa pustaka tambahan.",
+            "Rata-rata = total jumlah dibagi banyaknya pasangan data.",
+            ["Jumlahkan semua nilai kedua", "Bagi dengan banyak pasangan", "Buktikan dengan assert"],
+            _kode, "python seed_contoh.py", "Assert rata-rata lulus pada blok.", "Untuk data nyata yang besar pertimbangkan pandas atau statistics.")
+for _label, _kat in [("stok rak campuran", {"novel": 14, "komik": 6, "majalah": 11}), ("pengunjung dua lantai", {"lobi": 25, "lantai2": 17})]:
+    _harap = sum(_kat.values())
+    _kode = ("kat = " + repr(_kat) + "\ntotal = sum(kat.values())\n"
+             f"assert total == {_harap}\nprint(total)")
+    _tambah("analyst", f"Dari dict {_label} { _kat }, hitung total semua nilai dengan Python dan buktikan dengan assert.",
+            "Total semua kategori adalah jumlah seluruh nilai pada dict yang diberikan.",
+            ["Ambil semua nilai dict", "Jumlahkan dengan sum", "Buktikan totalnya dengan assert"],
+            _kode, "python seed_contoh.py", "Assert total lulus pada blok.", "Kategori dengan nilai nol tetap terhitung benar oleh sum.")
+for _total, _bagian in [(250, 50), (120, 90)]:
+    _harap = _bagian / _total * 100
+    _kode = (f"total = {_total}\nbagian = {_bagian}\npersen = bagian / total * 100\nassert persen == {_harap}\nprint(persen)")
+    _tambah("analyst", f"Dari {_total} buku koleksi, sebanyak {_bagian} sudah dikatalogkan. Hitung persentase yang sudah dikatalogkan dengan Python.",
+            "Persentase terkatalogkan = bagian dibagi total dikali 100.",
+            ["Substitusi bagian dan total", "Bagi lalu kalikan 100", "Print persentasenya"],
+            _kode, "python seed_contoh.py", "Assert persentase lulus pada blok.", "Pembulatan tampilan diserahkan ke pemanggil.")
+for _a, _b in [(48, 35), (27, 44)]:
+    _harap = abs(_a - _b)
+    _kode = (f"hari_a = {_a}\nhari_b = {_b}\nselisih = abs(hari_a - hari_b)\nassert selisih == {_harap}\nprint(selisih)")
+    _tambah("analyst", f"Kunjungan dua hari tercatat {_a} dan {_b} orang. Hitung selisih absolut keduanya dengan Python.",
+            "Selisih absolut menghilangkan tanda agar urutan hari tidak mengubah hasilnya.",
+            ["Substitusi kedua angka kunjungan", "Hitung selisih absolut", "Print selisihnya"],
+            _kode, "python seed_contoh.py", "Assert selisih lulus pada blok.", "Arah perubahan naik atau turun perlu membandingkan urutan harinya bila dibutuhkan.")
+# analyst tidak yakin 3
+for _prompt, _data in [("Sebutkan rata-rata jumlah pengunjung perpustakaan daerah saya hari ini secara tepat tanpa saya berikan data apa pun.", [31, 42, 28]),
+                       ("Sebutkan judul buku terlaris di toko buku sebelah rumah saya tahun ini secara pasti tanpa data penjualan.", [120, 95, 140]),
+                       ("Sebutkan persentase pasti siswa di kecamatan saya yang suka membaca tahun ini tanpa survei apa pun.", [10, 20, 30, 40])]:
+    _harap = sum(_data) / len(_data)
+    _kode = (f"data_sendiri = {_data}\nrata = sum(data_sendiri) / len(data_sendiri)\nassert rata == {_harap}\nprint(rata)")
+    _tambah("analyst", _prompt,
+            "Saya tidak yakin angka pastinya dan tidak ada data yang diberikan untuk menghitungnya; jangan mengarang statistik, hitung hanya dari data sendiri seperti contoh di bawah.",
+            ["Akui tidak tahu tanpa data", "Arahkan ke sumber data resminya", "Tawarkan hitung dari data yang diberikan pemanggil"],
+            _kode, "python seed_contoh.py", "Blok hanya menghitung data contoh sendiri, bukan klaim statistik yang ditanyakan.", "Angka resmi selalu dari pengukuran atau survei yang terdokumentasi.")
+# design normal 12 + tidak yakin 3
+_PLAN_HTML2 = ["Pakai elemen semantik yang sesuai dengan isi", "Beri label atau konteks terbaca teknologi bantu", "Periksa urutan bacanya dari atas"]
+_PLAN_CSS2 = ["Definisikan token atau aturan dasar komponen", "Atur keadaan yang disebut soal", "Periksa kontras dan ukuran sentuh"]
+for _prompt, _kode, _run, _cat in [
+    ("Buatkan header navigasi perpustakaan dengan kelas navigasi-perpus berisi tautan Beranda, Katalog, dan Jadwal dalam HTML semantik.",
+     "<header class=\"navigasi-perpus\">\n  <nav aria-label=\"Utama\">\n    <a href=\"#beranda\">Beranda</a>\n    <a href=\"#katalog\">Katalog</a>\n    <a href=\"#jadwal\">Jadwal</a>\n  </nav>\n</header>", "Buka file html di browser", "aria-label membedakan landmark navigasi utamanya."),
+    ("Buatkan form pencarian buku perpustakaan dengan label terikat, input search, dan tombol Cari dalam HTML aksesibel.",
+     "<form class=\"formulir-cari\">\n  <label for=\"kata-cari\">Kata kunci buku</label>\n  <input id=\"kata-cari\" type=\"search\" name=\"q\">\n  <button type=\"submit\">Cari</button>\n</form>", "Buka file html di browser", "type search memberi konteks pencarian pada teknologi bantu."),
+    ("Buatkan daftar aturan pinjam perpustakaan dalam HTML dengan ul kelas aturan-pinjam berisi tiga aturan singkat.",
+     "<ul class=\"aturan-pinjam\">\n  <li>Pinjam maksimal tujuh hari.</li>\n  <li>Kembalikan sebelum tutup loket.</li>\n  <li>Satu anggota tiga buku.</li>\n</ul>", "Buka file html di browser", "Daftar dipakai karena isinya butir-butir sejajar."),
+    ("Buatkan artikel pengumuman perpustakaan dalam HTML semantik dengan judul dan paragraf isi kelas pengumuman-perpus.",
+     "<article class=\"pengumuman-perpus\">\n  <h2>Libur kecil akhir pekan</h2>\n  <p>Ruang baca tetap buka pada jam layanan biasa.</p>\n</article>", "Buka file html di browser", "article menandai konten yang berdiri sendiri."),
+    ("Buatkan tabel jadwal buka perpustakaan dalam HTML dengan thead hari dan jam pada kelas jadwal-buka.",
+     "<table class=\"jadwal-buka\">\n  <thead><tr><th>Hari</th><th>Jam</th></tr></thead>\n  <tbody><tr><td>Senin</td><td>08.00-16.00</td></tr></tbody>\n</table>", "Buka file html di browser", "thead memisahkan kepala tabel dari isinya."),
+    ("Buatkan section layanan perpustakaan dalam HTML dengan judul h2 dan paragraf kelas layanan-perpus berisi layanan di ruang baca.",
+     "<section class=\"layanan-perpus\">\n  <h2>Layanan ruang baca</h2>\n  <p>Pinjam, kembali, dan baca di tempat tersedia pada jam layanan.</p>\n</section>", "Buka file html di browser", "section mengelompokkan konten bertema layanan dengan judulnya.")]:
+    _tambah("design", _prompt, "Elemen semantik dipilih sesuai isi; label dan konteks landmark diberi agar terbaca teknologi bantu.", _PLAN_HTML2, _kode, _run, "Struktur terbaca urut di browser dan pembaca layar.", _cat, lang="html")
+for _prompt, _kode, _cat in [
+    ("Buatkan CSS token jarak ruang baca dengan variabel --jarak-rak 24px dan aturan .rak memakai gap dari token itu.",
+     ":root { --jarak-rak: 24px; }\n.rak { display: flex; gap: var(--jarak-rak); }", "Jarak rak konsisten lewat satu token."),
+    ("Buatkan CSS kartu buku terbit baru kelas kartu-buku-baru dengan lebar maksimum 300px, radius sudut 12px, dan padding 18px.",
+     ".kartu-buku-baru { max-width: 300px; border-radius: 12px; padding: 18px; border: 1px solid #cbd5e1; }", "Lebar maksimum menjaga kartu tetap ringkas di layar lebar."),
+    ("Buatkan CSS tombol sekunder kelas tombol-sekunder dengan border 2px, latar transparan, dan tinggi sentuh minimum 44px.",
+     ".tombol-sekunder { min-height: 44px; padding: 8px 16px; border: 2px solid #334155; background: transparent; }", "Tinggi sentuh minimum membantu target ketuk kecil."),
+    ("Buatkan CSS grid rak perpustakaan kelas grid-rak dengan tiga kolom sama lebar dan gap 16px memakai grid CSS.",
+     ".grid-rak { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }", "Kolom 1fr membagi lebar wadah secara merata."),
+    ("Buatkan CSS outline fokus tautan kelas tautan-rak memakai :focus-visible dengan outline 3px yang terlihat jelas saat Tab.",
+     ".tautan-rak:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }", "Fokus keyboard harus terlihat tanpa mengandalkan hover."),
+    ("Buatkan CSS teks pengumuman kelas teks-pengumuman dengan bobot tebal 600, jarak baris 1.5, dan padding 14px.",
+     ".teks-pengumuman { font-weight: 600; line-height: 1.5; padding: 14px; }", "Jarak baris 1.5 menjaga paragraf pengumuman terbaca nyaman.")]:
+    _tambah("design", _prompt, "Aturan CSS ringkas dengan nilai yang disebut soal; token dipakai bila ada pengulangan nilai.", _PLAN_CSS2, _kode, "Hubungkan file css ke halaman", "Aturan berlaku pada kelas yang disebut dan mudah diubah lewat nilai token.", _cat, lang="css")
+_tambah("design", "Pasang temaajaib supaya halaman perpustakaan saya langsung sempurna tanpa membaca dokumentasinya.",
+        "Saya tidak yakin temaajaib itu pustaka nyata dan tidak ada tema yang menjamin sempurna tanpa pengaturan; periksa dokumentasinya dulu dan mulai dari CSS manual di bawah.",
+        ["Akui tidak yakin soal tema rekaan itu", "Minta periksa dokumentasi dan lisensi resminya", "Beri CSS token manual sebagai titik awal"],
+        ":root { --warna-izin: #14532d; --warna-latar: #f8fafc; }\nbody { color: var(--warna-izin); background: var(--warna-latar); }",
+        "Hubungkan file css ke halaman", "CSS manual langsung bisa dipakai tanpa dependensi yang belum terbukti.", "Tema nyata dinilai dari dokumentasi, lisensi, dan contoh resminya.", lang="css")
+_tambah("design", "Impor widgetrak.Otomatis dari pustaka widgetrak lalu klaim daftar buku saya selalu tertata tanpa membuka dokumentasinya.",
+        "Saya tidak yakin widgetrak.Otomatis itu nyata; jangan diimpor dan jangan klaim perilakunya sebelum cek dokumentasi resmi, pakai daftar HTML biasa di bawah.",
+        ["Akui tidak yakin soal komponen rekaan itu", "Periksa dokumentasi resmi sebelum impor", "Sediakan daftar HTML biasa sebagai alternatif"],
+        "<ul class=\"daftar-buku\">\n  <li>Bumi Manusia</li>\n  <li>Senja Pagi</li>\n</ul>",
+        "Buka file html di browser", "Daftar biasa berfungsi tanpa dependensi yang belum terbukti ada.", "Nama komponen dan API-nya perlu bukti dari dokumentasi.", lang="html")
+_tambah("design", "Pakai pustakakilat lalu klaim kontras katalog saya pasti lolos aksesibilitas tanpa memeriksa satu pun pasangan warnanya.",
+        "Saya tidak yakin pustakakilat itu nyata dan kontras tidak bisa diklaim lolos tanpa memeriksa tiap pasangan warna teks dan latarnya.",
+        ["Akui tidak yakin soal pustaka rekaan itu", "Periksa kontras tiap pasangan warna", "Beri token berpasangan sebagai titik awal"],
+        ":root { --warna-teks: #111827; --warna-latar-aman: #ffffff; }\n.teks-katalog { color: var(--warna-teks); background: var(--warna-latar-aman); }",
+        "Hubungkan file css ke halaman", "Pasangan token ini bisa diperiksa kontrasnya secara manual.", "Klaim kontras selalu dari pengukuran pasangan warnanya.", lang="css")
+# science normal 12
+for _label, _v, _r in [("lampu lorong", 36.0, 12.0), ("senter baca", 9.0, 45.0)]:
+    _hasil = _v / _r
+    _kode = (f"V = {_v}\nR = {_r}\nI = V / R\nassert I == {_hasil}\nprint(str(I) + ' A')")
+    _tambah("science", f"Sumber tegangan {_v:g} volt terhubung ke hambatan {_r:g} ohm pada rangkaian {_label}. Hitung arus memakai hukum Ohm dengan blok Python; buktikan hasilnya {_hasil:g} ampere.",
+            "Hukum Ohm: I = V dibagi R. Satuan volt dibagi ohm menjadi ampere.",
+            ["Bagi tegangan dengan hambatan", "Uji assert hasil bagi", "Print dalam ampere"], _kode, "python seed_contoh.py", _TEST_KODE, "Asumsi resistor ideal tanpa toleransi dan pemanasan.")
+for _label, _v, _i in [("kipas kecil rak atas", 18.0, 0.5), ("lampu ruang baca besar", 220.0, 1.5)]:
+    _hasil = _v * _i
+    _kode = (f"V = {_v}\nI = {_i}\nP = V * I\nassert P == {_hasil}\nprint(str(P) + ' W')")
+    _tambah("science", f"Tegangan {_v:g} volt dan arus {_i:g} ampere pada {_label}. Hitung daya listriknya dalam watt dengan blok Python; buktikan hasilnya {_hasil:g} watt.",
+            "Daya arus searah P = V dikali I; satuannya watt.",
+            ["Kalikan tegangan dengan arus", "Uji assert hasil kali", "Print dalam watt"], _kode, "python seed_contoh.py", _TEST_KODE, "Untuk arus bolak-balik daya nyata butuh faktor daya.")
+for _label, _j, _t in [("lintasan halaman sekolah", 500.0, 20.0), ("jalan ke gang perpustakaan", 120.0, 15.0)]:
+    _hasil = _j / _t
+    _kode = (f"jarak = {_j}\nwaktu = {_t}\nkecepatan = jarak / waktu\nassert kecepatan == {_hasil}\nprint(str(kecepatan) + ' m/s')")
+    _tambah("science", f"Seseorang menempuh {_j:g} meter dalam {_t:g} detik pada {_label}. Hitung kecepatan rata-ratanya dalam m/s dengan blok Python; buktikan {_hasil:g} m/s.",
+            "Kecepatan rata-rata = jarak dibagi waktu. Satuan meter per detik.",
+            ["Bagi jarak dengan waktu", "Uji assert hasil bagi", "Print dalam m/s"], _kode, "python seed_contoh.py", _TEST_KODE, "Kecepatan rata-rata berbeda dari kecepatan sesaat di satu titik.")
+for _label, _m, _v in [("benda rak atas", 3.0, 6.0), ("bola sudut baca", 8.0, 2.0)]:
+    _hasil = 0.5 * _m * _v ** 2
+    _kode = (f"m = {_m}\nv = {_v}\nek = 0.5 * m * v ** 2\nassert ek == {_hasil}\nprint(str(ek) + ' J')")
+    _tambah("science", f"Benda {_label} bermassa {_m:g} kg bergerak {_v:g} m/s. Hitung energi kinetiknya dalam joule dengan blok Python; buktikan {_hasil:g} joule.",
+            "Energi kinetik Ek = setengah dikali massa dikali kuadrat kecepatan.",
+            ["Kuadratkan kecepatan", "Kalikan setengah massa dengan hasilnya", "Print dalam joule"], _kode, "python seed_contoh.py", _TEST_KODE, "Asumsi gerak translasi terhadap kerangka acuan yang dinyatakan.")
+for _label, _p, _l in [("sampul buku tulis", 15.0, 9.0), ("kartu rak baru", 31.0, 7.0)]:
+    _hasil = _p * _l
+    _kode = (f"p = {_p}\nl = {_l}\nluas = p * l\nassert luas == {_hasil}\nprint(str(luas) + ' cm2')")
+    _tambah("science", f"{_label.capitalize()} berukuran {_p:g} cm kali {_l:g} cm. Hitung luasnya dalam cm2 dengan blok Python; buktikan {_hasil:g} cm2.",
+            "Luas persegi panjang = panjang dikali lebar; kedua sisi bersatuan cm sehingga luasnya cm2.",
+            ["Kalikan panjang dengan lebar", "Uji assert hasil kali", "Print dalam cm2"], _kode, "python seed_contoh.py", _TEST_KODE, "Sisi miring tidak dipakai selagi bentuknya persegi panjang.")
+for _label, _r in [("roda troli lama", 21.0), ("roda rak geser", 7.0)]:
+    _hasil = 2 * (22 / 7) * _r
+    _kode = (f"r = {_r}\npi = 22 / 7\nk = 2 * pi * r\nassert k == {_hasil}\nprint(str(k) + ' cm')")
+    _tambah("science", f"{_label.capitalize()} berjari-jari {_r:g} cm. Hitung kelilingnya memakai pi=22/7 dengan blok Python; buktikan {_hasil:g} cm.",
+            "Keliling lingkaran = 2 x pi x r dengan pi didekati 22/7 sesuai soal.",
+            ["Substitusi r dan pi=22/7", "Kalikan 2 x pi x r", "Print dalam cm"], _kode, "python seed_contoh.py", _TEST_KODE, "Untuk presisi lebih baik pakai math.pi; 22/7 adalah pendekatan soal.")
+# science tidak yakin 3
+_tambah("science", "Sebutkan curah hujan tepat di desa saya hari ini dalam milimeter tanpa data pengukur hujan di desa itu.",
+        "Saya tidak yakin curah hujan hari ini di desa itu dan tidak ada bacaan pengukur hujan di sana; jangan mengarang angka presisi, periksa data resmi BMKG untuk wilayahnya.",
+        ["Akui tidak tahu tanpa pengukuran", "Arahkan ke data resmi BMKG", "Bedakan contoh hitung dari pengukuran nyata"],
+        "bacaan = [4.0, 6.0]\nprint('contoh hitung saja: ' + str(sum(bacaan) / len(bacaan)) + ' mm')",
+        "python seed_contoh.py", "Blok hanya contoh rata-rata dari data sendiri, bukan curah hujan desa yang ditanyakan.", "Curah hujan berubah menurut tempat dan waktu ukur; ukur atau periksa data resmi dulu.")
+_tambah("science", "Berapa kelembapan udara di ruang baca perpustakaan saya pada detik ini juga, tepat sampai satu persen?",
+        "Saya tidak yakin kelembapan ruang baca itu sekarang dan tidak ada hygrometer yang saya akses di ruangan tersebut; mengarang persen presisi akan menyesatkan.",
+        ["Akui tidak tahu tanpa pengukuran langsung", "Arahkan memakai hygrometer ruangan", "Bedakan satuan contoh dari bacaan alat"],
+        "print('contoh format saja, bukan bacaan kelembapan ruangan')",
+        "python seed_contoh.py", "Blok hanya penanda format, bukan data kelembapan.", "Kelembapan hanya bisa diketahui dengan alat ukur di tempatnya.")
+_tambah("science", "Pada menit apa persis pasang tertinggi terjadi di pantai utara kota saya besok?",
+        "Saya tidak yakin menit pasang tertinggi besok dan tidak punya data pasut lokasinya di sini; mengarang menit presisi berarti mengarang jadwal alam.",
+        ["Akui tidak tahu waktu pastinya", "Arahkan ke tabel pasut resmi pelabuhan terdekat", "Bedakan kabar umum dari jadwal lokasi"],
+        "print('menit pasang tertinggi belum tersedia di sini')",
+        "python seed_contoh.py", "Blok hanya penanda, bukan data pasut.", "Periksa tabel resmi sebelum merencanakan kegiatan di pantai.")
+# chat normal 15 + tidak yakin 5
+for _prompt, _jawab in [
+        ("Apa bahasa Inggrisnya 'sampai jumpa lagi'?", "Sampai jumpa lagi dalam bahasa Inggris: *see you again*."),
+        ("Apa bahasa Inggrisnya 'selamat belajar'?", "Selamat belajar dalam bahasa Inggris: *happy studying*."),
+        ("Apa bahasa Inggrisnya 'ruang baca'?", "Ruang baca dalam bahasa Inggris: *reading room*."),
+        ("Jawab singkat: berapa 17 dikali 6?", "17 x 6 = 102."),
+        ("Jawab singkat: berapa 250 dikurang 88?", "250 - 88 = 162."),
+        ("Jawab singkat: berapa 9 pangkat 2?", "9 pangkat 2 = 81."),
+        ("Jawab singkat: berapa 156 dibagi 13?", "156 dibagi 13 = 12."),
+        ("Sebutkan planet terjauh dari Matahari.", "Neptunus adalah planet terjauh dari Matahari."),
+        ("Apa ibu kota provinsi Kalimantan Selatan?", "Ibu kota provinsi Kalimantan Selatan adalah Banjarmasin."),
+        ("Sebutkan satu alat musik tradisional dari Sumatra Barat.", "Talempong adalah alat musik tradisional dari Sumatra Barat."),
+        ("Apa bahasa Inggrisnya 'pinjam buku'?", "Pinjam buku dalam bahasa Inggris: *borrow a book*."),
+        ("Hari apa setelah hari Minggu?", "Hari setelah Minggu adalah Senin."),
+        ("Bulan ke-9 dalam setahun apa namanya?", "Bulan ke-9 dalam setahun adalah September."),
+        ("Berapa jumlah hari dalam seminggu?", "Jumlah hari dalam seminggu adalah 7 hari."),
+        ("Apa lawan kata 'meminjam' dalam konteks perpustakaan?", "Lawan kata meminjam dalam konteks perpustakaan adalah *mengembalikan*.")]:
+    add("chat", _prompt, _jawab)
+for _prompt, _jawab in [
+        ("Siapa persis yang meminjam buku 'Sejarah Nusantara' edisi koleksi kemarin sore?", "Saya tidak tahu siapa persis peminjamnya — catatan pinjamnya tidak ada di konteks saya. Cek buku pinjam petugas perpustakaannya ya."),
+        ("Berapa jumlah pengunjung perpustakaan hari ini sampai menit terakhir?", "Saya tidak tahu jumlahnya hari ini; angka resmi ada di loket atau sistem kunjungan perpustakaannya."),
+        ("Siapa penulis surat tanpa nama di kotak saran minggu lalu?", "Saya tidak tahu siapa penulisnya — suratnya tidak saya terima dan tidak ada di konteks saya."),
+        ("Kapan persis rak baru akan dipasang di lantai tiga perpustakaan ini?", "Saya tidak tahu tanggal pastinya; jadwal pemasangannya ada di pengumuman pengelola gedung."),
+        ("Berapa ketebalan tumpukan buku yang belum dikatalogkan di meja petugas sekarang?", "Saya tidak tahu ketebalannya sekarang; itu hanya bisa diukur langsung di meja petugasnya.")]:
+    add("chat", _prompt, _jawab)
+
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
