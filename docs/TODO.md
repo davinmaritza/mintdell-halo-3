@@ -69,7 +69,7 @@ Selesai kalau: ada tabel perbandingan base dan v0.1, dan daftar perbaikan data.
 
 ## Fase 5: Perluasan data dan iterasi (v0.5)
 
-- [ ] Perluas dataset ke 3.000 sampai 5.000 contoh
+- [ ] Perluas dataset ke 3.000 sampai 5.000 contoh (2026-12-17: batch Fase 5 pertama +100 -> 1.600 baris; code 560, chat 320, analyst/design/science @240; build lolos 1.600, 0 dibuang, validator 0 pelanggaran)
 - [ ] Tambah data untuk domain yang paling lemah
 - [ ] Cek rasio domain tetap sesuai target
 - [ ] Training run-002 dan seterusnya (satu perubahan per run)
