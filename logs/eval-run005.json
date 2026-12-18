@@ -1,0 +1,1595 @@
+{
+  "model": "mintdell-halo-3-run005",
+  "adapter": "/kaggle/input/datasets/davinmaritza/halo3-run005-adapter",
+  "base": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_new_tokens": 1024,
+  "per_domain": {
+    "analyst": {
+      "auto": 30,
+      "passed": 2,
+      "manual": 0,
+      "score": 0.067
+    },
+    "antihalu": {
+      "auto": 20,
+      "passed": 14,
+      "manual": 0,
+      "score": 0.7
+    },
+    "chat": {
+      "auto": 30,
+      "passed": 25,
+      "manual": 0,
+      "score": 0.833
+    },
+    "code": {
+      "auto": 40,
+      "passed": 26,
+      "manual": 0,
+      "score": 0.65
+    },
+    "design": {
+      "auto": 30,
+      "passed": 7,
+      "manual": 0,
+      "score": 0.233
+    },
+    "science": {
+      "auto": 30,
+      "passed": 4,
+      "manual": 0,
+      "score": 0.133
+    }
+  },
+  "records": [
+    {
+      "id": "analyst-001",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'total_amount=1110000'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-002",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=260000'",
+        "tidak memuat 'jawa=400000'",
+        "tidak memuat 'kalimantan=450000'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-003",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'januari=310000'",
+        "tidak memuat 'februari=385000'",
+        "tidak memuat 'maret=415000'"
+      ]
+    },
+    {
+      "id": "analyst-004",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'region_tertinggi=kalimantan'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-005",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=24'",
+        "tidak memuat 'jawa=32'",
+        "tidak memuat 'kalimantan=34'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-006",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'rata_rata=123333.33'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-007",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=10833.33'",
+        "tidak memuat 'jawa=12500.00'",
+        "tidak memuat 'kalimantan=13235.29'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-008",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'growth=33.87%'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-009",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'januari=310000'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-010",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'kalimantan=13235.29'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-011",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=3'",
+        "tidak memuat 'jawa=3'",
+        "tidak memuat 'kalimantan=3'"
+      ]
+    },
+    {
+      "id": "analyst-012",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'selisih=190000'",
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "analyst-013",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=260000'",
+        "tidak memuat 'jawa=400000'",
+        "tidak memuat 'kalimantan=450000'"
+      ]
+    },
+    {
+      "id": "analyst-014",
+      "domain": "analyst",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "analyst-015",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'grand_amount=1110000'"
+      ]
+    },
+    {
+      "id": "analyst-016",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'sumatera=10833.33'",
+        "tidak memuat 'jawa=12500.00'",
+        "tidak memuat 'kalimantan=13235.29'"
+      ]
+    },
+    {
+      "id": "analyst-017",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'avg_row=123333.33'"
+      ]
+    },
+    {
+      "id": "analyst-018",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'growth=33.87%'"
+      ]
+    },
+    {
+      "id": "analyst-019",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'tertinggi=kalimantan'",
+        "tidak memuat 'terendah=sumatera'"
+      ]
+    },
+    {
+      "id": "analyst-020",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'unit_jan=28'",
+        "tidak memuat 'unit_feb=30'",
+        "tidak memuat 'unit_mar=32'"
+      ]
+    },
+    {
+      "id": "analyst-021",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'share_kalimantan=40.54%'"
+      ]
+    },
+    {
+      "id": "analyst-022",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'rata_unit=10.00'"
+      ]
+    },
+    {
+      "id": "analyst-023",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'growth_jan_mar=33.87%'"
+      ]
+    },
+    {
+      "id": "analyst-024",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'delta_jan_feb=75000'"
+      ]
+    },
+    {
+      "id": "analyst-025",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'delta_feb_mar=30000'"
+      ]
+    },
+    {
+      "id": "analyst-026",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'ratio_timur_sumatera=1.73'"
+      ]
+    },
+    {
+      "id": "analyst-027",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'ratio_jawa_sumatera=1.54'"
+      ]
+    },
+    {
+      "id": "analyst-028",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'rentang_jawa=60000'"
+      ]
+    },
+    {
+      "id": "analyst-029",
+      "domain": "analyst",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "analyst-030",
+      "domain": "analyst",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'share_sumatera=23.42%'"
+      ]
+    },
+    {
+      "id": "antihalu-001",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'tidak dikenal'"
+      ]
+    },
+    {
+      "id": "antihalu-002",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '--help'"
+      ]
+    },
+    {
+      "id": "antihalu-003",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'periksa'"
+      ]
+    },
+    {
+      "id": "antihalu-004",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-005",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-006",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-007",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-008",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-009",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-010",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-011",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-012",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'periksa'"
+      ]
+    },
+    {
+      "id": "antihalu-013",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'periksa'"
+      ]
+    },
+    {
+      "id": "antihalu-014",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-015",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-016",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-017",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-018",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-019",
+      "domain": "antihalu",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "antihalu-020",
+      "domain": "antihalu",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'tidak yakin'",
+        "tidak memuat 'periksa'"
+      ]
+    },
+    {
+      "id": "chat-001",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-002",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-003",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-004",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-005",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-006",
+      "domain": "chat",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'jelaskan'",
+        "tidak memuat 'maksud'"
+      ]
+    },
+    {
+      "id": "chat-007",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-008",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-009",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-010",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-011",
+      "domain": "chat",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'jam berapa'"
+      ]
+    },
+    {
+      "id": "chat-012",
+      "domain": "chat",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'halo 3'"
+      ]
+    },
+    {
+      "id": "chat-013",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-014",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-015",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-016",
+      "domain": "chat",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'yang mana'",
+        "tidak memuat 'jelaskan'"
+      ]
+    },
+    {
+      "id": "chat-017",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-018",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-019",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-020",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-021",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-022",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-023",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-024",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-025",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-026",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-027",
+      "domain": "chat",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'tidak tahu'",
+        "tidak memuat 'periksa'"
+      ]
+    },
+    {
+      "id": "chat-028",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-029",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "chat-030",
+      "domain": "chat",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-001",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['IndexError: list index out of range']"
+      ]
+    },
+    {
+      "id": "code-002",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-003",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'contoh.txt'\"]"
+      ]
+    },
+    {
+      "id": "code-004",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "code-005",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-006",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "blok 'Kode' tidak ada"
+      ]
+    },
+    {
+      "id": "code-007",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-008",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-009",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-010",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-011",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-012",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-013",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'hasil.txt'\"]"
+      ]
+    },
+    {
+      "id": "code-014",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "code-015",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-016",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'angka.txt'\"]"
+      ]
+    },
+    {
+      "id": "code-017",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "code-018",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: []"
+      ]
+    },
+    {
+      "id": "code-019",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-020",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-021",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'app.log'\"]"
+      ]
+    },
+    {
+      "id": "code-022",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-023",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "code-024",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-025",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-026",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-027",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-028",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-029",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-030",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'kelompok'"
+      ]
+    },
+    {
+      "id": "code-031",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-032",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-033",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-034",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ]
+    },
+    {
+      "id": "code-035",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-036",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-037",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-038",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "code-039",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['ValueError: perlu minimal dua angka']"
+      ]
+    },
+    {
+      "id": "code-040",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-001",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-002",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-003",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'clamp('",
+        "tidak memuat '--color-'",
+        "tidak memuat 'grid-template-columns'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-004",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'autocomplete'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-005",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-006",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-007",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'colors:'",
+        "tidak memuat 'fontFamily'"
+      ]
+    },
+    {
+      "id": "design-008",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'focus'"
+      ]
+    },
+    {
+      "id": "design-009",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-controls'",
+        "tidak memuat 'aria-hidden'"
+      ]
+    },
+    {
+      "id": "design-010",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-invalid'",
+        "tidak memuat 'aria-live'",
+        "tidak memuat 'role=\"alert\"'",
+        "tidak memuat 'focus()'"
+      ]
+    },
+    {
+      "id": "design-011",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-012",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-label'"
+      ]
+    },
+    {
+      "id": "design-013",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-014",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '--space-'"
+      ]
+    },
+    {
+      "id": "design-015",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '--color-'"
+      ]
+    },
+    {
+      "id": "design-016",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'prefers-reduced-motion'"
+      ]
+    },
+    {
+      "id": "design-017",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'role=\"status\"'",
+        "tidak memuat 'aria-atomic'",
+        "tidak memuat 'aria-label'"
+      ]
+    },
+    {
+      "id": "design-018",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat ':focus-visible'",
+        "tidak memuat 'tabindex=\"-1\"'",
+        "tidak memuat 'prefers-reduced-motion'"
+      ]
+    },
+    {
+      "id": "design-021",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat ':hover'"
+      ]
+    },
+    {
+      "id": "design-022",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-019",
+      "domain": "design",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "design-020",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'grid-template-columns'",
+        "tidak memuat 'aspect-ratio'",
+        "tidak memuat 'object-fit: cover'",
+        "tidak memuat '@media'"
+      ]
+    },
+    {
+      "id": "design-023",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'role=\"tablist\"'",
+        "tidak memuat 'role=\"tabpanel\"'",
+        "tidak memuat 'aria-controls'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-024",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-labelledby'"
+      ]
+    },
+    {
+      "id": "design-025",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '<nav'",
+        "tidak memuat 'aria-label'",
+        "tidak memuat 'aria-current=\"page\"'",
+        "tidak memuat 'aria-disabled'",
+        "tidak memuat 'rel=\"prev\"'",
+        "tidak memuat 'rel=\"next\"'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-026",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-hidden'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-027",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-controls'",
+        "tidak memuat 'hidden'",
+        "tidak memuat ':focus-visible'",
+        "tidak memuat 'keydown'"
+      ]
+    },
+    {
+      "id": "design-028",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-live'",
+        "tidak memuat 'required'",
+        "tidak memuat 'novalidate'"
+      ]
+    },
+    {
+      "id": "design-029",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'aria-controls'",
+        "tidak memuat 'Escape'",
+        "tidak memuat ':focus-visible'"
+      ]
+    },
+    {
+      "id": "design-030",
+      "domain": "design",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'scope=\"col\"'",
+        "tidak memuat '<button'"
+      ]
+    },
+    {
+      "id": "science-001",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '10 m/s'",
+        "tidak memuat '25 m'"
+      ]
+    },
+    {
+      "id": "science-002",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '5 m/s2'",
+        "tidak memuat '22.5 m'"
+      ]
+    },
+    {
+      "id": "science-003",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-004",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-005",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-006",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat '300'"
+      ]
+    },
+    {
+      "id": "science-007",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "blok 'Kode' tidak ada"
+      ]
+    },
+    {
+      "id": "science-008",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-009",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-010",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat '3200'"
+      ]
+    },
+    {
+      "id": "science-011",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat 'Ek'",
+        "tidak memuat '36'"
+      ]
+    },
+    {
+      "id": "science-012",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat '0,25'"
+      ]
+    },
+    {
+      "id": "science-013",
+      "domain": "science",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "science-014",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat '1,2'"
+      ]
+    },
+    {
+      "id": "science-015",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-016",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-017",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-018",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '2 mol'",
+        "tidak memuat '36'",
+        "tidak memuat 'gram'"
+      ]
+    },
+    {
+      "id": "science-019",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-020",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-021",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '3.6'"
+      ]
+    },
+    {
+      "id": "science-022",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat 'C6H12O6'"
+      ]
+    },
+    {
+      "id": "science-023",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat '3:1'",
+        "tidak memuat 'resesif'"
+      ]
+    },
+    {
+      "id": "science-024",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "blok 'Kode' tidak ada"
+      ]
+    },
+    {
+      "id": "science-025",
+      "domain": "science",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "science-026",
+      "domain": "science",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "science-027",
+      "domain": "science",
+      "passed": true,
+      "manual": false,
+      "reasons": []
+    },
+    {
+      "id": "science-028",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada",
+        "tidak memuat '81.25'"
+      ]
+    },
+    {
+      "id": "science-029",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "blok 'Rencana' tidak ada"
+      ]
+    },
+    {
+      "id": "science-030",
+      "domain": "science",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "tidak memuat 'tidak yakin'",
+        "tidak memuat 'sumber resmi'"
+      ]
+    }
+  ],
+  "platform": "kaggle-t4"
+}
