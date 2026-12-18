@@ -2,6 +2,14 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-18 — Dataset perluasan Fase 5b mencapai 3.000 baris (Fase 5)
+
+- Batch Fase 5b +1.116 dari 1.884: code +418 (10 keluarga fungsi parametrik), chat +248 (aritmetika generate, ibu kota, lawan kata, terjemahan), analyst +126 (6 dataset sales baru x 21 tugas `label=value`, kode self-contained), design +174 (ul, tombol CSS, kartu, section), science +150 (6 keluarga rumus parametrik).
+- Build sandbox: 3.000/3.000 lolos, 0 dibuang, 0 prompt duplikat; validator 0 pelanggaran.
+- Rasio domain persis target: code 1.050 (35%), chat 600 (20%), analyst/design/science @450 (15%).
+- Dataset: `data/processed/train.jsonl` 3.000 baris, sha256 `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00`.
+- Berikutnya: training run-005 (1 epoch, data 3.000) + eval lawan baseline — belum dijalankan saat catatan ini ditulis.
+
 ## 2026-12-18 — Eval run-004, data perluasan 1.884 (Fase 5)
 
 - Training run-004: 1 epoch, 118 step, 1.884 baris / 495.344 token, loss 1,789 -> 0,366 (satu perubahan vs run-002: batch perluasan Fase 5a +236 contoh parametrik science/code/analyst/design/chat).
