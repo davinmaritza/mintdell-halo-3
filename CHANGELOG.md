@@ -2,13 +2,20 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-18 — PF-05 Q5_K_M selesai di VM (Fase 6)
+
+- Suite Code 40 tugas di VM via Ollama (bukan laptop), parameter identik: temperatur 0,2, seed 3407, maks. 1.024 token.
+- Hasil Q5_K_M **26/40 = 0,650** (lost 5 vs fp16: `code-001`, `code-002`, `code-005`, `code-014`, `code-033`; gained 2: `code-016`, `code-030`); penurunan −0,075 dari fp16 29/40 = 0,725 (`logs/eval-run002.json`).
+- Tabel PF-05 lengkap: fp16 29/40, Q3_K_M 28/40 = 0,700, Q5_K_M 26/40 = 0,650, Q4_K_M 25/40 = 0,625. Urutan tidak monotonik terhadap bit-width — satu kali jalan per varian pada 40 tugas, selisihnya di dalam derau sampel; keputusan 8 GB tetap Q3_K_M (lihat entri PF-05 di bawah).
+- Berkas: `logs/eval-pf05-q5k_m.json` sha256 `d405e741fe8d729cc14f026a6be2d3ad4f71a2a93ecedb32574332e5cb44f020`.
+
 ## 2026-12-18 — PF-05 kualitas quantize di VM (Fase 6)
 
 - Suite Code 40 tugas di VM Halo-3 via Ollama (bukan laptop), parameter identik eval fp16 run-002: temperatur 0,2, seed 3407, maks. 1.024 token.
 - Hasil: fp16 29/40 = 0,725 (`logs/eval-run002.json`); Q4_K_M **25/40 = 0,625** (lost 6: `code-001`, `code-002`, `code-005`, `code-010`, `code-014`, `code-033`; gained 2: `code-026`, `code-030`); Q3_K_M **28/40 = 0,700** (lost 3: `code-001`, `code-010`, `code-014`; gained 2: `code-023`, `code-030`).
 - Inkonsistensi Q3 > Q4 = varians satu kali jalan (sampling + runtime CPU VM vs GPU Kaggle) sekurang-kurangnya sebesar efek quantize; penurunan dicatat apa adanya, bukan bukti Q3 lebih baik.
 - Keputusan 8 GB (TODO item PF-04/PF-05): cukup dengan Q3_K_M konteks 2048 (cap 8 GiB swap 0 lolos, kualitas turun 0,025 dari fp16); tidak perlu varian Lite — dengan catatan simulasi VM, bukan laptop fisik 8 GB.
-- Berkas: `logs/eval-pf05-q4k_m.json` sha256 `477a14d03861e0b116c12137ab2c7210e263d8ace5c43da7c6bf7a87655c67c6`; `logs/eval-pf05-q3k_m.json` sha256 `028c0f779e38bb2d1c74962a91e4f6f6f25d62aca02a50701fb33db27354650e`. Q5_K_M menyusul (chain-q5 di VM).
+- Berkas: `logs/eval-pf05-q4k_m.json` sha256 `477a14d03861e0b116c12137ab2c7210e263d8ace5c43da7c6bf7a87655c67c6`; `logs/eval-pf05-q3k_m.json` sha256 `028c0f779e38bb2d1c74962a91e4f6f6f25d62aca02a50701fb33db27354650e`; Q5_K_M **26/40 = 0,650** (selesai 19:54 WIB di VM; lost vs fp16 5: `code-001`, `code-002`, `code-005`, `code-014`, `code-033`; gained 2: `code-016`, `code-030`) di `logs/eval-pf05-q5k_m.json` sha256 `d405e741fe8d729cc14f026a6be2d3ad4f71a2a93ecedb32574332e5cb44f020`.
 
 ## 2026-12-18 — PF-05 kualitas quantize + keputusan 8 GB — Fase 6 (VM)
 

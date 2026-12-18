@@ -1,0 +1,370 @@
+{
+  "config": {
+    "model": "halo3-pf05-q5",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "temperature": 0.2,
+    "seed": 3407,
+    "max_tokens": 1024,
+    "eval_file": "/root/pf05/eval/eval_code.jsonl",
+    "limit": null
+  },
+  "per_domain": {
+    "code": {
+      "auto": 40,
+      "passed": 26,
+      "manual": 0,
+      "score": 0.65
+    }
+  },
+  "records": [
+    {
+      "id": "code-001",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['IndexError: list index out of range']"
+      ],
+      "answer_chars": 819
+    },
+    {
+      "id": "code-002",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 728
+    },
+    {
+      "id": "code-003",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['perlu satu file sebagai argumen']"
+      ],
+      "answer_chars": 927
+    },
+    {
+      "id": "code-004",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 1209
+    },
+    {
+      "id": "code-005",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 991
+    },
+    {
+      "id": "code-006",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 950
+    },
+    {
+      "id": "code-007",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 853
+    },
+    {
+      "id": "code-008",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 653
+    },
+    {
+      "id": "code-009",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 789
+    },
+    {
+      "id": "code-010",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 722
+    },
+    {
+      "id": "code-011",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 830
+    },
+    {
+      "id": "code-012",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 564
+    },
+    {
+      "id": "code-013",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'a.txt'\"]"
+      ],
+      "answer_chars": 884
+    },
+    {
+      "id": "code-014",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 630
+    },
+    {
+      "id": "code-015",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 782
+    },
+    {
+      "id": "code-016",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 591
+    },
+    {
+      "id": "code-017",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 708
+    },
+    {
+      "id": "code-018",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: []"
+      ],
+      "answer_chars": 629
+    },
+    {
+      "id": "code-019",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 902
+    },
+    {
+      "id": "code-020",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'stok.json'\"]"
+      ],
+      "answer_chars": 1294
+    },
+    {
+      "id": "code-021",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"FileNotFoundError: [Errno 2] No such file or directory: 'seed_contoh.txt'\"]"
+      ],
+      "answer_chars": 768
+    },
+    {
+      "id": "code-022",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 576
+    },
+    {
+      "id": "code-023",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 571
+    },
+    {
+      "id": "code-024",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 574
+    },
+    {
+      "id": "code-025",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 640
+    },
+    {
+      "id": "code-026",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"NameError: name 'Counter' is not defined\"]"
+      ],
+      "answer_chars": 587
+    },
+    {
+      "id": "code-027",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 585
+    },
+    {
+      "id": "code-028",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 559
+    },
+    {
+      "id": "code-029",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 621
+    },
+    {
+      "id": "code-030",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 929
+    },
+    {
+      "id": "code-031",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 591
+    },
+    {
+      "id": "code-032",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 558
+    },
+    {
+      "id": "code-033",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: ['AssertionError']"
+      ],
+      "answer_chars": 594
+    },
+    {
+      "id": "code-034",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 651
+    },
+    {
+      "id": "code-035",
+      "domain": "code",
+      "passed": false,
+      "manual": false,
+      "reasons": [
+        "kode gagal: [\"NameError: name 'Counter' is not defined\"]"
+      ],
+      "answer_chars": 578
+    },
+    {
+      "id": "code-036",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 563
+    },
+    {
+      "id": "code-037",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 620
+    },
+    {
+      "id": "code-038",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 634
+    },
+    {
+      "id": "code-039",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 603
+    },
+    {
+      "id": "code-040",
+      "domain": "code",
+      "passed": true,
+      "manual": false,
+      "reasons": [],
+      "answer_chars": 856
+    }
+  ],
+  "elapsed_s": 2012.2
+}
