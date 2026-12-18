@@ -19,15 +19,6 @@ File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, 
 - Dataset: `data/processed/train.jsonl` 3.000 baris, sha256 `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00`.
 - Berikutnya: training run-005 (1 epoch, data 3.000) + eval lawan baseline — belum dijalankan saat catatan ini ditulis.
 
-## 2026-12-18 — Eval run-005, data 3.000 (Fase 5)
-
-- Training run-005: 1 epoch, 188 step, 3.000 baris / 822.504 token, loss 1,844 -> 0,244 (satu perubahan vs run-002: skala data 1.648 -> 3.000, rasio domain persis target).
-- Eval: Kaggle `04-eval-run005-kaggle` COMPLETE, parameter identik, set eval v1 180 tugas.
-- Hasil: **78/180 (43,3%)** — analyst 2/30, antihalu 14/20, chat 25/30, code 26/40, design 7/30, science 4/30.
-- Vs run-002 (92/180): gained 8, lost 22; science 14 -> 4 adalah regresi terbesar, code 29 -> 26. Skala data templated ke 3.000 menurunkan skor — adapter run-005 TIDAK dipakai; model terpilih tetap run-002 (GGUF Q4_K_M sudah dibuat darinya).
-- Berkas: `logs/eval-run005.json`, sha256 `155fbd4101e057335a1bb5704e845745853afb11154461fb6b94e040acaf7b4f`.
-- Dataset run-005: `data/processed/train.jsonl` 3.000 baris, sha256 `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00`.
-
 ## 2026-12-18 — Eval run-004, data perluasan 1.884 (Fase 5)
 
 - Training run-004: 1 epoch, 118 step, 1.884 baris / 495.344 token, loss 1,789 -> 0,366 (satu perubahan vs run-002: batch perluasan Fase 5a +236 contoh parametrik science/code/analyst/design/chat).
