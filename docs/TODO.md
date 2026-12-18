@@ -80,12 +80,12 @@ Selesai kalau: BH-01 sampai BH-04 mendekati target dan tidak ada regresi besar d
 
 ## Fase 6: Laptop nyata
 
-- [ ] Hasilkan GGUF Q4_K_M, Q5_K_M, dan Q3_K_M (2026-12-18: Q4_K_M dari adapter run-002 selesai — Kaggle `03-merge-gguf-kaggle` v3 COMPLETE, merged-fp16 -> GGUF f16 15.237.853.280 byte -> Q4_K_M 4.683.080.192 byte, sha256 `3ca05fc4a2c504bbf0a964dd74024bf8c369de3ceb1a6850aad05ef2f11a5190`, tanpa traceback; Q5_K_M dan Q3_K_M belum dibuat; 2026-12-18 GGUF yang sama diverifikasi di VM Halo-3 — sha256sum cocok `3ca05fc4...`, `ollama create halo-3-run002`, bench PF-02 VM: cold 3,36 tok/s approx (gagal gate), warm 4,23 tok/s approx (lolos ≥4,0) di `logs/bench-run002-vm-cold.json` + `logs/bench-run002-vm-warm.json`, sampel generasi enam blok benar 188 token/34,1 dtk = 5,5 tok/s aktual)
+- [ ] Hasilkan GGUF Q4_K_M, Q5_K_M, dan Q3_K_M (2026-12-18: Q4_K_M dari adapter run-002 selesai — Kaggle `03-merge-gguf-kaggle` v3 COMPLETE, merged-fp16 -> GGUF f16 15.237.853.280 byte -> Q4_K_M 4.683.080.192 byte, sha256 `3ca05fc4a2c504bbf0a964dd74024bf8c369de3ceb1a6850aad05ef2f11a5190`, tanpa traceback; Q5_K_M dan Q3_K_M: kernel baru `03-merge-gguf-q5q3-kaggle` v1 RUNNING 2026-12-18 (notebook `notebooks/03_merge_gguf_q5q3_kaggle.ipynb`, dataset `davinmaritza/halo3-run002-adapter`, Q4 tidak dibuat ulang) — hasil + sha256 menyusul; 2026-12-18 GGUF yang sama diverifikasi di VM Halo-3 — sha256sum cocok `3ca05fc4...`, `ollama create halo-3-run002`, bench PF-02 VM: cold 3,36 tok/s approx (gagal gate), warm 4,23 tok/s approx (lolos ≥4,0) di `logs/bench-run002-vm-cold.json` + `logs/bench-run002-vm-warm.json`, sampel generasi enam blok benar 188 token/34,1 dtk = 5,5 tok/s aktual)
 - [x] Tulis `bench_laptop.py` (2026-12-16; `scripts/bench_laptop.py`, run nyata menunggu GGUF)
-- [ ] Jalankan PF-01 sampai PF-03 di laptop 16 GB (Axioo HYPE 5)
+- [x] Jalankan PF-01 sampai PF-03 di laptop 16 GB (Axioo HYPE 5) (2026-12-18 laptop nyata, bukan VM: PF-01 `ollama ps` SIZE 5,1 GB konteks 4096 100% CPU — lolos ≤±6 GB; PF-02 cold 1,62 tok/dtk approx GAGAL gate ≥4,0 dan warm 3,91 tok/dtk approx GAGAL tipis (VM warm 4,23 lolos) — `logs/bench-run002-laptop-cold.json` + `warm.json`, model-file sha256 `3ca05fc4...5190` terverifikasi; PF-03: TTFT sungguhan tidak terukur di endpoint non-streaming, latency penuh cold 77,8 dtk / warm 35,5 dtk tercatat di PF-02)
 - [ ] Jalankan PF-04 di laptop 8 GB (pinjam atau batasi RAM dengan cara lain)
 - [ ] PF-05: bandingkan kualitas fp16 dan tiap quantize
-- [ ] PF-06: tes stabilitas 30 menit
+- [ ] PF-06: tes stabilitas 30 menit (2026-12-18: loop 30 menit dimulai di laptop nyata terhadap `halo-3-run002`, hasil di `logs/bench-run002-laptop-pf06.json` menyusul — belum ditick sampai selesai)
 - [ ] Putuskan: apakah 8 GB cukup dengan Q3_K_M, atau perlu varian Lite
 
 Selesai kalau: ada angka RAM, kecepatan, dan kualitas per varian, dan keputusan soal 8 GB.
