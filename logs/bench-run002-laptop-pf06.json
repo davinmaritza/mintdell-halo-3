@@ -1,0 +1,42 @@
+{
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_count": 12,
+    "os": "Windows 11",
+    "ram_total_gb": 16.54
+  },
+  "mock": false,
+  "results": {
+    "PF-02_generate": {
+      "latency_s": 43.021,
+      "approx_tokens": 139,
+      "approx_tok_per_s": 3.23,
+      "answer_chars": 558,
+      "peak_rss_gb_self": null,
+      "mock": false
+    },
+    "PF-01_ttft": {
+      "note": "endpoint non-streaming: TTFT sungguhan tidak terukur, latency penuh tercatat di PF-02",
+      "latency_s": 43.021,
+      "pass": null
+    },
+    "PF-02": {
+      "tok_per_s_approx": 3.23,
+      "threshold": 4.0,
+      "pass": false
+    },
+    "PF-06": {
+      "minutes": 30.0,
+      "iterations": 408,
+      "crashes": 0,
+      "rss_first_gb": null,
+      "rss_last_gb": null,
+      "pass": true
+    }
+  },
+  "model_file": {
+    "path": "gguf\\run002\\gguf\\halo3-run002-q4_k_m.gguf",
+    "exists": true,
+    "size_gb": 4.683
+  }
+}

@@ -85,7 +85,7 @@ Selesai kalau: BH-01 sampai BH-04 mendekati target dan tidak ada regresi besar d
 - [x] Jalankan PF-01 sampai PF-03 di laptop 16 GB (Axioo HYPE 5) (2026-12-18 laptop nyata, bukan VM: PF-01 `ollama ps` SIZE 5,1 GB konteks 4096 100% CPU — lolos ≤±6 GB; PF-02 cold 1,62 tok/dtk approx GAGAL gate ≥4,0 dan warm 3,91 tok/dtk approx GAGAL tipis (VM warm 4,23 lolos) — `logs/bench-run002-laptop-cold.json` + `warm.json`, model-file sha256 `3ca05fc4...5190` terverifikasi; PF-03: TTFT sungguhan tidak terukur di endpoint non-streaming, latency penuh cold 77,8 dtk / warm 35,5 dtk tercatat di PF-02)
 - [ ] Jalankan PF-04 di laptop 8 GB (pinjam atau batasi RAM dengan cara lain)
 - [ ] PF-05: bandingkan kualitas fp16 dan tiap quantize
-- [ ] PF-06: tes stabilitas 30 menit (2026-12-18: loop 30 menit dimulai di laptop nyata terhadap `halo-3-run002`, hasil di `logs/bench-run002-laptop-pf06.json` menyusul — belum ditick sampai selesai)
+- [x] PF-06: tes stabilitas 30 menit (2026-12-18 laptop nyata: 408 iterasi, 0 crash, pass — `logs/bench-run002-laptop-pf06.json`; sampel RSS null karena psutil tidak terpasang di venv, jadi bukti stabilitasnya 0 crash dari 408 iterasi, bukan kurva RSS; PF-02 di run yang sama 3,23 tok/dtk approx, konsisten gagal tipis)
 - [ ] Putuskan: apakah 8 GB cukup dengan Q3_K_M, atau perlu varian Lite
 
 Selesai kalau: ada angka RAM, kecepatan, dan kualitas per varian, dan keputusan soal 8 GB.
