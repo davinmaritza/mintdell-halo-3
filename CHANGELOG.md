@@ -19,7 +19,7 @@ File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, 
 
 ## 2026-12-18 — PF-05 kualitas quantize + keputusan 8 GB — Fase 6 (VM)
 
-- PF-05 di VM Halo-3 via SSH (suite Code 40 tugas, temperature 0,2, max_tokens 1.024, seed 3407, `scripts/pf05_vm_run.py`): Q4_K_M **25/40 = 0,625**, Q3_K_M **28/40 = 0,700**, dibandingkan fp16 run-002 **29/40 = 0,725** (`logs/eval-run002.json`) — penurunan Q4 −0,100, Q3 −0,025; selisih Q3 di atas Q4 hanya 3 tugas, di dalam derau sampel. Berkas: `logs/eval-pf05-q4k_m.json`, `logs/eval-pf05-q3k_m.json`. Skor Code Q5_K_M menyusul (eval berantai di VM mulai 19:21 WIB).
+- PF-05 di VM Halo-3 via SSH (suite Code 40 tugas, temperature 0,2, max_tokens 1.024, seed 3407, `scripts/pf05_vm_run.py`): Q4_K_M **25/40 = 0,625**, Q3_K_M **28/40 = 0,700**, dibandingkan fp16 run-002 **29/40 = 0,725** (`logs/eval-run002.json`) — penurunan Q4 −0,100, Q3 −0,025; selisih Q3 di atas Q4 hanya 3 tugas, di dalam derau sampel. Berkas: `logs/eval-pf05-q4k_m.json`, `logs/eval-pf05-q3k_m.json`. Skor Code Q5_K_M selesai belakangan: 26/40 = 0,650 (lihat entri PF-05 Q5_K_M di atas).
 - Keputusan 8 GB: cukup dengan Q3_K_M, tidak perlu varian Lite baru — PF-04 simulasi VM 8 GiB lolos (puncak 4,04 GB, swap 0) dan penurunan PF-05 Q3 terkecil. Batas: simulasi VM yang dibatasi + suite Code 40 tugas, bukan laptop fisik 8 GB.
 - GGUF lengkap terverifikasi: Q4_K_M `3ca05fc4...5190`, Q3_K_M `20e48107...ba5aa6`, Q5_K_M 5.444.837.888 byte sha256 `1f76225f653a622f3dc16a23bd820a6236ff48c9562403707fdc7eef4eae17b4` (di VM).
 
