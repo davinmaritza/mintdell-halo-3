@@ -2,6 +2,12 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-18 — Fase 7 artefak rilis lokal + README running (pra-rilis)
+
+- `release/MODEL_CARD.md` diperbarui dari angka nyata run-002 (eval 92/180, PF-05, laptop Fase 6); `LICENSE` (Apache-2.0) dan `NOTICE` (atribusi Qwen, pernyataan modifikasi, bukan alat medis) ditambahkan. Status tetap pra-rilis: RL-1 (Code 72,5% < syarat ≥90%) dan RL-5 (PF-02 laptop warm 3,91 < 4,0 tok/dtk) merah, nama "Halo 3" belum aman untuk publik — upload Hugging Face ditahan.
+- `release/Modelfile` FROM diperbaiki ke nama file rilis `halo3-run002-q4_k_m.gguf`; README kini punya bagian "Running the model (pre-release)": tabel Q4/Q5/Q3 + sha256 terverifikasi, langkah Ollama, catatan llama.cpp. Langkah Ollama diuji di VM (21:22 WIB): `ollama create` dari Modelfile rilis berhasil, generate contoh non-kosong; model uji dihapus setelahnya. Tidak ada test di laptop.
+- Hash dataset tercatat: run-002 1.648 baris `69ca32be39401de236179537781e3faf4b6f32541b187f94521a52131f0dd303`; 3.000 baris `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00` (dihitung ulang 2026-12-18, cocok).
+
 ## 2026-12-18 — PF-05 Q5_K_M selesai di VM (Fase 6)
 
 - Suite Code 40 tugas di VM via Ollama (bukan laptop), parameter identik: temperatur 0,2, seed 3407, maks. 1.024 token.

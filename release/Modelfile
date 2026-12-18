@@ -1,4 +1,4 @@
-FROM ./mintdell-halo-3-Q4_K_M.gguf
+FROM ./halo3-run002-q4_k_m.gguf
 
 PARAMETER temperature 0.3
 PARAMETER top_p 0.9

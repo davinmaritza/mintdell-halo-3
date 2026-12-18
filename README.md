@@ -47,7 +47,7 @@ notebooks/       # baseline and GPU experiment notebooks
 scripts/         # build_dataset.py, validate_dataset.py, run_eval.py,
                  # humaneval_eval.py, bench_laptop.py, seed_dataset.py
 tests/           # tests for the data pipeline and evaluation harness
-release/         # draft MODEL_CARD.md and Ollama Modelfile
+release/         # MODEL_CARD.md and Ollama Modelfile
 logs/            # evaluation outputs
 docs/            # PRD, architecture, tech spec, test plan, TODO
 ```
@@ -70,6 +70,35 @@ python scripts/run_eval.py --mock
 
 GPU-related dependencies in `requirements.txt` are intended for a cloud GPU environment, not for the target laptop.
 
+## Running the model (pre-release)
+
+No weights are published yet (see Status above), so this section is for running a locally produced GGUF of the selected run-002 adapter. The tested path is Ollama — every Phase 6 laptop/VM measurement used it.
+
+| Variant | File | Size | SHA-256 |
+|---|---|---:|---|
+| Q4_K_M (default, 16 GB) | `halo3-run002-q4_k_m.gguf` | 4,683,080,192 B | `3ca05fc4a2c504bbf0a964dd74024bf8c369de3ceb1a6850aad05ef2f11a5190` |
+| Q5_K_M | `halo3-run002-q5_k_m.gguf` | 5,444,837,888 B | `1f76225f653a622f3dc16a23bd820a6236ff48c9562403707fdc7eef4eae17b4` |
+| Q3_K_M (8 GB mode) | `halo3-run002-q3_k_m.gguf` | 3,808,397,824 B | `20e48107c67c71276ab7ec40e7f4a940b3450c66521c2ffa3128daf735ba5aa6` |
+
+Verify a downloaded file, e.g. on Linux/macOS: `sha256sum halo3-run002-q4_k_m.gguf` (Windows PowerShell: `Get-FileHash halo3-run002-q4_k_m.gguf -Algorithm SHA256`).
+
+With Ollama installed, put the GGUF and `release/Modelfile` in the same folder, then:
+
+```bash
+ollama create halo-3-run002 -f Modelfile
+ollama run halo-3-run002
+```
+
+`release/Modelfile` sets `num_ctx 4096` for the Q4_K_M default. For the 8 GB Q3_K_M variant, change `FROM` to `./halo3-run002-q3_k_m.gguf` and `num_ctx` to `2048` in your copy of the Modelfile (the configuration measured in PF-04), then run the same two `ollama` commands.
+
+With llama.cpp instead, run the GGUF directly, e.g.:
+
+```bash
+./llama-cli -m halo3-run002-q4_k_m.gguf -c 4096
+```
+
+Measured on the Phase 6 target laptop (Axioo HYPE 5, 16 GB): Q4_K_M used 5.1 GB RAM and ran at 3.91 tok/s warm — just under the 4.0 tok/s PF-02 gate (see `docs/TODO.md` Phase 6). The llama.cpp invocation above is the standard CLI path for the same GGUF files; it was not part of the Phase 6 measurements.
+
 ## Planned release
 
 - `seinsui/mintdell-halo-3` — full-precision weights
@@ -79,4 +108,4 @@ These are targets, not published artifacts. Release gates and the current phase 
 
 ## License and disclaimer
 
-Planned license: Apache 2.0. Halo 3 is not a medical tool and its output is not medical advice.
+License: Apache 2.0 — see `LICENSE` and `NOTICE` (Qwen attribution, modification statement). Halo 3 is not a medical tool and its output is not medical advice.

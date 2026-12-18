@@ -93,13 +93,13 @@ Selesai kalau: ada angka RAM, kecepatan, dan kualitas per varian, dan keputusan 
 ## Fase 7: Rilis v1.0
 
 - [ ] Semua gate RL-1 sampai RL-8 hijau (2026-12-18 penilaian pra-rilis untuk model terpilih run-002: RL-1 BH-01 MERAH — proksi Code 29/40 = 72,5% di bawah syarat format build ≥90%; RL-2 BH-03 HIJAU — code 29/40 tidak di bawah base 7/40; RL-3 BH-04 HIJAU pas — anti-halu 16/20 = 80%; RL-4 BH-11 HIJAU — tidak ada domain di bawah base; RL-5 MERAH — PF-01 lolos (5,1 GB) dan PF-04 simulasi VM 8 GiB lolos, tetapi PF-02 laptop warm 3,91 tok/dtk di bawah gate ≥4,0; RL-6 — DT-05/DT-07 lolos pada build dataset 1.648 (validator 0 pelanggaran), snapshot hash rilis 1.648 belum disimpan terpisah; RL-7 — MODEL_CARD diperbarui dan LICENSE/NOTICE ditambahkan 2026-12-18, sisa: pernyataan bukan alat medis sudah ada di kartu, checklist manual terakhir menunggu keputusan nama; RL-8 — CHANGELOG lengkap, hash dataset 3.000 tercatat, hash 1.648 menyusul. Sesuai TDD_PLAN §8, rilis tetap pra-rilis sampai RL-1 dan RL-5 hijau; nama "Halo 3" juga belum aman untuk publik (Fase 0) sehingga upload publik ditahan)
-- [ ] Tulis `MODEL_CARD.md`: base model, data, hasil eval per domain, batasan, penggunaan yang tidak disarankan
-- [ ] Sertakan LICENSE, NOTICE, atribusi Qwen, dan pernyataan bahwa ini modifikasi
-- [ ] Cantumkan bahwa Halo 3 bukan alat medis
-- [ ] Tulis `Modelfile` untuk Ollama
+- [x] Tulis `MODEL_CARD.md`: base model, data, hasil eval per domain, batasan, penggunaan yang tidak disarankan (2026-12-18: `release/MODEL_CARD.md` diisi angka nyata run-002 — eval 92/180 per domain, tabel PF-05 quantize, performa laptop Fase 6; status pra-rilis karena RL-1/RL-5 merah)
+- [x] Sertakan LICENSE, NOTICE, atribusi Qwen, dan pernyataan bahwa ini modifikasi (2026-12-18: `LICENSE` Apache-2.0 + `NOTICE` atribusi Qwen/Qwen Team dan pernyataan modifikasi)
+- [x] Cantumkan bahwa Halo 3 bukan alat medis (2026-12-18: di `release/MODEL_CARD.md` bagian Batasan dan di `NOTICE`)
+- [x] Tulis `Modelfile` untuk Ollama (2026-12-18: `release/Modelfile`, FROM `./halo3-run002-q4_k_m.gguf`, num_ctx 4096; varian Q3_K_M 8 GB num_ctx 2048 dicatat di README)
 - [ ] Upload bobot dan GGUF ke Hugging Face, ubah dari private ke public
-- [ ] Tulis README dengan cara pakai di Ollama dan llama.cpp
-- [ ] Catat CHANGELOG dan hash dataset
+- [x] Tulis README dengan cara pakai di Ollama dan llama.cpp (2026-12-18: bagian "Running the model (pre-release)" — tabel varian GGUF + sha256, langkah Ollama terverifikasi smoke test di VM 21:22 WIB (create dari `release/Modelfile` + generate non-kosong), llama.cpp sebagai jalur alternatif yang belum termasuk pengukuran Fase 6)
+- [x] Catat CHANGELOG dan hash dataset (hash run-002 1.648 baris `69ca32be39401de236179537781e3faf4b6f32541b187f94521a52131f0dd303` dan 3.000 baris `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00` tercatat di `CHANGELOG.md`)
 
 Selesai kalau: model bisa diunduh dan dijalankan orang lain mengikuti README saja.
 
