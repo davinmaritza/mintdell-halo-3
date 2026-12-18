@@ -1,0 +1,37 @@
+{
+  "test": "PF-04 VM capped 8 GiB",
+  "date": "2026-12-18",
+  "machine": {
+    "host": "VM Halo-3 (PVE VMID 107, Debian 13.8)",
+    "cpu_vcpu": 6,
+    "ram_total_gb_vm": 16,
+    "cgroup_memory_max_bytes": 8589934592,
+    "cgroup_memory_swap_max_bytes": 0,
+    "note": "Simulasi mode 8 GB via cgroup di VM, bukan laptop fisik 8 GB; kecepatan VM bukan jaminan kecepatan laptop."
+  },
+  "gguf": "/root/halo3-run002-q3_k_m.gguf",
+  "gguf_size_bytes": 3808397824,
+  "gguf_sha256": "20e48107c67c71276ab7ec40e7f4a940b3450c66521c2ffa3128daf735ba5aa6",
+  "num_ctx": 2048,
+  "latency_s": 25.087,
+  "eval_count": 143,
+  "eval_duration_s": 20.740111,
+  "tok_per_s_actual": 6.9,
+  "response_chars": 502,
+  "cgroup_memory_peak_bytes": 4042547200,
+  "cgroup_swap_current_bytes": 0,
+  "ollama_ps": "pf04-test:latest 1583044aa689 4.1 GB 100% CPU 2048 llamacpp",
+  "pass": true,
+  "script": "scripts/pf04_vm_test.sh",
+  "second_run_transient_unit": {
+    "method": "systemd-run MemoryMax=8G MemorySwapMax=0, port 11435",
+    "latency_s": 27.87,
+    "eval_count": 128,
+    "eval_duration_s": 20.0,
+    "tok_per_s_actual": 6.4,
+    "memory_peak_bytes": 4858626048,
+    "memory_swap_current_bytes": 0,
+    "memory_events_max_oom": 0,
+    "pass": true
+  }
+}
