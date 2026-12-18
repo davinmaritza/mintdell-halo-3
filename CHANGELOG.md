@@ -2,6 +2,15 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-18 — Eval run-005, data final 3.000 — Fase 5 selesai
+
+- Training run-005: Kaggle 02 v13 COMPLETE, 1 epoch, 188 step, 3.000 baris / 822.504 token, loss 1,844 -> 0,244, train_runtime 4.582 detik; adapter dataset `davinmaritza/halo3-run005-adapter` ready.
+- Eval: Kaggle `04-eval-run005-kaggle` COMPLETE, parameter identik (temperatur 0,2, maks. 1.024 token, set eval v1 180 tugas).
+- Hasil: **78/180 (43,3%)** — analyst 2/30, antihalu 14/20, chat 25/30, code 26/40, design 7/30, science 4/30.
+- Vs run-004 (89/180): gained 8, lost 19. Vs terbaik run-002/run-003 (92/180): turun 14. Penurunan terbesar science 10 -> 4 (didominasi "blok Rencana tidak ada") dan code 31 -> 26.
+- Kesimpulan: perluasan data 1.884 -> 3.000 baris tidak memberi keuntungan bersih terukur; skor terbaik tetap run-002/run-003 (92/180, data 1.648 baris), dan run-002 yang 1 epoch lebih murah. Adapter untuk Fase 6 (GGUF): run-002.
+- Berkas: `logs/eval-run005.json`, sha256 `155fbd4101e057335a1bb5704e845745853afb11154461fb6b94e040acaf7b4f`.
+
 ## 2026-12-18 — Dataset perluasan Fase 5b mencapai 3.000 baris (Fase 5)
 
 - Batch Fase 5b +1.116 dari 1.884: code +418 (10 keluarga fungsi parametrik), chat +248 (aritmetika generate, ibu kota, lawan kata, terjemahan), analyst +126 (6 dataset sales baru x 21 tugas `label=value`, kode self-contained), design +174 (ul, tombol CSS, kartu, section), science +150 (6 keluarga rumus parametrik).
@@ -9,6 +18,15 @@ File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, 
 - Rasio domain persis target: code 1.050 (35%), chat 600 (20%), analyst/design/science @450 (15%).
 - Dataset: `data/processed/train.jsonl` 3.000 baris, sha256 `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00`.
 - Berikutnya: training run-005 (1 epoch, data 3.000) + eval lawan baseline — belum dijalankan saat catatan ini ditulis.
+
+## 2026-12-18 — Eval run-005, data 3.000 (Fase 5)
+
+- Training run-005: 1 epoch, 188 step, 3.000 baris / 822.504 token, loss 1,844 -> 0,244 (satu perubahan vs run-002: skala data 1.648 -> 3.000, rasio domain persis target).
+- Eval: Kaggle `04-eval-run005-kaggle` COMPLETE, parameter identik, set eval v1 180 tugas.
+- Hasil: **78/180 (43,3%)** — analyst 2/30, antihalu 14/20, chat 25/30, code 26/40, design 7/30, science 4/30.
+- Vs run-002 (92/180): gained 8, lost 22; science 14 -> 4 adalah regresi terbesar, code 29 -> 26. Skala data templated ke 3.000 menurunkan skor — adapter run-005 TIDAK dipakai; model terpilih tetap run-002 (GGUF Q4_K_M sudah dibuat darinya).
+- Berkas: `logs/eval-run005.json`, sha256 `155fbd4101e057335a1bb5704e845745853afb11154461fb6b94e040acaf7b4f`.
+- Dataset run-005: `data/processed/train.jsonl` 3.000 baris, sha256 `8f596150a95eee3592bcbfef195fa4e617bf4d51dcfc27ce8d55a5e0b310fe00`.
 
 ## 2026-12-18 — Eval run-004, data perluasan 1.884 (Fase 5)
 
