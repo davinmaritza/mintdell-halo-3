@@ -1,0 +1,19 @@
+MintDell Halo 3
+
+This project is a fine-tune (modification) of Qwen2.5-Coder-7B-Instruct,
+developed by the Qwen Team (Alibaba Cloud) and licensed under the
+Apache License, Version 2.0.
+
+Base model: Qwen/Qwen2.5-Coder-7B-Instruct
+Hugging Face: https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct
+License: Apache License, Version 2.0 (see LICENSE in this repository)
+
+Halo 3 was produced by QLoRA fine-tuning of that base model on a
+project dataset (see release/MODEL_CARD.md). It is a derivative work,
+not the original Qwen model, and is not endorsed by the Qwen Team or
+Alibaba Cloud. The base model's license terms, including its NOTICE
+requirements, continue to apply to the base-model portions of this work;
+see the LICENSE file for the full Apache License 2.0 text.
+
+Halo 3 is not a medical tool. Its output is not medical advice and must
+not be used for diagnosis or treatment decisions.

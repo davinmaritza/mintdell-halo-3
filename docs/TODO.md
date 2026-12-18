@@ -92,7 +92,7 @@ Selesai kalau: ada angka RAM, kecepatan, dan kualitas per varian, dan keputusan 
 
 ## Fase 7: Rilis v1.0
 
-- [ ] Semua gate RL-1 sampai RL-8 hijau
+- [ ] Semua gate RL-1 sampai RL-8 hijau (2026-12-18 penilaian pra-rilis untuk model terpilih run-002: RL-1 BH-01 MERAH — proksi Code 29/40 = 72,5% di bawah syarat format build ≥90%; RL-2 BH-03 HIJAU — code 29/40 tidak di bawah base 7/40; RL-3 BH-04 HIJAU pas — anti-halu 16/20 = 80%; RL-4 BH-11 HIJAU — tidak ada domain di bawah base; RL-5 MERAH — PF-01 lolos (5,1 GB) dan PF-04 simulasi VM 8 GiB lolos, tetapi PF-02 laptop warm 3,91 tok/dtk di bawah gate ≥4,0; RL-6 — DT-05/DT-07 lolos pada build dataset 1.648 (validator 0 pelanggaran), snapshot hash rilis 1.648 belum disimpan terpisah; RL-7 — MODEL_CARD diperbarui dan LICENSE/NOTICE ditambahkan 2026-12-18, sisa: pernyataan bukan alat medis sudah ada di kartu, checklist manual terakhir menunggu keputusan nama; RL-8 — CHANGELOG lengkap, hash dataset 3.000 tercatat, hash 1.648 menyusul. Sesuai TDD_PLAN §8, rilis tetap pra-rilis sampai RL-1 dan RL-5 hijau; nama "Halo 3" juga belum aman untuk publik (Fase 0) sehingga upload publik ditahan)
 - [ ] Tulis `MODEL_CARD.md`: base model, data, hasil eval per domain, batasan, penggunaan yang tidak disarankan
 - [ ] Sertakan LICENSE, NOTICE, atribusi Qwen, dan pernyataan bahwa ini modifikasi
 - [ ] Cantumkan bahwa Halo 3 bukan alat medis

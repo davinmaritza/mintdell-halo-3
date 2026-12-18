@@ -2,7 +2,7 @@
 
 A 7B language model project designed to run **offline on ordinary laptops without a GPU**.
 
-> **Status: in development.** No model weights have been released yet. The dataset is still being expanded toward its pilot target, and the GPU and laptop test phases have not been run yet.
+> **Status: pre-release.** Training, evaluation, quantization, and the laptop phase (Phase 6) are complete; the selected model is run-002. No weights have been published yet — release gates RL-1 and RL-5 are still red (see `docs/TODO.md` Phase 7), so this stays a pre-release until every gate is green.
 
 ## Overview
 
@@ -19,10 +19,10 @@ The project is built around a fixed evaluation set and a verified dataset pipeli
 ## Current status
 
 - A fixed evaluation set is locked (`eval-set-v1`, tagged in git): 180 tasks across code, analyst, design, science, and chat, plus 20 anti-hallucination prompts. It must not be changed without a documented reason.
-- Baseline evaluation results are recorded under `logs/` for later regression comparisons.
-- Training data lives in `data/processed/train.jsonl`. The seed dataset is growing toward the pilot target of roughly 1,500 examples — see `docs/TODO.md` for the exact current count and checklist.
-- Experiment notebooks and laptop benchmark scripts are prepared, but their GPU and real-hardware runs are still pending.
-- No public weights are available yet.
+- Five training runs are recorded in `CHANGELOG.md`. Best score: run-002, 92/180 vs the Qwen2.5-Coder-7B-Instruct baseline at 35/180. Run-002 (1 epoch, 1,648 rows) is the selected adapter; the 3,000-row expansion (run-005, 78/180) measured worse and is not used.
+- `data/processed/train.jsonl` currently holds the 3,000-row expansion build. The 1,648-row dataset run-002 trained on was an earlier build of the same pipeline (validator: 0 violations).
+- Phase 6 (real laptop) is done: GGUF Q4_K_M / Q5_K_M / Q3_K_M produced and hash-verified; PF-05 quantize quality on the 40-task Code suite — fp16 29/40, Q3_K_M 28/40, Q5_K_M 26/40, Q4_K_M 25/40. Laptop PF-02 measured 3.91 tok/s warm, just under the 4.0 gate. See `docs/TODO.md` Phase 6.
+- No public weights are available yet. Hugging Face repos stay private until all release gates are green and the "Halo 3" name check (Phase 0) is resolved.
 
 ## Documentation
 
