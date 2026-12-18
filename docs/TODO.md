@@ -80,7 +80,7 @@ Selesai kalau: BH-01 sampai BH-04 mendekati target dan tidak ada regresi besar d
 
 ## Fase 6: Laptop nyata
 
-- [ ] Hasilkan GGUF Q4_K_M, Q5_K_M, dan Q3_K_M
+- [ ] Hasilkan GGUF Q4_K_M, Q5_K_M, dan Q3_K_M (2026-12-18: Q4_K_M dari adapter run-002 selesai — Kaggle `03-merge-gguf-kaggle` v3 COMPLETE, merged-fp16 -> GGUF f16 15.237.853.280 byte -> Q4_K_M 4.683.080.192 byte, sha256 `3ca05fc4a2c504bbf0a964dd74024bf8c369de3ceb1a6850aad05ef2f11a5190`, tanpa traceback; Q5_K_M dan Q3_K_M belum dibuat)
 - [x] Tulis `bench_laptop.py` (2026-12-16; `scripts/bench_laptop.py`, run nyata menunggu GGUF)
 - [ ] Jalankan PF-01 sampai PF-03 di laptop 16 GB (Axioo HYPE 5)
 - [ ] Jalankan PF-04 di laptop 8 GB (pinjam atau batasi RAM dengan cara lain)
