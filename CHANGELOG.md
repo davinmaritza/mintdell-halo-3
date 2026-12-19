@@ -2,6 +2,16 @@
 
 File ini dibuat 2026-12-18 untuk memenuhi TODO Fase 5 ("Ulangi eval setiap run, catat di CHANGELOG"). Hasil run sebelumnya sudah tercatat di `docs/TODO.md` dan diringkas ulang di bawah.
 
+## 2026-12-19 - Run-006 (RL-1): 15 contoh tertarget, eval 89/180
+
+- Akar masalah dari 11 kegagalan code run-002: 4 tugas butuh file eksternal (dataset tidak punya contoh `open()`/`sys.argv`), 2 `Counter` tanpa import, 4 bug logika/edge, 1 kata kunci prompt. Ditutup dengan 15 contoh code baru di `seed_dataset.py` (semua kode diverifikasi sandbox).
+- Dataset 3.015 baris (code 1.065); build 0 dibuang, validator 0 pelanggaran.
+- Kaggle `02-train-qlora-kaggle` v14 COMPLETE: 189 step = 1 epoch, loss 1,840 -> 0,178, 4.538 dtk (183,2 token/dtk), VRAM 2,66 GB; adapter `davinmaritza/halo3-run006-adapter` (7 berkas).
+- Eval `04-eval-run006-kaggle` v2 COMPLETE: **89/180** (run-002/003 92/180, baseline 35/180). Per domain: analyst 2/30, antihalu 16/20, chat 25/30, code **27/40 = 67,5%**, design 4/30, science 15/30 (`logs/eval-run006.json`).
+- Kesimpulan: hipotesis data tertarget TIDAK menaikkan skor code (29 -> 27, dalam derau); gate RL-1 tetap MERAH. Tidak ada siklus ulang dengan hipotesis yang sama; opsi berikutnya (oversample code, epoch/LoRA lain, atau v1 pra-rilis) menunggu keputusan dj.
+- Catatan: label di kernel eval masih `run-005`/`run005` di sebagian teks (penggantian string hanya mencakup bentuk ber-strip); adapter yang dimuat terverifikasi `halo3-run006-adapter`, jadi murni penamaan.
+
+
 ## 2026-12-18 — Fase 7 artefak rilis lokal + README running (pra-rilis)
 
 - `release/MODEL_CARD.md` diperbarui dari angka nyata run-002 (eval 92/180, PF-05, laptop Fase 6); `LICENSE` (Apache-2.0) dan `NOTICE` (atribusi Qwen, pernyataan modifikasi, bukan alat medis) ditambahkan. Status tetap pra-rilis: RL-1 (Code 72,5% < syarat ≥90%) dan RL-5 (PF-02 laptop warm 3,91 < 4,0 tok/dtk) merah, nama "Halo 3" belum aman untuk publik — upload Hugging Face ditahan.
