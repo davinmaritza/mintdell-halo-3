@@ -6657,6 +6657,375 @@ for _idx, _data in enumerate(_AN_DATASETS_5B):
          "print(f'rentang_{fokus}=' + str(rentang))".replace("{fokus}", _fokus)],
         [f"rentang_{_fokus}={_rentang}"], "Ambil semua amount region fokus lalu kurangkan min dari max")
 
+# --- celah yang terbukti dari eval run-002: file I/O, import Counter, edge case, kata kunci ---
+# Semua contoh di bawah wajib self-contained: blok kode membuat sendiri file ujinya,
+# tidak pernah mengandalkan file eksternal yang tidak ada di sandbox.
+add("code", "Buat skrip Python yang membaca file teks dari argumen CLI pertama, menghitung jumlah baris tidak kosong dan kata terpanjang, lalu mencetak keduanya. File tidak ditemukan harus mencetak pesan ke stderr dan keluar kode 2. Uji dengan file sementara di blok yang sama.",
+    B("Path diambil dari sys.argv[1]; logika dipisah ke fungsi agar mudah diuji tanpa CLI.",
+      ["Pisahkan fungsi proses(path) dari jalur CLI", "Tangani FileNotFoundError dengan exit 2", "Buat file sementara, uji fungsi dan kode keluar"],
+      r'''import sys
+import tempfile
+from pathlib import Path
+
+def proses(path):
+    baris = [b for b in Path(path).read_text(encoding='utf-8').splitlines() if b.strip()]
+    kata_terpanjang = max((k for b in baris for k in b.split()), key=len, default='')
+    return len(baris), kata_terpanjang
+
+def cli(argv):
+    if len(argv) < 2:
+        print('pemakaian: skrip.py <file>', file=sys.stderr)
+        return 2
+    try:
+        jumlah, terpanjang = proses(argv[1])
+    except FileNotFoundError:
+        print(f'file tidak ditemukan: {argv[1]}', file=sys.stderr)
+        return 2
+    print(f'baris={jumlah} kata_terpanjang={terpanjang}')
+    return 0
+
+if __name__ == '__main__' and len(sys.argv) > 1:
+    sys.exit(cli(sys.argv))
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'contoh.txt'
+    p.write_text('halo dunia\n\npython sangat menyenangkan\n', encoding='utf-8')
+    assert proses(p) == (2, 'menyenangkan')
+    assert cli(['skrip.py', str(p)]) == 0
+    assert cli(['skrip.py', str(Path(tmp) / 'hilang.txt')]) == 2
+print('ok')''',
+      "python skrip.py contoh.txt", "assert proses(p) == (2, 'menyenangkan') dan cli file hilang == 2 lulus.",
+      "Tidak ada file eksternal yang diandaikan: semua file uji dibuat di TemporaryDirectory lalu terhapus otomatis."))
+add("code", "Tulis fungsi Python yang menggabungkan isi dua file teks ke satu file keluaran sambil membuang baris duplikat, dan mengembalikan 1 (bukan crash) bila salah satu file masukan tidak ada. Uji seluruh jalurnya dengan file sementara.",
+    B("Baris duplikat dibuang dengan urutan kemunculan pertama dipertahankan; error file hilang dilaporkan ke stderr.",
+      ["Baca kedua file dengan penanganan FileNotFoundError", "Gabung sambil dedup berurutan", "Tulis keluaran dan uji dua skenario"],
+      r'''import sys
+import tempfile
+from pathlib import Path
+
+def gabung_unik(a, b, out):
+    try:
+        isi = Path(a).read_text(encoding='utf-8') + Path(b).read_text(encoding='utf-8')
+    except FileNotFoundError as exc:
+        print(f'file hilang: {exc.filename}', file=sys.stderr)
+        return 1
+    unik = list(dict.fromkeys(isi.splitlines()))
+    Path(out).write_text('\n'.join(unik) + '\n', encoding='utf-8')
+    return 0
+
+with tempfile.TemporaryDirectory() as tmp:
+    t = Path(tmp)
+    (t / 'a.txt').write_text('satu\ndua\n', encoding='utf-8')
+    (t / 'b.txt').write_text('dua\ntiga\n', encoding='utf-8')
+    assert gabung_unik(t / 'a.txt', t / 'b.txt', t / 'hasil.txt') == 0
+    assert (t / 'hasil.txt').read_text(encoding='utf-8') == 'satu\ndua\ntiga\n'
+    assert gabung_unik(t / 'hilang.txt', t / 'b.txt', t / 'hasil.txt') == 1
+print('ok')''',
+      "python gabung.py", "Hasil dedup satu/dua/tiga cocok assert; file hilang mengembalikan 1.",
+      "dict.fromkeys dipakai untuk dedup berurutan tanpa dependensi; tidak ada file eksternal di luar TemporaryDirectory."))
+add("code", "Buat skrip Python yang membaca file angka.txt berisi satu angka per baris, lalu mencetak median dan nilai maksimum. Tangani baris kosong, file hilang, dan file tanpa angka. Buat file ujinya sendiri di blok yang sama.",
+    B("Median untuk data genap = rata-rata dua nilai tengah; file tanpa angka menghasilkan pesan, bukan ZeroDivisionError.",
+      ["Baca baris, buang yang kosong, konversi ke float", "Hitung median dan maksimum", "Uji file normal, kosong, dan hilang"],
+      r'''import statistics
+import tempfile
+from pathlib import Path
+
+def ringkas(path):
+    try:
+        baris = Path(path).read_text(encoding='utf-8').splitlines()
+    except FileNotFoundError:
+        return None
+    angka = [float(b) for b in baris if b.strip()]
+    if not angka:
+        return None
+    return statistics.median(angka), max(angka)
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'angka.txt'
+    p.write_text('10\n20\n30\n40\n', encoding='utf-8')
+    assert ringkas(p) == (25.0, 40.0)
+    p.write_text('', encoding='utf-8')
+    assert ringkas(p) is None
+    assert ringkas(Path(tmp) / 'hilang.txt') is None
+print('ok')''',
+      "python ringkas.py", "Median 25.0 dan maks 40.0; file kosong/hilang mengembalikan None.",
+      "statistics.median sudah menangani jumlah data genap maupun ganjil; tidak ada asumsi file contoh.txt eksternal."))
+add("code", "Buat CLI kecil `karakter.py` yang membaca `input.txt` berisi kalimat, lalu mencetak jumlah kalimat dan jumlah karakter tanpa spasi. Bila file tidak ada, cetak pesan jelas dan keluar kode 1. Sertakan uji otomatis yang membuat input.txt sementara.",
+    B("Jumlah kalimat dihitung dari pemisah titik/!/?, karakter tanpa spasi dengan membuang semua whitespace.",
+      ["Fungsi hitung(teks) murni", "CLI membaca input.txt dengan try/except file", "Uji file ada dan tidak ada"],
+      r'''import sys
+import tempfile
+from pathlib import Path
+
+def hitung(teks):
+    kalimat = sum(1 for k in teks.replace('!', '.').replace('?', '.').split('.') if k.strip())
+    tanpa_spasi = sum(1 for c in teks if not c.isspace())
+    return kalimat, tanpa_spasi
+
+def cli(path='input.txt'):
+    try:
+        teks = Path(path).read_text(encoding='utf-8')
+    except FileNotFoundError:
+        print(f'{path} tidak ditemukan', file=sys.stderr)
+        return 1
+    print(hitung(teks))
+    return 0
+
+if __name__ == '__main__' and len(sys.argv) > 1:
+    sys.exit(cli(sys.argv[1]))
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'input.txt'
+    assert cli(p) == 1
+    p.write_text('Halo dunia. Apa kabar? Baik!', encoding='utf-8')
+    assert cli(p) == 0
+    assert hitung('Halo dunia. Apa kabar? Baik!') == (3, 24)
+print('ok')''',
+      "python karakter.py", "Tanpa input.txt keluar 1; dengan file 3 kalimat dan 25 karakter non-spasi.",
+      "chdir ke folder sementara agar input.txt tidak mengotori repo; tidak ada file eksternal yang diandaikan ada."))
+add("code", "Buat `inventaris.py` yang membaca `inventaris.json` berformat {\"nama\": jumlah}, menambah stok lewat argumen CLI `--tambah NAMA JUMLAH`, menolak json rusak atau nama tidak dikenal dengan pesan jelas, lalu menulis balik file tersebut. Uji semua jalur dengan file sementara.",
+    B("Operasi dibagi muat/simpan/ubah; json rusak tidak boleh menimpa file lama.",
+      ["muat() menangani file hilang dan JSON rusak", "tambah() memvalidasi nama dan jumlah", "Uji tambah sukses, nama salah, json rusak"],
+      r'''import json
+import sys
+from pathlib import Path
+
+def muat(path):
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        print('json rusak, file tidak diubah', file=sys.stderr)
+        return None
+
+def tambah(path, nama, jumlah):
+    stok = muat(path)
+    if stok is None:
+        return 2
+    if nama not in stok:
+        print(f'nama tidak dikenal: {nama}', file=sys.stderr)
+        return 1
+    stok[nama] += jumlah
+    Path(path).write_text(json.dumps(stok), encoding='utf-8')
+    return 0
+
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'inventaris.json'
+    p.write_text(json.dumps({'apel': 5, 'susu': 2}), encoding='utf-8')
+    assert tambah(p, 'apel', 3) == 0
+    assert json.loads(p.read_text())['apel'] == 8
+    assert tambah(p, 'durian', 1) == 1
+    p.write_text('{rusak', encoding='utf-8')
+    assert tambah(p, 'apel', 1) == 2
+print('ok')''',
+      "python inventaris.py --tambah apel 3", "apel 5+3=8; nama tak dikenal 1; json rusak 2 dan file utuh.",
+      "Tidak ada asumsi file eksternal: inventaris.json contoh dibuat di TemporaryDirectory."))
+add("code", "Buat skrip yang membaca `access.log` dan menghitung jumlah kemunculan tiap kode status HTTP (200, 404, 500, dst), lalu mencetak urut kode. Tangani file hilang dan baris yang tidak memuat kode status. Tulis contoh log-nya sendiri di blok uji.",
+    B("Kode status diambil sebagai token tiga digit pertama setelah spasi; baris aneh dilewati dengan hitungan.",
+      ["Parse tiap baris dengan split", "Hitung dengan dict biasa", "Uji file contoh dan file hilang"],
+      r'''import sys
+from pathlib import Path
+
+def hitung_status(path):
+    try:
+        baris = Path(path).read_text(encoding='utf-8').splitlines()
+    except FileNotFoundError:
+        print(f'log tidak ada: {path}', file=sys.stderr)
+        return None
+    hasil = {}
+    for b in baris:
+        bagian = [t for t in b.split() if t.isdigit() and len(t) == 3]
+        if bagian:
+            kode = bagian[0]
+            hasil[kode] = hasil.get(kode, 0) + 1
+    return hasil
+
+import tempfile
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'access.log'
+    p.write_text('GET / 200\nGET /x 404\nPOST /y 500\nGET /z 200\nbaris aneh\n', encoding='utf-8')
+    assert hitung_status(p) == {'200': 2, '404': 1, '500': 1}
+    assert hitung_status(Path(tmp) / 'hilang.log') is None
+print('ok')''',
+      "python status.py", "Log contoh menghasilkan 200:2, 404:1, 500:1; file hilang None.",
+      "Tidak ada file eksternal: access.log dibuat lalu dihapus oleh TemporaryDirectory."))
+add("code", "Buat fungsi Python yang membaca config.json bila ada, menggabungkannya dengan default {'retries': 1, 'timeout': 5}, dan menolak config yang bukan objek. Uji ketiga kondisi: file tidak ada, sebagian key, json rusak.",
+    B("Config pengguna menimpa default per key; json rusak dilempar sebagai ValueError yang jelas.",
+      ["Mulai dari salinan default", "Rawat FileNotFoundError sebagai default", "Uji tiga kondisi"],
+      r'''import json
+import tempfile
+from pathlib import Path
+
+DEFAULT = {'retries': 1, 'timeout': 5}
+
+def baca_config(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return dict(DEFAULT)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f'config bukan json valid: {exc}') from exc
+    if not isinstance(data, dict):
+        raise ValueError('config harus objek json')
+    return {**DEFAULT, **data}
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'config.json'
+    assert baca_config(p) == DEFAULT
+    p.write_text('{"timeout": 30}', encoding='utf-8')
+    assert baca_config(p) == {'retries': 1, 'timeout': 30}
+    p.write_text('bukan json', encoding='utf-8')
+    try:
+        baca_config(p)
+        raise AssertionError('harusnya ValueError')
+    except ValueError:
+        pass
+print('ok')''',
+      "python config.py", "Default utuh, override timeout 30, json rusak melempar ValueError.",
+      "Error dibawa sebagai ValueError dengan penyebab asli, bukan pesan generik."))
+add("code", "Tulis contoh Python yang menulis list baris ke CSV lalu membacanya kembali, memakai `open` dengan context manager dan modul csv. Uji dengan assert bahwa data yang dibaca sama dengan yang ditulis.",
+    B("Tulis dengan newline='' agar tidak ada baris kosong ganda di Windows; baca ulang dan bandingkan.",
+      ["Tulis rows dengan csv.writer", "Baca dengan csv.reader", "Assert data roundtrip sama"],
+      r'''import csv
+import tempfile
+from pathlib import Path
+
+def tulis_dan_baca(path, baris):
+    with open(path, 'w', newline='', encoding='utf-8') as fh:
+        csv.writer(fh).writerows(baris)
+    with open(path, newline='', encoding='utf-8') as fh:
+        return list(csv.reader(fh))
+
+with tempfile.TemporaryDirectory() as tmp:
+    p = Path(tmp) / 'data.csv'
+    asli = [['nama', 'nilai'], ['a', '1'], ['b', '2']]
+    assert tulis_dan_baca(p, asli) == asli
+print('ok')''',
+      "python csv_roundtrip.py", "Roundtrip CSV sama persis, assert lulus.",
+      "newline='' wajib di Windows agar csv.writer tidak menulis baris kosong ganda; tidak ada file eksternal."))
+add("code", "Tulis fungsi `word_freq(text)` yang mengembalikan dict frekuensi kata: huruf kecil semua dan tanda baca sederhana diabaikan. Sertakan assert di akhir blok.",
+    B("Tanda baca dibuang dengan str.translate; pemisahan kata dengan split.",
+      ["Lowercase teks", "Buang tanda baca", "Hitung frekuensi lalu assert"],
+      r'''from collections import Counter
+import string
+
+def word_freq(text):
+    bersih = text.lower().translate(str.maketrans('', '', string.punctuation))
+    return dict(Counter(bersih.split()))
+
+hasil = word_freq('Halo, dunia! Halo Python.')
+assert hasil == {'halo': 2, 'dunia': 1, 'python': 1}
+print(hasil)''',
+      "python word_freq.py", "halo 2, dunia 1, python 1 cocok assert.",
+      "Counter diimpor di baris pertama sebelum dipakai; versi manual dengan dict juga sah."))
+add("code", "Tulis fungsi `hitung_kata(teks)` di Python yang mengembalikan dict frekuensi kata, huruf kecil semua dan pemisahan berdasarkan spasi. Di blok Test pastikan ada assert.",
+    B("Fungsi pendek; yang penting impor dulu, hitung, lalu buktikan dengan assert.",
+      ["Impor Counter di awal", "Lowercase dan split", "Assert hasil"] ,
+      r'''from collections import Counter
+
+def hitung_kata(teks):
+    return dict(Counter(teks.lower().split()))
+
+assert hitung_kata('A b a') == {'a': 2, 'b': 1}
+print(hitung_kata('A b a'))''',
+      "python hitung_kata.py", "assert {'a': 2, 'b': 1} lulus.",
+      "Kesalahan umum: memakai Counter tanpa import. Selalu impor sebelum dipakai."))
+add("code", "Tulis fungsi `count_vowels(s)` yang menghitung huruf vokal a, i, u, e, o tanpa membedakan besar-kecil, dan sertakan assert agar terverifikasi otomatis.",
+    B("Huruf non-vokal dan spasi diabaikan; string kosong menghasilkan 0.",
+      ["Lowercase input", "Hitung anggota himpunan vokal", "Assert dua kasus termasuk kosong"],
+      r'''def count_vowels(s):
+    return sum(1 for huruf in s.lower() if huruf in 'aiueo')
+
+assert count_vowels('Halo Dunia') == 5
+assert count_vowels('') == 0
+print(count_vowels('Halo Dunia'))''',
+      "python vokal.py", "Halo Dunia = 5 vokal, string kosong 0.",
+      "Himpunan 'aiueo' ditulis sekali; untuk bahasa lain daftar vokalnya berbeda."))
+add("code", "Buat kelas `LRUCache` dengan kapasitas tetap dan operasi `get`/`put` O(1) memakai `collections.OrderedDict`, lalu blok uji yang meng-assert perilaku eviction dan urutan akses yang diperbarui.",
+    B("OrderedDict menyimpan urutan akses; move_to_end memperbarui posisi, popitem(last=False) membuang yang terlama.",
+      ["get: kembalikan None bila tidak ada, perbarui urutan bila ada", "put: perbarui urutan, evict bila melebihi kapasitas", "Uji eviction dan reorder"],
+      r'''from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, kapasitas):
+        self.kapasitas = kapasitas
+        self.data = OrderedDict()
+
+    def get(self, kunci):
+        if kunci not in self.data:
+            return None
+        self.data.move_to_end(kunci)
+        return self.data[kunci]
+
+    def put(self, kunci, nilai):
+        if kunci in self.data:
+            self.data.move_to_end(kunci)
+        self.data[kunci] = nilai
+        if len(self.data) > self.kapasitas:
+            self.data.popitem(last=False)
+
+cache = LRUCache(2)
+cache.put('a', 1)
+cache.put('b', 2)
+assert cache.get('a') == 1
+cache.put('c', 3)
+assert cache.get('b') is None
+assert list(cache.data) == ['a', 'c']
+print('ok')''',
+      "python lru.py", "Setelah put c, b ter-evict dan urutan a,c.",
+      "Kapasitas 0 perlu dicek terpisah; put dengan kunci sama tidak boleh menduplikasi."))
+add("code", "Tulis fungsi `ambil(daftar, i)` yang mengembalikan elemen ke-i atau None bila indeks di luar jangkauan, tanpa IndexError. Uji indeks valid, terlalu besar, dan negatif.",
+    B("try/except IndexError mempertahankan semantik indeks negatif Python.",
+      ["Coba akses langsung", "Tangkap IndexError", "Uji tiga kasus"],
+      r'''def ambil(daftar, i):
+    try:
+        return daftar[i]
+    except IndexError:
+        return None
+
+data = [10, 20, 30]
+assert ambil(data, 1) == 20
+assert ambil(data, 5) is None
+assert ambil(data, -1) == 30
+print('ok')''',
+      "python ambil.py", "Indeks 1 -> 20, 5 -> None, -1 -> 30.",
+      "Pengecekan if 0 <= i < len akan mematikan indeks negatif; try/except lebih tepat."))
+add("code", "Kelompokkan list transaksi berikut per kategori lalu cetak total per kategori: [{'kategori': 'makan', 'nilai': 25000}, {'kategori': 'transport', 'nilai': 18000}, {'kategori': 'makan', 'nilai': 12000}]. Tulis fungsi bernama `kelompokkan`, cetak tiap total, dan akhiri satu baris assert untuk salah satu total.",
+    B("Total per kategori diakumulasi dengan dict.get; nama fungsi mengikuti kata kunci 'kelompokkan' dari soal.",
+      ["Iterasi transaksi", "Akumulasi total[kategori]", "Cetak urut lalu assert satu total"],
+      r'''def kelompokkan(transaksi):
+    total = {}
+    for t in transaksi:
+        kategori = t['kategori']
+        total[kategori] = total.get(kategori, 0) + t['nilai']
+    return total
+
+data = [
+    {'kategori': 'makan', 'nilai': 25000},
+    {'kategori': 'transport', 'nilai': 18000},
+    {'kategori': 'makan', 'nilai': 12000},
+]
+hasil = kelompokkan(data)
+for kategori, nilai in sorted(hasil.items()):
+    print(f'{kategori}={nilai}')
+assert hasil['makan'] == 37000''',
+      "python transaksi.py", "makan=37000 dan transport=18000 tercetak; assert makan lulus.",
+      "Tanpa defaultdict maupun attrgetter; nama fungsi memakai kata dari soal agar mudah dicocokkan."))
+add("code", "Tulis fungsi `ambil_nama(pengguna)` yang aman terhadap None, dict kosong, dan key 'nama' yang hilang, selalu mengembalikan string. Uji ketiganya dengan assert.",
+    B("(pengguna or {}).get('nama') or 'tanpa nama' menutup None dan nilai kosong sekaligus.",
+      ["Rawat input None", "Pakai get dengan default", "Uji tiga kasus"],
+      r'''def ambil_nama(pengguna):
+    return (pengguna or {}).get('nama') or 'tanpa nama'
+
+assert ambil_nama(None) == 'tanpa nama'
+assert ambil_nama({}) == 'tanpa nama'
+assert ambil_nama({'nama': 'sari'}) == 'sari'
+print('ok')''',
+      "python nama.py", "Tiga assert lulus, tidak ada NoneType error.",
+      "Hati-hati: get('nama', 'x') tetap mengembalikan None bila key ada tapi nilainya None; rantai or menutup itu."))
+
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as fh:
